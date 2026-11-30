@@ -132,6 +132,14 @@ input.search:focus{border-color:var(--pri)}
 .term .vn{color:var(--pri-d);font-weight:600}
 .term .cnt{float:right;font-size:11.5px;color:var(--mute);background:var(--soft);padding:1px 7px;border-radius:999px}
 .term.focus{background:var(--pri-l);border:1px solid var(--pri-m);border-radius:12px;padding:12px;margin:8px 0}
+.term .ipa{color:var(--mute);font-size:13px}
+.term .pos{font-size:11px;font-weight:700;color:var(--blue);background:#e8f4fb;padding:1px 6px;border-radius:6px}
+.term .vn{margin-top:2px}
+.say,.star{border:0;background:none;padding:0 2px;font-size:15px;cursor:pointer}
+.star{float:right;font-size:18px;color:#cbd5e1;margin:-2px 6px 0 0}.star.on{color:#f59e0b}
+.ex{font-size:13.5px;font-style:italic;color:var(--fg);background:#fff;border-left:3px solid var(--pri);padding:6px 9px;margin-top:6px;border-radius:0 8px 8px 0}
+.ex b{color:var(--pri-d)}
+.tip{font-size:13px;background:#fff8e6;border:1px solid #fde7b0;border-radius:10px;padding:8px 10px;margin:8px 0}
 .term .ds{font-size:14px;color:var(--mute);margin-top:2px}
 @media (max-width:480px){.icon .lbl{display:none}}
 </style>
@@ -152,10 +160,10 @@ input.search:focus{border-color:var(--pri)}
   <button class="btn" id="mainBtn">Kiểm tra</button>
 </div></div>
 
-<aside id="gl" aria-label="Từ điển thuật ngữ">
+<aside id="gl" aria-label="Từ điển tiếng Anh">
   <div class="gh"><div class="grip"></div>
-    <div class="row" style="flex-wrap:nowrap"><h3>📖 Từ điển thuật ngữ</h3><button class="pill" id="glClose">Đóng ✕</button></div>
-    <input class="search" id="glq" placeholder="Tìm từ tiếng Anh hoặc nghĩa…" autocomplete="off" style="margin-top:8px">
+    <div class="row" style="flex-wrap:nowrap"><h3>📖 Từ điển tiếng Anh</h3><button class="pill" id="glClose">Đóng ✕</button></div>
+    <input class="search" id="glq" placeholder="Tìm từ, cụm từ hoặc nghĩa tiếng Việt…" autocomplete="off" style="margin-top:8px">
     <div class="chips" id="glChips"></div>
   </div>
   <div class="gb" id="gll"></div>
@@ -166,7 +174,7 @@ const DATA = /*DATA*/;
 const GLOSS = /*GLOSS*/;
 const $ = s => document.querySelector(s);
 const LS = {get(k,d){try{return JSON.parse(localStorage.getItem('ccaf_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('ccaf_'+k,JSON.stringify(v));if(SYNC_KEYS.includes(k)){localStorage.setItem('ccaf_updated',Date.now());Sync.schedule()}}};
-const SYNC_KEYS=['best','wrong','flags','saved'];
+const SYNC_KEYS=['best','wrong','flags','saved','words'];
 const DOMAIN_VI = {"Agentic Architecture":"Kiến trúc Agentic","Tool Design & MCP":"Thiết kế Tool & MCP","Claude Code Configuration":"Cấu hình Claude Code","Prompt & Structured Output":"Prompt & Output có cấu trúc","Context & Reliability":"Context & Độ tin cậy"};
 const QUOTA = {"Agentic Architecture":16,"Tool Design & MCP":11,"Claude Code Configuration":12,"Prompt & Structured Output":12,"Context & Reliability":9};
 let lang = LS.get('lang','both');
@@ -177,12 +185,12 @@ const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.ran
 const byId = Object.fromEntries(DATA.questions.map(q=>[q.id,q]));
 const ansArr = q => Array.isArray(q.answer)?q.answer:[q.answer];
 
-function setLang(l){lang=l;LS.set('lang',l);document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));if(S)rerender();}
+function setLang(l){lang=l;LS.set('lang',l);document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));if(S)rerender();if(document.body.classList.contains('gl-open'))glDraw();}
 document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 setLang(lang);
 
 function T(vi,en){ // render text per language
-  if(lang==='en'||!vi) return fmt(en);
+  if(lang==='en'||!vi) return '<span class="ent">'+fmt(en)+'</span>';
   if(lang==='vi') return fmt(vi);
   return fmt(vi)+'<div class="en">'+fmt(en)+'</div>';
 }
@@ -203,13 +211,13 @@ function home(){
    <div class="seg" id="modeSeg"><button data-m="practice">Luyện tập</button><button data-m="exam">Thi thật 120'</button></div></div>
    <div class="mute" id="modeNote" style="margin-top:6px"></div>
    <label class="chk"><input type="checkbox" id="shufQ"> Xáo thứ tự câu hỏi</label>
-   <label class="chk"><input type="checkbox" id="hlT"> Gạch chân thuật ngữ — bấm để tra trong từ điển</label></div>
+   <label class="chk"><input type="checkbox" id="hlT"> Gạch chân từ tiếng Anh khó (chế độ VI+EN / EN) — bấm để tra</label></div>
   <div class="sec">Chọn đề</div><div class="grid">`;
   for(let i=1;i<=10;i++){const b=best['Đề '+i];h+=`<button class="set ${b?'done':''}" onclick="startSet(${i})"><b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div></button>`}
   h+=`</div>
   <div class="sec">Ôn luyện</div>
   <button class="btn" onclick="startRandom()">🎲 Rút ngẫu nhiên 60 câu theo tỉ lệ domain</button>
-  <button class="btn ghost" onclick="glOpen()">📖 Từ điển thuật ngữ · ${GLOSS.length} từ</button>
+  <button class="btn ghost" onclick="glOpen()">📖 Từ điển tiếng Anh trong đề · ${GLOSS.length} mục</button>
   <button class="btn ghost" ${wrong.length?'':'disabled'} onclick="startList('Ôn câu sai',LS.get('wrong',[]))">❌ Ôn câu từng làm sai (${wrong.length})</button>
   <button class="btn ghost" ${flags.length?'':'disabled'} onclick="startList('Câu đã đánh dấu',LS.get('flags',[]))">🚩 Câu đã đánh dấu (${flags.length})</button>
   ${Sync.card()}
@@ -285,7 +293,7 @@ function renderQ(){
   }
   h+=`</div>`;
   $('#app').innerHTML=h;
-  if(LS.get('hl',true))highlight($('#app .card'));
+  if(LS.get('hl',true))document.querySelectorAll('#app .en,#app .ent').forEach(highlight);
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const k=b.dataset.k;let a=(S.ans[id]||[]).slice();
     if(need===1)a=[k];else a=a.includes(k)?a.filter(x=>x!==k):(a.length<need?[...a,k]:a);
@@ -365,19 +373,33 @@ const _home=home;home=function(){resetMain();_home()};
 
 /* ---------- GLOSSARY PANEL ---------- */
 let glCat='Tất cả', glFocus=null;
-const glCats=['Tất cả','Phổ biến nhất',...new Set(GLOSS.map(g=>g.c))];
+const glCats=['Tất cả','⭐ Sổ từ của tôi','Phổ biến nhất',...new Set(GLOSS.map(g=>g.c))];
 $('#glChips').innerHTML=glCats.map(c=>`<button class="pill" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+const GIDX=new Map(GLOSS.map((g,i)=>[g,i]));
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function glDraw(){
   document.querySelectorAll('#glChips .pill').forEach(x=>x.classList.toggle('on',x.dataset.c===glCat));
-  const q=$('#glq').value.trim().toLowerCase();
-  let L=GLOSS.filter(g=>(glCat==='Tất cả'||glCat==='Phổ biến nhất'||g.c===glCat)&&(!q||(g.t+' '+g.v+' '+g.n).toLowerCase().includes(q)));
-  if(glCat==='Phổ biến nhất')L=L.slice().sort((a,b)=>b.k-a.k).slice(0,50);
-  const item=(g,f)=>`<div class="term ${f?'focus':''}"><span class="cnt">${g.k}×</span><b>${esc(g.t)}</b> — <span class="vn">${esc(g.v)}</span><div class="ds">${esc(g.n)}</div>${f?`<div class="mute" style="font-size:12px;margin-top:4px">${esc(g.c)}</div>`:''}</div>`;
+  const q=$('#glq').value.trim().toLowerCase(), saved=new Set(LS.get('words',[]));
+  let L=GLOSS.filter(g=>(glCat==='Tất cả'||glCat==='Phổ biến nhất'||(glCat==='⭐ Sổ từ của tôi'?saved.has(g.t):g.c===glCat))&&(!q||(g.t+' '+g.v+' '+g.n+' '+g.f.join(' ')).toLowerCase().includes(q)));
+  if(glCat==='Phổ biến nhất')L=L.slice().sort((a,b)=>b.k-a.k).slice(0,60);
+  const exH=(g)=>{if(!g.ex)return'';let x=esc(g.ex);const f=g.f.slice().sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+    try{x=x.replace(new RegExp('(?<![\\w-])('+f+')(?![\\w-])','i'),'<b>$1</b>')}catch(e){}return `<div class="ex">“${x}”</div>`};
+  const item=(g,f)=>`<div class="term ${f?'focus':''}" data-i="${GIDX.get(g)}"><span class="cnt">${g.k}×</span>
+    <b>${esc(g.t)}</b> <button class="say" data-say="${esc(g.t)}" title="Phát âm">🔊</button>${g.ipa?` <span class="ipa">${esc(g.ipa)}</span>`:''}${g.pos?` <span class="pos">${esc(g.pos)}</span>`:''}
+    <button class="star ${saved.has(g.t)?'on':''}" data-star="${esc(g.t)}" title="Lưu vào sổ từ">${saved.has(g.t)?'★':'☆'}</button>
+    <div class="vn">${esc(g.v)}</div>${g.n?`<div class="ds">${esc(g.n)}</div>`:''}${(f||glCat==='⭐ Sổ từ của tôi')?exH(g):''}${f?`<div class="mute" style="font-size:12px;margin-top:4px">${esc(g.c)}</div>`:''}</div>`;
   let h='';
+  if(lang==='vi')h+=`<div class="tip">💡 Đang ở chế độ VI — bật <b>VI+EN</b> hoặc <b>EN</b> để thấy từ tiếng Anh được gạch chân trong đề.</div>`;
   if(glFocus){h+=item(glFocus,1);L=L.filter(g=>g!==glFocus)}
-  h+=L.map(g=>item(g)).join('')||(glFocus?'':'<p class="mute">Không tìm thấy.</p>');
+  h+=L.map(g=>item(g)).join('')||(glFocus?'':`<p class="mute">${glCat==='⭐ Sổ từ của tôi'?'Chưa lưu từ nào — bấm ☆ cạnh một từ để lưu.':'Không tìm thấy.'}</p>`);
   $('#gll').innerHTML=h;$('#gll').scrollTop=0;
 }
+$('#gll').onclick=e=>{
+  const sy=e.target.closest('[data-say]');if(sy){speak(sy.dataset.say);return}
+  const st=e.target.closest('[data-star]');if(st){const t=st.dataset.star;let w=LS.get('words',[]);w=w.includes(t)?w.filter(x=>x!==t):[...w,t];LS.set('words',w);
+    st.classList.toggle('on',w.includes(t));st.textContent=w.includes(t)?'★':'☆';return}
+  const it=e.target.closest('.term');if(it&&!it.classList.contains('focus')){glFocus=GLOSS[+it.dataset.i];glDraw()}
+};
 function glOpen(g){
   document.body.classList.add('gl-open');$('#glBtn').classList.add('on');
   if(g){glFocus=g;$('#glq').value='';glCat='Tất cả'}
@@ -389,9 +411,8 @@ $('#glBtn').onclick=()=>document.body.classList.contains('gl-open')?glClose():gl
 $('#glClose').onclick=glClose;
 $('#glq').oninput=()=>{glFocus=null;glDraw()};
 $('#glChips').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){glCat=c;glFocus=null;glDraw()}};
-const NOHL=new Set(['tool','agent','prompt','context','token','schema','commit','merge','Read','Edit','Bash','scope','required','Claude Code','refund','policy','consistent','claim','diff','codebase','pipeline','reviewer','finding','legacy','retry','skill','hook','subagent','coordinator']);
 const glMap={};const pats=[[],[]];
-GLOSS.forEach(g=>{if(NOHL.has(g.t))return;g.f.forEach(f=>{const cs=/^[A-Z][A-Za-z]*$/.test(f)||/^[A-Z]{2,}$/.test(f);glMap[cs?f:f.toLowerCase()]=g;pats[cs?0:1].push(f)})});
+GLOSS.forEach(g=>g.f.forEach(f=>{const k=f.toLowerCase();if(glMap[k])return;glMap[k]=g;pats[1].push(f)}));
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const mk=(a,fl)=>a.length?new RegExp('(?<![\\w\\-])('+a.sort((x,y)=>y.length-x.length).map(reEsc).join('|')+')(?![\\w\\-])',fl):null;
 const glRe=[mk(pats[0],'g'),mk(pats[1],'gi')];
@@ -405,7 +426,7 @@ function highlight(root){
     f.append(t.slice(pos));n.replaceWith(f)});
 }
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.gl');if(!el)return;e.preventDefault();e.stopPropagation();
-  const g=glMap[el.dataset.g]||glMap[el.dataset.g.toLowerCase()];if(!g)return;
+  const g=glMap[el.dataset.g.toLowerCase()];if(!g)return;
   document.querySelectorAll('.gl.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');glOpen(g)},true);
 
 /* ---------- SYNC qua GitHub (progress.json trong repo private) ---------- */

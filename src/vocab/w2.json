@@ -1,0 +1,2740 @@
+[
+ [
+  "Động từ",
+  "suppress",
+  "/səˈprɛs/",
+  "v",
+  "chặn, ẩn đi, không cho hiện",
+  "suppress warnings = tắt cảnh báo",
+  [
+   "suppress"
+  ]
+ ],
+ [
+  "Động từ",
+  "bypass",
+  "/ˈbaɪpæs/",
+  "v",
+  "đi vòng qua, lách qua (bỏ qua kiểm tra)",
+  "bypass the hook = lách khỏi hook",
+  [
+   "bypass"
+  ]
+ ],
+ [
+  "Động từ",
+  "audit",
+  "/ˈɔːdɪt/",
+  "v",
+  "kiểm tra, rà soát (để đối chiếu/truy vết)",
+  "cũng là danh từ: audit log",
+  [
+   "audits",
+   "audited",
+   "auditors"
+  ]
+ ],
+ [
+  "Động từ",
+  "inherit",
+  "/ɪnˈhɛrɪt/",
+  "v",
+  "thừa hưởng, kế thừa",
+  "subagent inherits context = nhận lại ngữ cảnh từ cha",
+  [
+   "inherits"
+  ]
+ ],
+ [
+  "Động từ",
+  "duplicate",
+  "/ˈduːplɪˌkeɪt/",
+  "v",
+  "nhân bản, làm trùng lặp",
+  "",
+  [
+   "duplicating"
+  ]
+ ],
+ [
+  "Động từ",
+  "compress",
+  "/kəmˈprɛs/",
+  "v",
+  "nén, rút gọn",
+  "",
+  [
+   "compress",
+   "compression"
+  ]
+ ],
+ [
+  "Động từ",
+  "exhaust",
+  "/ɪɡˈzɔːst/",
+  "v",
+  "dùng cạn, làm cạn kiệt",
+  "exhaust the budget/context = dùng hết",
+  [
+   "exhaust"
+  ]
+ ],
+ [
+  "Động từ",
+  "assign",
+  "/əˈsaɪn/",
+  "v",
+  "giao, phân công; gán",
+  "assign X to Y",
+  [
+   "assign",
+   "assigning"
+  ]
+ ],
+ [
+  "Động từ",
+  "annotate",
+  "/ˈænəˌteɪt/",
+  "v",
+  "chú thích, gắn ghi chú",
+  "",
+  [
+   "annotate",
+   "annotations"
+  ]
+ ],
+ [
+  "Động từ",
+  "leak",
+  "/liːk/",
+  "v",
+  "rò rỉ, lọt ra ngoài",
+  "dữ liệu nhạy cảm leak ra log",
+  [
+   "leak"
+  ]
+ ],
+ [
+  "Động từ",
+  "retrieve",
+  "/rɪˈtriːv/",
+  "v",
+  "truy xuất, lấy về",
+  "",
+  [
+   "retrieving",
+   "retrieved"
+  ]
+ ],
+ [
+  "Động từ",
+  "broaden",
+  "/ˈbrɔːdn/",
+  "v",
+  "mở rộng (phạm vi)",
+  "đồng nghĩa widen; ngược narrow",
+  [
+   "broaden"
+  ]
+ ],
+ [
+  "Động từ",
+  "widen",
+  "/ˈwaɪdn/",
+  "v",
+  "nới rộng, mở rộng",
+  "widen the scope",
+  [
+   "widen",
+   "wider"
+  ]
+ ],
+ [
+  "Động từ",
+  "abort",
+  "/əˈbɔːrt/",
+  "v",
+  "huỷ ngang, dừng hẳn giữa chừng",
+  "",
+  [
+   "abort"
+  ]
+ ],
+ [
+  "Động từ",
+  "cite",
+  "/saɪt/",
+  "v",
+  "trích dẫn, dẫn nguồn",
+  "citation = trích dẫn",
+  [
+   "citing",
+   "cited"
+  ]
+ ],
+ [
+  "Động từ",
+  "interpret",
+  "/ɪnˈtɜːrprɪt/",
+  "v",
+  "diễn giải, hiểu theo cách",
+  "",
+  [
+   "interpret"
+  ]
+ ],
+ [
+  "Động từ",
+  "invalidate",
+  "/ɪnˈvælɪˌdeɪt/",
+  "v",
+  "làm mất hiệu lực, làm vô hiệu",
+  "invalidates the cache = làm cache hết dùng được",
+  [
+   "invalidates"
+  ]
+ ],
+ [
+  "Động từ",
+  "encounter",
+  "/ɪnˈkaʊntər/",
+  "v",
+  "gặp phải (vấn đề, trường hợp)",
+  "",
+  [
+   "encounters"
+  ]
+ ],
+ [
+  "Động từ",
+  "discard",
+  "/dɪˈskɑːrd/",
+  "v",
+  "loại bỏ, vứt đi",
+  "",
+  [
+   "discarded"
+  ]
+ ],
+ [
+  "Động từ",
+  "contradict",
+  "/ˌkɑːntrəˈdɪkt/",
+  "v",
+  "mâu thuẫn với, trái ngược",
+  "",
+  [
+   "contradict",
+   "contradicted"
+  ]
+ ],
+ [
+  "Động từ",
+  "confuse",
+  "/kənˈfjuːz/",
+  "v",
+  "làm lẫn lộn, gây nhầm",
+  "confuse A with B = nhầm A với B",
+  [
+   "confuses"
+  ]
+ ],
+ [
+  "Động từ",
+  "reconcile",
+  "/ˈrɛkənˌsaɪl/",
+  "v",
+  "đối chiếu cho khớp; hoà giải mâu thuẫn",
+  "reconcile two sources = đối chiếu hai nguồn cho khớp",
+  [
+   "reconcile"
+  ]
+ ],
+ [
+  "Động từ",
+  "honor",
+  "/ˈɑːnər/",
+  "v",
+  "tuân thủ, làm theo (quy tắc, yêu cầu)",
+  "không phải 'vinh danh'; Anh-Anh viết honour",
+  [
+   "honour",
+   "honours"
+  ]
+ ],
+ [
+  "Động từ",
+  "weigh",
+  "/weɪ/",
+  "v",
+  "cân nhắc, so sánh",
+  "weigh A against B",
+  [
+   "weigh"
+  ]
+ ],
+ [
+  "Động từ",
+  "wrap",
+  "/ræp/",
+  "v",
+  "bọc, gói (bên ngoài một hàm/đối tượng)",
+  "wrapper = lớp bọc",
+  [
+   "wraps",
+   "wrapped"
+  ]
+ ],
+ [
+  "Động từ",
+  "expose",
+  "/ɪkˈspoʊz/",
+  "v",
+  "phơi ra, cung cấp ra ngoài (cho agent dùng)",
+  "expose a tool = cung cấp tool",
+  [
+   "exposed",
+   "exposing"
+  ]
+ ],
+ [
+  "Động từ",
+  "revert",
+  "/rɪˈvɜːrt/",
+  "v",
+  "hoàn tác, quay về trạng thái cũ",
+  "",
+  [
+   "revert",
+   "reverts"
+  ]
+ ],
+ [
+  "Động từ",
+  "differ",
+  "/ˈdɪfər/",
+  "v",
+  "khác nhau",
+  "differ from",
+  [
+   "differs"
+  ]
+ ],
+ [
+  "Động từ",
+  "degrade",
+  "/dɪˈɡreɪd/",
+  "v",
+  "suy giảm (chất lượng)",
+  "degradation = sự suy giảm",
+  [
+   "degrade",
+   "degradation"
+  ]
+ ],
+ [
+  "Động từ",
+  "satisfy",
+  "/ˈsætɪsˌfaɪ/",
+  "v",
+  "đáp ứng, thoả mãn (điều kiện)",
+  "satisfies the schema",
+  [
+   "satisfies",
+   "satisfy"
+  ]
+ ],
+ [
+  "Động từ",
+  "abandon",
+  "/əˈbændən/",
+  "v",
+  "bỏ dở, từ bỏ",
+  "",
+  [
+   "abandons"
+  ]
+ ],
+ [
+  "Động từ",
+  "recognize",
+  "/ˈrɛkəɡˌnaɪz/",
+  "v",
+  "nhận ra, nhận diện",
+  "Anh-Anh: recognise",
+  [
+   "recognise",
+   "recognize"
+  ]
+ ],
+ [
+  "Động từ",
+  "proceed",
+  "/proʊˈsiːd/",
+  "v",
+  "tiếp tục, tiến hành",
+  "proceed with X",
+  [
+   "proceeds"
+  ]
+ ],
+ [
+  "Động từ",
+  "integrate",
+  "/ˈɪntɪˌɡreɪt/",
+  "v",
+  "tích hợp",
+  "",
+  [
+   "integrates"
+  ]
+ ],
+ [
+  "Động từ",
+  "evolve",
+  "/ɪˈvɑːlv/",
+  "v",
+  "thay đổi dần, phát triển dần",
+  "",
+  [
+   "evolving"
+  ]
+ ],
+ [
+  "Động từ",
+  "rephrase",
+  "/riːˈfreɪz/",
+  "v",
+  "diễn đạt lại",
+  "",
+  [
+   "rephrase"
+  ]
+ ],
+ [
+  "Động từ",
+  "diagnose",
+  "/ˌdaɪəɡˈnoʊs/",
+  "v",
+  "chẩn đoán, tìm nguyên nhân lỗi",
+  "diagnostic (adj) = để chẩn đoán",
+  [
+   "diagnose",
+   "diagnostic"
+  ]
+ ],
+ [
+  "Động từ",
+  "override",
+  "/ˌoʊvərˈraɪd/",
+  "v",
+  "ghi đè, lấn át (quy tắc khác)",
+  "",
+  [
+   "overrides"
+  ]
+ ],
+ [
+  "Động từ",
+  "recompute",
+  "/ˌriːkəmˈpjuːt/",
+  "v",
+  "tính lại",
+  "",
+  [
+   "recompute"
+  ]
+ ],
+ [
+  "Động từ",
+  "survive",
+  "/sərˈvaɪv/",
+  "v",
+  "tồn tại qua được, còn nguyên sau (khi restart/compact)",
+  "survive a restart = không mất khi khởi động lại",
+  [
+   "survive"
+  ]
+ ],
+ [
+  "Động từ",
+  "intercept",
+  "/ˌɪntərˈsɛpt/",
+  "v",
+  "chặn giữa đường, bắt lại",
+  "interception = việc chặn",
+  [
+   "interception"
+  ]
+ ],
+ [
+  "Động từ",
+  "redirect",
+  "/ˌriːdəˈrɛkt/",
+  "v",
+  "chuyển hướng",
+  "",
+  [
+   "redirects"
+  ]
+ ],
+ [
+  "Động từ",
+  "evaluate",
+  "/ɪˈvæljuˌeɪt/",
+  "v",
+  "đánh giá",
+  "",
+  [
+   "evaluates",
+   "evaluated"
+  ]
+ ],
+ [
+  "Động từ",
+  "scrape",
+  "/skreɪp/",
+  "v",
+  "cào, thu thập dữ liệu (từ web)",
+  "",
+  [
+   "scraped"
+  ]
+ ],
+ [
+  "Động từ",
+  "consolidate",
+  "/kənˈsɑːlɪˌdeɪt/",
+  "v",
+  "hợp nhất, gom lại một chỗ",
+  "consolidation (n)",
+  [
+   "consolidate",
+   "consolidation"
+  ]
+ ],
+ [
+  "Động từ",
+  "burn",
+  "/bɜːrn/",
+  "v",
+  "tiêu tốn, đốt (tiền/token/lượt) vô ích",
+  "burning retries = phí lượt retry",
+  [
+   "burning",
+   "burns"
+  ]
+ ],
+ [
+  "Động từ",
+  "hang",
+  "/hæŋ/",
+  "v",
+  "treo, đứng im không phản hồi",
+  "",
+  [
+   "hangs",
+   "hanging"
+  ]
+ ],
+ [
+  "Động từ",
+  "populate",
+  "/ˈpɑːpjəˌleɪt/",
+  "v",
+  "điền dữ liệu vào",
+  "populate a field",
+  [
+   "populate"
+  ]
+ ],
+ [
+  "Động từ",
+  "tighten",
+  "/ˈtaɪtn/",
+  "v",
+  "siết chặt, làm chặt hơn",
+  "ngược loosen",
+  [
+   "tighten",
+   "tightly"
+  ]
+ ],
+ [
+  "Động từ",
+  "correlate",
+  "/ˈkɔːrəˌleɪt/",
+  "v",
+  "đối chiếu, liên kết tương quan",
+  "correlation ID = mã liên kết các bản ghi",
+  [
+   "correlate",
+   "correlation"
+  ]
+ ],
+ [
+  "Động từ",
+  "encourage",
+  "/ɪnˈkɜːrɪdʒ/",
+  "v",
+  "khuyến khích",
+  "",
+  [
+   "encourage"
+  ]
+ ],
+ [
+  "Động từ",
+  "exceed",
+  "/ɪkˈsiːd/",
+  "v",
+  "vượt quá",
+  "",
+  [
+   "exceeding"
+  ]
+ ],
+ [
+  "Động từ",
+  "declare",
+  "/dɪˈklɛr/",
+  "v",
+  "khai báo, tuyên bố",
+  "",
+  [
+   "declare"
+  ]
+ ],
+ [
+  "Động từ",
+  "permit",
+  "/pərˈmɪt/",
+  "v",
+  "cho phép",
+  "",
+  [
+   "permitted"
+  ]
+ ],
+ [
+  "Động từ",
+  "partition",
+  "/pɑːrˈtɪʃən/",
+  "v",
+  "chia thành phần, phân vùng",
+  "",
+  [
+   "partition"
+  ]
+ ],
+ [
+  "Động từ",
+  "overlap",
+  "/ˌoʊvərˈlæp/",
+  "v",
+  "chồng lấn, trùng một phần",
+  "",
+  [
+   "overlap"
+  ]
+ ],
+ [
+  "Động từ",
+  "generalize",
+  "/ˈdʒɛnərəˌlaɪz/",
+  "v",
+  "khái quát hoá, áp dụng được cho trường hợp mới",
+  "model generalizes = làm đúng cả case chưa thấy",
+  [
+   "generalize"
+  ]
+ ],
+ [
+  "Động từ",
+  "dismiss",
+  "/dɪsˈmɪs/",
+  "v",
+  "gạt bỏ, bác bỏ (cảnh báo/finding)",
+  "dismissal (n)",
+  [
+   "dismissed",
+   "dismissals"
+  ]
+ ],
+ [
+  "Động từ",
+  "construct",
+  "/kənˈstrʌkt/",
+  "v",
+  "xây dựng, tạo ra",
+  "",
+  [
+   "construct"
+  ]
+ ],
+ [
+  "Động từ",
+  "persist",
+  "/pərˈsɪst/",
+  "v",
+  "lưu bền; vẫn còn tồn tại",
+  "persistent (adj) = bền, lâu dài",
+  [
+   "persist",
+   "persistent"
+  ]
+ ],
+ [
+  "Động từ",
+  "restate",
+  "/riːˈsteɪt/",
+  "v",
+  "nhắc lại, phát biểu lại",
+  "",
+  [
+   "restated"
+  ]
+ ],
+ [
+  "Động từ",
+  "derive",
+  "/dɪˈraɪv/",
+  "v",
+  "suy ra, rút ra từ",
+  "derive X from Y",
+  [
+   "derives",
+   "re-derive"
+  ]
+ ],
+ [
+  "Động từ",
+  "illustrate",
+  "/ˈɪləˌstreɪt/",
+  "v",
+  "minh hoạ",
+  "",
+  [
+   "illustrate"
+  ]
+ ],
+ [
+  "Động từ",
+  "attach",
+  "/əˈtætʃ/",
+  "v",
+  "đính kèm, gắn vào",
+  "",
+  [
+   "attaches"
+  ]
+ ],
+ [
+  "Động từ",
+  "underperform",
+  "/ˌʌndərpərˈfɔːrm/",
+  "v",
+  "hoạt động kém hơn kỳ vọng",
+  "",
+  [
+   "underperform"
+  ]
+ ],
+ [
+  "Động từ",
+  "recover",
+  "/rɪˈkʌvər/",
+  "v",
+  "phục hồi, xử lý lại được sau lỗi",
+  "unrecoverable = không thể phục hồi",
+  [
+   "recovers",
+   "unrecoverable"
+  ]
+ ],
+ [
+  "Động từ",
+  "dominate",
+  "/ˈdɑːmɪˌneɪt/",
+  "v",
+  "chiếm phần lớn, lấn át",
+  "dominated by nits = toàn lỗi vặt",
+  [
+   "dominate",
+   "dominated"
+  ]
+ ],
+ [
+  "Động từ",
+  "converge",
+  "/kənˈvɜːrdʒ/",
+  "v",
+  "hội tụ, dần đi đến cùng một kết quả",
+  "",
+  [
+   "converging"
+  ]
+ ],
+ [
+  "Động từ",
+  "replay",
+  "/riːˈpleɪ/",
+  "v",
+  "phát lại, chạy lại (lịch sử)",
+  "",
+  [
+   "replays",
+   "replaying"
+  ]
+ ],
+ [
+  "Động từ",
+  "refuse",
+  "/rɪˈfjuːz/",
+  "v",
+  "từ chối",
+  "refusal (n)",
+  [
+   "refuses",
+   "refusal"
+  ]
+ ],
+ [
+  "Động từ",
+  "span",
+  "/spæn/",
+  "v",
+  "trải dài qua, bao trùm (nhiều thư mục/phiên)",
+  "a task spans several directories",
+  [
+   "spans"
+  ]
+ ],
+ [
+  "Động từ",
+  "adjust",
+  "/əˈdʒʌst/",
+  "v",
+  "điều chỉnh",
+  "",
+  [
+   "adjust"
+  ]
+ ],
+ [
+  "Động từ",
+  "occur",
+  "/əˈkɜːr/",
+  "v",
+  "xảy ra",
+  "",
+  [
+   "occurred"
+  ]
+ ],
+ [
+  "Động từ",
+  "invent",
+  "/ɪnˈvɛnt/",
+  "v",
+  "bịa ra, tự chế",
+  "inventing a phrase = tự đặt cụm từ (không có thật)",
+  [
+   "inventing"
+  ]
+ ],
+ [
+  "Động từ",
+  "collapse",
+  "/kəˈlæps/",
+  "v",
+  "gộp lại, thu gọn; sụp đổ",
+  "collapse into one = gộp thành một",
+  [
+   "collapse"
+  ]
+ ],
+ [
+  "Động từ",
+  "omit",
+  "/oʊˈmɪt/",
+  "v",
+  "bỏ sót, bỏ đi",
+  "",
+  [
+   "omitted"
+  ]
+ ],
+ [
+  "Động từ",
+  "trim",
+  "/trɪm/",
+  "v",
+  "cắt bớt, tỉa gọn",
+  "",
+  [
+   "trimmed"
+  ]
+ ],
+ [
+  "Động từ",
+  "drift",
+  "/drɪft/",
+  "v",
+  "trôi dần, lệch dần khỏi mục tiêu",
+  "",
+  [
+   "drifting"
+  ]
+ ],
+ [
+  "Động từ",
+  "decline",
+  "/dɪˈklaɪn/",
+  "v",
+  "từ chối (lịch sự); giảm",
+  "declines the request",
+  [
+   "declines"
+  ]
+ ],
+ [
+  "Động từ",
+  "supersede",
+  "/ˌsuːpərˈsiːd/",
+  "v",
+  "thay thế (cái cũ), có hiệu lực thay",
+  "superseded = đã bị thay bởi cái mới",
+  [
+   "supersedes",
+   "superseded"
+  ]
+ ],
+ [
+  "Động từ",
+  "propagate",
+  "/ˈprɑːpəˌɡeɪt/",
+  "v",
+  "lan truyền, truyền tiếp",
+  "",
+  [
+   "propagated"
+  ]
+ ],
+ [
+  "Động từ",
+  "flatten",
+  "/ˈflætn/",
+  "v",
+  "làm phẳng (cấu trúc lồng)",
+  "",
+  [
+   "flatten"
+  ]
+ ],
+ [
+  "Động từ",
+  "mask",
+  "/mæsk/",
+  "v",
+  "che, ẩn (dữ liệu nhạy cảm)",
+  "unmasked = chưa bị che",
+  [
+   "masks",
+   "unmasked"
+  ]
+ ],
+ [
+  "Động từ",
+  "mandate",
+  "/ˈmændeɪt/",
+  "v",
+  "bắt buộc, quy định phải",
+  "cũng là danh từ: yêu cầu bắt buộc",
+  [
+   "mandates",
+   "mandate"
+  ]
+ ],
+ [
+  "Động từ",
+  "absorb",
+  "/əbˈzɔːrb/",
+  "v",
+  "hấp thụ, gánh lấy (chi phí/lỗi)",
+  "",
+  [
+   "absorbs"
+  ]
+ ],
+ [
+  "Động từ",
+  "reproduce",
+  "/ˌriːprəˈduːs/",
+  "v",
+  "tái hiện (lỗi)",
+  "reproduce the bug",
+  [
+   "reproduce",
+   "reproduces"
+  ]
+ ],
+ [
+  "Động từ",
+  "slip",
+  "/slɪp/",
+  "v",
+  "lọt qua (không bị phát hiện)",
+  "slipped through = lọt lưới",
+  [
+   "slipped"
+  ]
+ ],
+ [
+  "Động từ",
+  "bury",
+  "/ˈbɛri/",
+  "v",
+  "chôn vùi, lẫn sâu bên trong",
+  "buried in a long document",
+  [
+   "buried"
+  ]
+ ],
+ [
+  "Động từ",
+  "capture",
+  "/ˈkæptʃər/",
+  "v",
+  "ghi lại, nắm bắt",
+  "",
+  [
+   "captured"
+  ]
+ ],
+ [
+  "Động từ",
+  "mirror",
+  "/ˈmɪrər/",
+  "v",
+  "phản chiếu, sao y",
+  "n: bản sao (local mirror)",
+  [
+   "mirror"
+  ]
+ ],
+ [
+  "Động từ",
+  "activate",
+  "/ˈæktɪˌveɪt/",
+  "v",
+  "kích hoạt",
+  "",
+  [
+   "activates"
+  ]
+ ],
+ [
+  "Động từ",
+  "verify",
+  "/ˈvɛrɪˌfaɪ/",
+  "v",
+  "xác minh",
+  "unverified = chưa xác minh",
+  [
+   "verifying",
+   "verifies",
+   "unverified"
+  ]
+ ],
+ [
+  "Động từ",
+  "crowd out",
+  "/kraʊd aʊt/",
+  "v",
+  "chèn ép, chiếm hết chỗ",
+  "crowd out the context window",
+  [
+   "crowd"
+  ]
+ ],
+ [
+  "Động từ",
+  "spell out",
+  "/spɛl aʊt/",
+  "v",
+  "nói rõ ràng, nêu chi tiết",
+  "spelling = chính tả",
+  [
+   "spell"
+  ]
+ ],
+ [
+  "Động từ",
+  "rotate",
+  "/ˈroʊteɪt/",
+  "v",
+  "luân phiên, xoay vòng (key, log)",
+  "",
+  [
+   "rotate"
+  ]
+ ],
+ [
+  "Động từ",
+  "onboard",
+  "/ˈɑːnˌbɔːrd/",
+  "v",
+  "đưa (người mới) vào làm quen hệ thống",
+  "",
+  [
+   "onboards"
+  ]
+ ],
+ [
+  "Động từ",
+  "echo",
+  "/ˈɛkoʊ/",
+  "v",
+  "lặp lại, nhắc lại y nguyên",
+  "",
+  [
+   "echo"
+  ]
+ ],
+ [
+  "Danh từ",
+  "occurrence",
+  "/əˈkɜːrəns/",
+  "n",
+  "lần xuất hiện, sự việc xảy ra",
+  "",
+  [
+   "occurrence"
+  ]
+ ],
+ [
+  "Danh từ",
+  "dispute",
+  "/dɪˈspjuːt/",
+  "n",
+  "tranh chấp, khiếu nại",
+  "billing dispute",
+  [
+   "disputes"
+  ]
+ ],
+ [
+  "Danh từ",
+  "constraint",
+  "/kənˈstreɪnt/",
+  "n",
+  "ràng buộc, giới hạn",
+  "",
+  [
+   "constraint"
+  ]
+ ],
+ [
+  "Danh từ",
+  "bibliography",
+  "/ˌbɪbliˈɑːɡrəfi/",
+  "n",
+  "danh mục tài liệu tham khảo",
+  "",
+  [
+   "bibliography"
+  ]
+ ],
+ [
+  "Danh từ",
+  "variation",
+  "/ˌvɛriˈeɪʃən/",
+  "n",
+  "biến thể, sự khác biệt",
+  "variant (n) = biến thể",
+  [
+   "variations",
+   "variant",
+   "variants"
+  ]
+ ],
+ [
+  "Danh từ",
+  "remit",
+  "/ˈriːmɪt/",
+  "n",
+  "phạm vi trách nhiệm",
+  "outside its remit = ngoài phạm vi nó phụ trách",
+  [
+   "remit"
+  ]
+ ],
+ [
+  "Danh từ",
+  "conflict",
+  "/ˈkɑːnflɪkt/",
+  "n",
+  "xung đột, mâu thuẫn",
+  "",
+  [
+   "conflict",
+   "conflicts"
+  ]
+ ],
+ [
+  "Danh từ",
+  "placeholder",
+  "/ˈpleɪsˌhoʊldər/",
+  "n",
+  "giá trị giữ chỗ, tạm thời",
+  "",
+  [
+   "placeholder"
+  ]
+ ],
+ [
+  "Danh từ",
+  "strictness",
+  "/ˈstrɪktnəs/",
+  "n",
+  "mức độ nghiêm ngặt",
+  "",
+  [
+   "strictness"
+  ]
+ ],
+ [
+  "Danh từ",
+  "methodology",
+  "/ˌmɛθəˈdɑːlədʒi/",
+  "n",
+  "phương pháp luận, cách làm",
+  "",
+  [
+   "methodology"
+  ]
+ ],
+ [
+  "Danh từ",
+  "correctness",
+  "/kəˈrɛktnəs/",
+  "n",
+  "tính đúng đắn",
+  "",
+  [
+   "correctness"
+  ]
+ ],
+ [
+  "Danh từ",
+  "goodwill",
+  "/ˌɡʊdˈwɪl/",
+  "n",
+  "thiện chí (goodwill credit = tiền bồi hoàn xoa dịu khách)",
+  "",
+  [
+   "goodwill"
+  ]
+ ],
+ [
+  "Danh từ",
+  "concern",
+  "/kənˈsɜːrn/",
+  "n",
+  "mối lo ngại; vấn đề cần quan tâm",
+  "separation of concerns = tách trách nhiệm",
+  [
+   "concern"
+  ]
+ ],
+ [
+  "Danh từ",
+  "capability",
+  "/ˌkeɪpəˈbɪləti/",
+  "n",
+  "khả năng, năng lực",
+  "",
+  [
+   "capabilities"
+  ]
+ ],
+ [
+  "Danh từ",
+  "retention",
+  "/rɪˈtɛnʃən/",
+  "n",
+  "sự lưu giữ (dữ liệu), thời hạn giữ",
+  "retention policy",
+  [
+   "retention"
+  ]
+ ],
+ [
+  "Danh từ",
+  "clause",
+  "/klɔːz/",
+  "n",
+  "điều khoản; mệnh đề",
+  "",
+  [
+   "clause"
+  ]
+ ],
+ [
+  "Danh từ",
+  "assertion",
+  "/əˈsɜːrʃən/",
+  "n",
+  "khẳng định; lệnh assert trong test",
+  "",
+  [
+   "assertions"
+  ]
+ ],
+ [
+  "Danh từ",
+  "trend",
+  "/trɛnd/",
+  "n",
+  "xu hướng",
+  "",
+  [
+   "trend"
+  ]
+ ],
+ [
+  "Danh từ",
+  "correction",
+  "/kəˈrɛkʃən/",
+  "n",
+  "sự sửa lỗi, đính chính",
+  "",
+  [
+   "corrections"
+  ]
+ ],
+ [
+  "Danh từ",
+  "entity",
+  "/ˈɛntɪti/",
+  "n",
+  "thực thể (người, tổ chức, đối tượng)",
+  "",
+  [
+   "entities"
+  ]
+ ],
+ [
+  "Danh từ",
+  "subset",
+  "/ˈsʌbˌsɛt/",
+  "n",
+  "tập con, một phần",
+  "",
+  [
+   "subset"
+  ]
+ ],
+ [
+  "Danh từ",
+  "stampede",
+  "/stæmˈpiːd/",
+  "n",
+  "sự ồ ạt đổ dồn (cache stampede: nhiều request cùng tái tạo cache)",
+  "",
+  [
+   "stampede"
+  ]
+ ],
+ [
+  "Danh từ",
+  "submission",
+  "/səbˈmɪʃən/",
+  "n",
+  "bài/hồ sơ nộp",
+  "",
+  [
+   "submissions"
+  ]
+ ],
+ [
+  "Danh từ",
+  "inventory",
+  "/ˈɪnvənˌtɔːri/",
+  "n",
+  "danh mục kiểm kê; hàng tồn kho",
+  "",
+  [
+   "inventory"
+  ]
+ ],
+ [
+  "Danh từ",
+  "dimension",
+  "/dɪˈmɛnʃən/",
+  "n",
+  "khía cạnh, chiều (đánh giá)",
+  "",
+  [
+   "dimension"
+  ]
+ ],
+ [
+  "Danh từ",
+  "refinement",
+  "/rɪˈfaɪnmənt/",
+  "n",
+  "sự tinh chỉnh, cải tiến dần",
+  "",
+  [
+   "refinement"
+  ]
+ ],
+ [
+  "Danh từ",
+  "criterion",
+  "/kraɪˈtɪriən/",
+  "n",
+  "tiêu chí",
+  "số nhiều: criteria",
+  [
+   "criterion"
+  ]
+ ],
+ [
+  "Danh từ",
+  "ambiguity",
+  "/ˌæmbɪˈɡjuːəti/",
+  "n",
+  "sự mơ hồ, nhập nhằng",
+  "ambiguous (adj)",
+  [
+   "ambiguity"
+  ]
+ ],
+ [
+  "Danh từ",
+  "redaction",
+  "/rɪˈdækʃən/",
+  "n",
+  "sự che/xoá thông tin nhạy cảm",
+  "",
+  [
+   "redaction"
+  ]
+ ],
+ [
+  "Danh từ",
+  "restriction",
+  "/rɪˈstrɪkʃən/",
+  "n",
+  "sự hạn chế, giới hạn",
+  "",
+  [
+   "restrictions",
+   "restriction"
+  ]
+ ],
+ [
+  "Danh từ",
+  "visibility",
+  "/ˌvɪzəˈbɪləti/",
+  "n",
+  "khả năng nhìn thấy/quan sát",
+  "",
+  [
+   "visibility"
+  ]
+ ],
+ [
+  "Danh từ",
+  "interruption",
+  "/ˌɪntəˈrʌpʃən/",
+  "n",
+  "sự gián đoạn",
+  "",
+  [
+   "interruption"
+  ]
+ ],
+ [
+  "Danh từ",
+  "hierarchy",
+  "/ˈhaɪəˌrɑːrki/",
+  "n",
+  "thứ bậc, phân cấp",
+  "",
+  [
+   "hierarchy"
+  ]
+ ],
+ [
+  "Danh từ",
+  "bound",
+  "/baʊnd/",
+  "n",
+  "giới hạn (trên/dưới)",
+  "out of bounds = vượt giới hạn",
+  [
+   "bounds"
+  ]
+ ],
+ [
+  "Danh từ",
+  "directive",
+  "/dɪˈrɛktɪv/",
+  "n",
+  "chỉ thị, mệnh lệnh",
+  "",
+  [
+   "directives"
+  ]
+ ],
+ [
+  "Danh từ",
+  "commitment",
+  "/kəˈmɪtmənt/",
+  "n",
+  "cam kết (vd SLA)",
+  "",
+  [
+   "commitment",
+   "commitments"
+  ]
+ ],
+ [
+  "Danh từ",
+  "inspection",
+  "/ɪnˈspɛkʃən/",
+  "n",
+  "sự kiểm tra kỹ",
+  "",
+  [
+   "inspection"
+  ]
+ ],
+ [
+  "Danh từ",
+  "bias",
+  "/ˈbaɪəs/",
+  "n",
+  "thiên kiến, thiên lệch",
+  "anchoring bias = bị neo vào đáp án trước",
+  [
+   "bias"
+  ]
+ ],
+ [
+  "Danh từ",
+  "chunk",
+  "/tʃʌŋk/",
+  "n",
+  "khúc, phần (dữ liệu chia nhỏ)",
+  "",
+  [
+   "chunk"
+  ]
+ ],
+ [
+  "Danh từ",
+  "flaw",
+  "/flɔː/",
+  "n",
+  "khiếm khuyết, lỗ hổng (logic/thiết kế)",
+  "",
+  [
+   "flaw"
+  ]
+ ],
+ [
+  "Danh từ",
+  "headcount",
+  "/ˈhɛdˌkaʊnt/",
+  "n",
+  "số lượng nhân sự",
+  "",
+  [
+   "headcount"
+  ]
+ ],
+ [
+  "Danh từ",
+  "backstop",
+  "/ˈbækˌstɑːp/",
+  "n",
+  "chốt chặn cuối, lớp bảo vệ dự phòng",
+  "",
+  [
+   "backstop"
+  ]
+ ],
+ [
+  "Danh từ",
+  "consequence",
+  "/ˈkɑːnsəˌkwɛns/",
+  "n",
+  "hậu quả",
+  "",
+  [
+   "consequence"
+  ]
+ ],
+ [
+  "Danh từ",
+  "ownership",
+  "/ˈoʊnərˌʃɪp/",
+  "n",
+  "quyền sở hữu, trách nhiệm phụ trách",
+  "",
+  [
+   "ownership"
+  ]
+ ],
+ [
+  "Danh từ",
+  "contractor",
+  "/ˈkɑːnˌtræktər/",
+  "n",
+  "nhà thầu, người làm hợp đồng",
+  "",
+  [
+   "contractor"
+  ]
+ ],
+ [
+  "Danh từ",
+  "prohibition",
+  "/ˌproʊəˈbɪʃən/",
+  "n",
+  "sự cấm, lệnh cấm",
+  "",
+  [
+   "prohibition"
+  ]
+ ],
+ [
+  "Danh từ",
+  "alignment",
+  "/əˈlaɪnmənt/",
+  "n",
+  "sự thống nhất, khớp nhau",
+  "",
+  [
+   "alignment"
+  ]
+ ],
+ [
+  "Danh từ",
+  "lens",
+  "/lɛnz/",
+  "n",
+  "góc nhìn (lăng kính)",
+  "through a security lens",
+  [
+   "lens"
+  ]
+ ],
+ [
+  "Danh từ",
+  "exclusion",
+  "/ɪkˈskluːʒən/",
+  "n",
+  "sự loại trừ",
+  "excluding (prep) = không tính",
+  [
+   "exclusion",
+   "excluding"
+  ]
+ ],
+ [
+  "Danh từ",
+  "remedy",
+  "/ˈrɛmədi/",
+  "n",
+  "biện pháp khắc phục",
+  "",
+  [
+   "remedy"
+  ]
+ ],
+ [
+  "Danh từ",
+  "transcript",
+  "/ˈtrænskrɪpt/",
+  "n",
+  "bản ghi lại hội thoại/lời nói",
+  "",
+  [
+   "transcripts"
+  ]
+ ],
+ [
+  "Danh từ",
+  "snapshot",
+  "/ˈsnæpˌʃɑːt/",
+  "n",
+  "ảnh chụp trạng thái tại một thời điểm",
+  "",
+  [
+   "snapshot"
+  ]
+ ],
+ [
+  "Danh từ",
+  "remainder",
+  "/rɪˈmeɪndər/",
+  "n",
+  "phần còn lại",
+  "",
+  [
+   "remainder"
+  ]
+ ],
+ [
+  "Danh từ",
+  "tail",
+  "/teɪl/",
+  "n",
+  "phần đuôi (long tail: nhiều trường hợp hiếm)",
+  "",
+  [
+   "tail"
+  ]
+ ],
+ [
+  "Danh từ",
+  "interval",
+  "/ˈɪntərvəl/",
+  "n",
+  "khoảng thời gian (giữa các lần)",
+  "",
+  [
+   "interval"
+  ]
+ ],
+ [
+  "Danh từ",
+  "judgment",
+  "/ˈdʒʌdʒmənt/",
+  "n",
+  "sự phán đoán, đánh giá",
+  "Anh-Anh: judgement",
+  [
+   "judgement"
+  ]
+ ],
+ [
+  "Danh từ",
+  "outage",
+  "/ˈaʊtɪdʒ/",
+  "n",
+  "sự cố ngừng hoạt động",
+  "",
+  [
+   "outage"
+  ]
+ ],
+ [
+  "Danh từ",
+  "telemetry",
+  "/təˈlɛmətri/",
+  "n",
+  "dữ liệu đo đạc/giám sát từ xa",
+  "",
+  [
+   "telemetry"
+  ]
+ ],
+ [
+  "Danh từ",
+  "handful",
+  "/ˈhændfʊl/",
+  "n",
+  "một số ít, vài",
+  "a handful of = một nhúm, vài cái",
+  [
+   "handful"
+  ]
+ ],
+ [
+  "Danh từ",
+  "incident",
+  "/ˈɪnsɪdənt/",
+  "n",
+  "sự cố",
+  "",
+  [
+   "incidents"
+  ]
+ ],
+ [
+  "Danh từ",
+  "procurement",
+  "/proʊˈkjʊrmənt/",
+  "n",
+  "mua sắm, thu mua (của doanh nghiệp)",
+  "",
+  [
+   "procurement"
+  ]
+ ],
+ [
+  "Danh từ",
+  "disagreement",
+  "/ˌdɪsəˈɡriːmənt/",
+  "n",
+  "sự bất đồng",
+  "",
+  [
+   "disagreement",
+   "disagreements"
+  ]
+ ],
+ [
+  "Danh từ",
+  "aggregation",
+  "/ˌæɡrɪˈɡeɪʃən/",
+  "n",
+  "sự tổng hợp, gộp số liệu",
+  "",
+  [
+   "aggregation"
+  ]
+ ],
+ [
+  "Danh từ",
+  "emphasis",
+  "/ˈɛmfəsɪs/",
+  "n",
+  "sự nhấn mạnh",
+  "",
+  [
+   "emphasis"
+  ]
+ ],
+ [
+  "Danh từ",
+  "consumable",
+  "/kənˈsuːməbəl/",
+  "n",
+  "vật tư tiêu hao",
+  "adj: dùng được (output consumable by code)",
+  [
+   "consumable",
+   "consumables"
+  ]
+ ],
+ [
+  "Danh từ",
+  "artifact",
+  "/ˈɑːrtɪˌfækt/",
+  "n",
+  "sản phẩm đầu ra (file, báo cáo...)",
+  "Anh-Anh: artefact",
+  [
+   "artifact",
+   "artefacts"
+  ]
+ ],
+ [
+  "Danh từ",
+  "attribute",
+  "/ˈætrɪˌbjuːt/",
+  "n",
+  "thuộc tính",
+  "v /əˈtrɪbjuːt/: quy cho, gán nguồn",
+  [
+   "attribute",
+   "attributes"
+  ]
+ ],
+ [
+  "Tính từ",
+  "scattered",
+  "/ˈskætərd/",
+  "adj",
+  "rải rác, phân tán",
+  "",
+  [
+   "scattered"
+  ]
+ ],
+ [
+  "Tính từ",
+  "outdated",
+  "/ˌaʊtˈdeɪtɪd/",
+  "adj",
+  "lỗi thời, cũ",
+  "",
+  [
+   "outdated"
+  ]
+ ],
+ [
+  "Tính từ",
+  "torn",
+  "/tɔːrn/",
+  "adj",
+  "bị rách (tài liệu scan)",
+  "quá khứ phân từ của tear",
+  [
+   "torn"
+  ]
+ ],
+ [
+  "Tính từ",
+  "unreadable",
+  "/ʌnˈriːdəbəl/",
+  "adj",
+  "không đọc được",
+  "",
+  [
+   "unreadable"
+  ]
+ ],
+ [
+  "Tính từ",
+  "conversational",
+  "/ˌkɑːnvərˈseɪʃənəl/",
+  "adj",
+  "mang tính hội thoại, văn nói",
+  "",
+  [
+   "conversational"
+  ]
+ ],
+ [
+  "Tính từ",
+  "arbitrary",
+  "/ˈɑːrbɪˌtrɛri/",
+  "adj",
+  "tuỳ ý, bất kỳ (không theo quy tắc)",
+  "",
+  [
+   "arbitrary"
+  ]
+ ],
+ [
+  "Tính từ",
+  "thorough",
+  "/ˈθɜːroʊ/",
+  "adj",
+  "kỹ lưỡng, toàn diện",
+  "",
+  [
+   "thorough",
+   "thoroughly"
+  ]
+ ],
+ [
+  "Tính từ",
+  "usable",
+  "/ˈjuːzəbəl/",
+  "adj",
+  "dùng được",
+  "unusable = không dùng được",
+  [
+   "usable",
+   "unusable"
+  ]
+ ],
+ [
+  "Tính từ",
+  "novel",
+  "/ˈnɑːvəl/",
+  "adj",
+  "mới lạ, chưa từng gặp",
+  "không phải 'tiểu thuyết'",
+  [
+   "novel"
+  ]
+ ],
+ [
+  "Tính từ",
+  "well-formed",
+  "/ˌwɛlˈfɔːrmd/",
+  "adj",
+  "đúng định dạng, hợp lệ về cú pháp",
+  "",
+  [
+   "well-formed"
+  ]
+ ],
+ [
+  "Tính từ",
+  "truncated",
+  "/ˈtrʌŋkeɪtɪd/",
+  "adj",
+  "bị cắt cụt",
+  "truncate (v)",
+  [
+   "truncated",
+   "truncate"
+  ]
+ ],
+ [
+  "Tính từ",
+  "durable",
+  "/ˈdʊrəbəl/",
+  "adj",
+  "bền vững, lâu dài (không mất)",
+  "",
+  [
+   "durable"
+  ]
+ ],
+ [
+  "Tính từ",
+  "advisory",
+  "/ədˈvaɪzəri/",
+  "adj",
+  "mang tính khuyến nghị (không bắt buộc)",
+  "ngược enforced",
+  [
+   "advisory"
+  ]
+ ],
+ [
+  "Tính từ",
+  "clear-cut",
+  "/ˌklɪrˈkʌt/",
+  "adj",
+  "rõ ràng, dứt khoát (không mơ hồ)",
+  "",
+  [
+   "clear-cut"
+  ]
+ ],
+ [
+  "Tính từ",
+  "meaningful",
+  "/ˈmiːnɪŋfəl/",
+  "adj",
+  "có ý nghĩa, đáng kể",
+  "",
+  [
+   "meaningful"
+  ]
+ ],
+ [
+  "Tính từ",
+  "upward",
+  "/ˈʌpwərd/",
+  "adj",
+  "hướng lên trên",
+  "",
+  [
+   "upward"
+  ]
+ ],
+ [
+  "Tính từ",
+  "constant",
+  "/ˈkɑːnstənt/",
+  "adj",
+  "liên tục; không đổi",
+  "",
+  [
+   "constant"
+  ]
+ ],
+ [
+  "Tính từ",
+  "predefined",
+  "/ˌpriːdɪˈfaɪnd/",
+  "adj",
+  "định sẵn từ trước",
+  "",
+  [
+   "predefined"
+  ]
+ ],
+ [
+  "Tính từ",
+  "trivial",
+  "/ˈtrɪviəl/",
+  "adj",
+  "tầm thường, quá đơn giản",
+  "",
+  [
+   "trivial"
+  ]
+ ],
+ [
+  "Tính từ",
+  "worst-case",
+  "/ˌwɜːrstˈkeɪs/",
+  "adj",
+  "trong trường hợp xấu nhất",
+  "",
+  [
+   "worst-case",
+   "worst"
+  ]
+ ],
+ [
+  "Tính từ",
+  "literal",
+  "/ˈlɪtərəl/",
+  "adj",
+  "theo nghĩa đen, nguyên văn",
+  "",
+  [
+   "literal"
+  ]
+ ],
+ [
+  "Tính từ",
+  "inaccurate",
+  "/ɪnˈækjərət/",
+  "adj",
+  "không chính xác",
+  "",
+  [
+   "inaccurate"
+  ]
+ ],
+ [
+  "Tính từ",
+  "ongoing",
+  "/ˈɑːnˌɡoʊɪŋ/",
+  "adj",
+  "đang diễn ra, liên tục",
+  "",
+  [
+   "ongoing"
+  ]
+ ],
+ [
+  "Tính từ",
+  "periodic",
+  "/ˌpɪriˈɑːdɪk/",
+  "adj",
+  "định kỳ",
+  "",
+  [
+   "periodic",
+   "periodically"
+  ]
+ ],
+ [
+  "Tính từ",
+  "factual",
+  "/ˈfæktʃuəl/",
+  "adj",
+  "dựa trên sự thật",
+  "",
+  [
+   "factual"
+  ]
+ ],
+ [
+  "Tính từ",
+  "exponential",
+  "/ˌɛkspoʊˈnɛnʃəl/",
+  "adj",
+  "theo hàm mũ (exponential backoff)",
+  "",
+  [
+   "exponential"
+  ]
+ ],
+ [
+  "Tính từ",
+  "promotional",
+  "/prəˈmoʊʃənəl/",
+  "adj",
+  "mang tính quảng cáo, khuyến mãi",
+  "",
+  [
+   "promotional"
+  ]
+ ],
+ [
+  "Tính từ",
+  "sufficient",
+  "/səˈfɪʃənt/",
+  "adj",
+  "đủ",
+  "",
+  [
+   "sufficient"
+  ]
+ ],
+ [
+  "Tính từ",
+  "uneven",
+  "/ʌnˈiːvən/",
+  "adj",
+  "không đồng đều",
+  "",
+  [
+   "uneven"
+  ]
+ ],
+ [
+  "Tính từ",
+  "distinguishable",
+  "/dɪˈstɪŋɡwɪʃəbəl/",
+  "adj",
+  "có thể phân biệt được",
+  "",
+  [
+   "distinguishable"
+  ]
+ ],
+ [
+  "Tính từ",
+  "robust",
+  "/roʊˈbʌst/",
+  "adj",
+  "vững chắc, chịu lỗi tốt",
+  "",
+  [
+   "robust"
+  ]
+ ],
+ [
+  "Tính từ",
+  "oversized",
+  "/ˌoʊvərˈsaɪzd/",
+  "adj",
+  "quá khổ, quá lớn",
+  "",
+  [
+   "oversized"
+  ]
+ ],
+ [
+  "Tính từ",
+  "underlying",
+  "/ˌʌndərˈlaɪɪŋ/",
+  "adj",
+  "nằm bên dưới, gốc rễ",
+  "underlying cause = nguyên nhân gốc",
+  [
+   "underlying"
+  ]
+ ],
+ [
+  "Tính từ",
+  "unsupported",
+  "/ˌʌnsəˈpɔːrtɪd/",
+  "adj",
+  "không có căn cứ; không được hỗ trợ",
+  "unsupported claim = khẳng định không có nguồn",
+  [
+   "unsupported"
+  ]
+ ],
+ [
+  "Tính từ",
+  "tidy",
+  "/ˈtaɪdi/",
+  "adj",
+  "gọn gàng",
+  "v: dọn gọn (tidy the queue)",
+  [
+   "tidy"
+  ]
+ ],
+ [
+  "Tính từ",
+  "dependent",
+  "/dɪˈpɛndənt/",
+  "adj",
+  "phụ thuộc",
+  "depend on",
+  [
+   "dependent",
+   "depend"
+  ]
+ ],
+ [
+  "Tính từ",
+  "reachable",
+  "/ˈriːtʃəbəl/",
+  "adj",
+  "truy cập được, liên lạc được",
+  "",
+  [
+   "reachable"
+  ]
+ ],
+ [
+  "Tính từ",
+  "accidental",
+  "/ˌæksɪˈdɛntəl/",
+  "adj",
+  "vô tình, ngẫu nhiên",
+  "",
+  [
+   "accidental"
+  ]
+ ],
+ [
+  "Tính từ",
+  "competing",
+  "/kəmˈpiːtɪŋ/",
+  "adj",
+  "cạnh tranh, xung đột nhau",
+  "competing instructions",
+  [
+   "competing"
+  ]
+ ],
+ [
+  "Tính từ",
+  "unattended",
+  "/ˌʌnəˈtɛndɪd/",
+  "adj",
+  "không có người giám sát",
+  "",
+  [
+   "unattended"
+  ]
+ ],
+ [
+  "Tính từ",
+  "vague",
+  "/veɪɡ/",
+  "adj",
+  "mơ hồ, chung chung",
+  "",
+  [
+   "vague"
+  ]
+ ],
+ [
+  "Tính từ",
+  "precise",
+  "/prɪˈsaɪs/",
+  "adj",
+  "chính xác, cụ thể",
+  "",
+  [
+   "precise"
+  ]
+ ],
+ [
+  "Tính từ",
+  "informational",
+  "/ˌɪnfərˈmeɪʃənəl/",
+  "adj",
+  "chỉ để thông tin (không nghiêm trọng)",
+  "",
+  [
+   "informational"
+  ]
+ ],
+ [
+  "Tính từ",
+  "monetary",
+  "/ˈmɑːnəˌtɛri/",
+  "adj",
+  "liên quan đến tiền",
+  "",
+  [
+   "monetary"
+  ]
+ ],
+ [
+  "Tính từ",
+  "borderline",
+  "/ˈbɔːrdərˌlaɪn/",
+  "adj",
+  "nằm ở ranh giới, khó phân loại",
+  "",
+  [
+   "borderline"
+  ]
+ ],
+ [
+  "Tính từ",
+  "speculative",
+  "/ˈspɛkjələtɪv/",
+  "adj",
+  "mang tính phỏng đoán",
+  "",
+  [
+   "speculative"
+  ]
+ ],
+ [
+  "Tính từ",
+  "legitimate",
+  "/lɪˈdʒɪtɪmət/",
+  "adj",
+  "hợp lệ, chính đáng",
+  "",
+  [
+   "legitimate",
+   "legitimately"
+  ]
+ ],
+ [
+  "Tính từ",
+  "recurring",
+  "/rɪˈkɜːrɪŋ/",
+  "adj",
+  "lặp lại định kỳ",
+  "",
+  [
+   "recurring"
+  ]
+ ],
+ [
+  "Tính từ",
+  "untouched",
+  "/ʌnˈtʌtʃt/",
+  "adj",
+  "còn nguyên, không bị sửa",
+  "",
+  [
+   "untouched"
+  ]
+ ],
+ [
+  "Tính từ",
+  "unfinished",
+  "/ʌnˈfɪnɪʃt/",
+  "adj",
+  "chưa hoàn thành",
+  "",
+  [
+   "unfinished"
+  ]
+ ],
+ [
+  "Tính từ",
+  "neighboring",
+  "/ˈneɪbərɪŋ/",
+  "adj",
+  "lân cận, kế bên",
+  "Anh-Anh: neighbouring",
+  [
+   "neighbouring"
+  ]
+ ],
+ [
+  "Tính từ",
+  "authoritative",
+  "/əˈθɔːrəˌteɪtɪv/",
+  "adj",
+  "có thẩm quyền, là nguồn chuẩn",
+  "",
+  [
+   "authoritative"
+  ]
+ ],
+ [
+  "Tính từ",
+  "preliminary",
+  "/prɪˈlɪməˌnɛri/",
+  "adj",
+  "sơ bộ, ban đầu",
+  "",
+  [
+   "preliminary"
+  ]
+ ],
+ [
+  "Tính từ",
+  "routine",
+  "/ruːˈtiːn/",
+  "adj",
+  "thông thường, thường lệ",
+  "",
+  [
+   "routine"
+  ]
+ ],
+ [
+  "Tính từ",
+  "blind",
+  "/blaɪnd/",
+  "adj",
+  "không nhìn thấy (thông tin)",
+  "blind to X = không biết X",
+  [
+   "blind"
+  ]
+ ],
+ [
+  "Tính từ",
+  "unreliable",
+  "/ˌʌnrɪˈlaɪəbəl/",
+  "adj",
+  "không đáng tin cậy",
+  "",
+  [
+   "unreliable"
+  ]
+ ],
+ [
+  "Tính từ",
+  "inherent",
+  "/ɪnˈhɪrənt/",
+  "adj",
+  "vốn có, cố hữu",
+  "inherently (adv)",
+  [
+   "inherently"
+  ]
+ ],
+ [
+  "Tính từ",
+  "transactional",
+  "/trænˈzækʃənəl/",
+  "adj",
+  "theo giao dịch (nguyên tử)",
+  "transaction (n)",
+  [
+   "transactional",
+   "transaction"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "narrowly",
+  "/ˈnæroʊli/",
+  "adv",
+  "một cách hẹp, giới hạn chặt",
+  "narrowly scoped",
+  [
+   "narrowly"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "identically",
+  "/aɪˈdɛntɪkli/",
+  "adv",
+  "giống hệt nhau",
+  "",
+  [
+   "identically"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "purely",
+  "/ˈpjʊrli/",
+  "adv",
+  "thuần tuý, chỉ",
+  "",
+  [
+   "purely"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "continuously",
+  "/kənˈtɪnjuəsli/",
+  "adv",
+  "liên tục",
+  "",
+  [
+   "continuously"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "sequentially",
+  "/sɪˈkwɛnʃəli/",
+  "adv",
+  "tuần tự, lần lượt",
+  "ngược in parallel",
+  [
+   "sequentially"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "plausibly",
+  "/ˈplɔːzəbli/",
+  "adv",
+  "có vẻ hợp lý, có thể",
+  "could plausibly go either way",
+  [
+   "plausibly"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "syntactically",
+  "/sɪnˈtæktɪkli/",
+  "adv",
+  "về mặt cú pháp",
+  "thường đi với: valid but semantically wrong",
+  [
+   "syntactically"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "programmatically",
+  "/ˌproʊɡrəˈmætɪkli/",
+  "adv",
+  "bằng code (không thủ công)",
+  "",
+  [
+   "programmatically"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "incrementally",
+  "/ˌɪnkrəˈmɛntəli/",
+  "adv",
+  "từng bước, dần dần",
+  "",
+  [
+   "incrementally"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "outright",
+  "/ˈaʊtˌraɪt/",
+  "adv",
+  "thẳng thừng, hoàn toàn ngay lập tức",
+  "rejected outright = bị từ chối thẳng",
+  [
+   "outright"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "autonomously",
+  "/ɔːˈtɑːnəməsli/",
+  "adv",
+  "tự chủ, không cần người can thiệp",
+  "",
+  [
+   "autonomously"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "concurrently",
+  "/kənˈkɜːrəntli/",
+  "adv",
+  "đồng thời, song song",
+  "",
+  [
+   "concurrently"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "simultaneously",
+  "/ˌsaɪməlˈteɪniəsli/",
+  "adv",
+  "cùng một lúc",
+  "",
+  [
+   "simultaneously"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "unpredictably",
+  "/ˌʌnprɪˈdɪktəbli/",
+  "adv",
+  "một cách khó đoán",
+  "",
+  [
+   "unpredictably"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "loudly",
+  "/ˈlaʊdli/",
+  "adv",
+  "một cách rõ ràng, ầm ĩ (fail loudly = báo lỗi rõ)",
+  "ngược fail silently",
+  [
+   "loudly"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "uniformly",
+  "/ˈjuːnɪˌfɔːrmli/",
+  "adv",
+  "đồng đều, như nhau",
+  "",
+  [
+   "uniformly"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "altogether",
+  "/ˌɔːltəˈɡɛðər/",
+  "adv",
+  "hoàn toàn, hẳn",
+  "dễ nhầm với all together (cùng nhau)",
+  [
+   "altogether"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "deliberately",
+  "/dɪˈlɪbərətli/",
+  "adv",
+  "cố ý, có chủ đích",
+  "",
+  [
+   "deliberately"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "merely",
+  "/ˈmɪrli/",
+  "adv",
+  "chỉ, đơn thuần",
+  "merely informational = chỉ là thông tin",
+  [
+   "merely"
+  ]
+ ],
+ [
+  "Trạng từ",
+  "anyway",
+  "/ˈɛniˌweɪ/",
+  "adv",
+  "dù sao vẫn (bất chấp)",
+  "wrote to a shared path anyway = vẫn ghi dù bị cấm",
+  [
+   "anyway"
+  ]
+ ],
+ [
+  "Từ nối & giới từ",
+  "versus",
+  "/ˈvɜːrsəs/",
+  "prep",
+  "so với, đối lập với",
+  "viết tắt vs.",
+  [
+   "versus"
+  ]
+ ],
+ [
+  "Từ nối & giới từ",
+  "whoever",
+  "/huːˈɛvər/",
+  "conj",
+  "bất kỳ ai, người nào mà",
+  "whoever picks it up = ai tiếp nhận",
+  [
+   "whoever"
+  ]
+ ]
+]
