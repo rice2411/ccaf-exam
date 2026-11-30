@@ -165,7 +165,8 @@ input.search:focus{border-color:var(--pri)}
 const DATA = /*DATA*/;
 const GLOSS = /*GLOSS*/;
 const $ = s => document.querySelector(s);
-const LS = {get(k,d){try{return JSON.parse(localStorage.getItem('ccaf_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('ccaf_'+k,JSON.stringify(v))}};
+const LS = {get(k,d){try{return JSON.parse(localStorage.getItem('ccaf_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('ccaf_'+k,JSON.stringify(v));if(SYNC_KEYS.includes(k)){localStorage.setItem('ccaf_updated',Date.now());Sync.schedule()}}};
+const SYNC_KEYS=['best','wrong','flags','saved'];
 const DOMAIN_VI = {"Agentic Architecture":"Kiến trúc Agentic","Tool Design & MCP":"Thiết kế Tool & MCP","Claude Code Configuration":"Cấu hình Claude Code","Prompt & Structured Output":"Prompt & Output có cấu trúc","Context & Reliability":"Context & Độ tin cậy"};
 const QUOTA = {"Agentic Architecture":16,"Tool Design & MCP":11,"Claude Code Configuration":12,"Prompt & Structured Output":12,"Context & Reliability":9};
 let lang = LS.get('lang','both');
@@ -211,8 +212,9 @@ function home(){
   <button class="btn ghost" onclick="glOpen()">📖 Từ điển thuật ngữ · ${GLOSS.length} từ</button>
   <button class="btn ghost" ${wrong.length?'':'disabled'} onclick="startList('Ôn câu sai',LS.get('wrong',[]))">❌ Ôn câu từng làm sai (${wrong.length})</button>
   <button class="btn ghost" ${flags.length?'':'disabled'} onclick="startList('Câu đã đánh dấu',LS.get('flags',[]))">🚩 Câu đã đánh dấu (${flags.length})</button>
+  ${Sync.card()}
   <div class="card mute" style="background:var(--soft)">🎯 Mốc tự đánh giá: ≥48/60 (80%) và không domain nào dưới 70% → đủ tự tin đăng ký thi. Đề thật CCA-F: 60 câu · 120 phút · đậu 720/1000. Nguồn đề: nguyenchau.dev.
-  <div style="margin-top:10px"><button class="pill" onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){['best','wrong','flags','saved'].forEach(k=>localStorage.removeItem('ccaf_'+k));home()}">Xoá tiến độ</button></div></div>`;
+  <div style="margin-top:10px"><button class="pill" onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){LS.set('best',{});LS.set('wrong',[]);LS.set('flags',[]);LS.set('saved',null);home()}">Xoá tiến độ</button></div></div>`;
   $('#app').innerHTML=h;
   const mode=LS.get('mode','practice');
   const setMode=m=>{LS.set('mode',m);document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
@@ -406,7 +408,62 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
   const g=glMap[el.dataset.g]||glMap[el.dataset.g.toLowerCase()];if(!g)return;
   document.querySelectorAll('.gl.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');glOpen(g)},true);
 
+/* ---------- SYNC qua GitHub (progress.json trong repo private) ---------- */
+const Sync={
+  repo:'rice2411/ccaf-progress',path:'progress.json',sha:null,timer:null,status:'',busy:false,
+  token(){return localStorage.getItem('ccaf_gh_token')||''},
+  api(method,body){return fetch(`https://api.github.com/repos/${this.repo}/contents/${this.path}`+(method==='GET'?'?t='+Date.now():''),{method,cache:'no-store',keepalive:method==='PUT',
+    headers:{'Authorization':'Bearer '+this.token(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body&&JSON.stringify(body)})},
+  local(){const o={updated:+localStorage.getItem('ccaf_updated')||0};SYNC_KEYS.forEach(k=>o[k]=LS.get(k,null));return o},
+  apply(o){SYNC_KEYS.forEach(k=>localStorage.setItem('ccaf_'+k,JSON.stringify(o[k]??null)));localStorage.setItem('ccaf_updated',o.updated||0)},
+  set(st){this.status=st;const el=document.getElementById('syncSt');if(el)el.textContent=st},
+  async pull(){
+    const r=await this.api('GET');if(!r.ok)throw new Error(r.status===401?'Token sai hoặc hết hạn':r.status===404?'Token không có quyền vào repo ccaf-progress':'GitHub lỗi '+r.status);
+    const j=await r.json();this.sha=j.sha;
+    return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));
+  },
+  async push(o,retry=1){
+    const content=btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    const r=await this.api('PUT',{message:'progress '+new Date().toISOString(),content,sha:this.sha||undefined});
+    if(r.ok){this.sha=(await r.json()).content.sha;return}
+    if((r.status===409||r.status===422)&&retry){await this.sync(true);return}
+    throw new Error('Ghi lên GitHub lỗi '+r.status);
+  },
+  async sync(fromRetry){ // kéo về, gộp, đẩy lên nếu cần
+    if(!this.token()||(this.busy&&!fromRetry))return;
+    this.busy=true;this.set('⏳ Đang đồng bộ…');
+    try{
+      const R=await this.pull(), L=this.local();
+      const newer=(R.updated||0)>L.updated?R:L;
+      const m={...newer,best:{...(R.best||{})}};
+      for(const k in (L.best||{}))m.best[k]=Math.max(m.best[k]||0,L.best[k]);
+      m.updated=Math.max(R.updated||0,L.updated);
+      const changedLocal=JSON.stringify(m)!==JSON.stringify(L);
+      this.apply(m);
+      if(JSON.stringify(m)!==JSON.stringify({updated:R.updated,best:R.best,wrong:R.wrong,flags:R.flags,saved:R.saved}))await this.push(m,fromRetry?0:1);
+      this.set('✅ Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}));
+      if(changedLocal&&!S)home();
+    }catch(e){this.set('⚠️ '+e.message)}
+    finally{this.busy=false}
+  },
+  schedule(){if(!this.token())return;clearTimeout(this.timer);this.set('… chờ lưu');this.timer=setTimeout(()=>this.sync(),4000)},
+  flush(){if(this.timer){clearTimeout(this.timer);this.timer=null;this.sync()}},
+  card(){
+    if(!this.token())return `<div class="card"><b style="color:var(--navy)">☁️ Đồng bộ tiến độ qua GitHub</b>
+      <div class="mute" style="margin:4px 0 8px">Lưu điểm, câu sai, câu đánh dấu và bài đang làm vào <code>${this.repo}/progress.json</code> — làm trên máy tính, mở điện thoại làm tiếp. Mỗi máy nhập token 1 lần.</div>
+      <input class="search" id="tokIn" type="password" placeholder="Dán GitHub token (github_pat_…)" style="background-image:none;padding-left:12px">
+      <button class="btn" onclick="Sync.save()">Kết nối</button>
+      <div class="mute" style="margin-top:8px;font-size:13px">Tạo token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:var(--pri-d)">github.com → Fine-grained token</a> → Repository access: <b>Only select repositories → ccaf-progress</b> → Permissions: <b>Contents: Read and write</b>.</div></div>`;
+    return `<div class="card"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">☁️ Đồng bộ GitHub</b><span class="mute" id="syncSt">${esc(this.status||'Đã kết nối')}</span></div>
+      <div class="row" style="margin-top:10px"><button class="pill" onclick="Sync.sync()">🔄 Đồng bộ ngay</button><button class="pill" onclick="if(confirm('Ngắt đồng bộ trên máy này? (dữ liệu vẫn còn)')){localStorage.removeItem('ccaf_gh_token');home()}">Ngắt kết nối</button></div></div>`;
+  },
+  async save(){const t=document.getElementById('tokIn').value.trim();if(!t)return;localStorage.setItem('ccaf_gh_token',t);home();await this.sync();}
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Sync.flush();else if(!S)Sync.sync()});
+window.addEventListener('pagehide',()=>Sync.flush());
+
 home();
+Sync.sync();
 </script>
 </body>
 </html>
