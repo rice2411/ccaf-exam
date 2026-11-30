@@ -48,6 +48,9 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);bac
 .set small{color:var(--mute);font-size:12px}
 .set .bar2{height:4px;border-radius:4px;background:var(--line);margin:8px 6px 0;overflow:hidden}
 .set .bar2 i{display:block;height:100%;background:var(--pri)}
+.set .pf{position:absolute;top:6px;right:6px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;color:#fff}
+.pf.pass{background:var(--ok)}.pf.fail{background:var(--bad)}
+.verdict{display:block;margin:10px auto 4px;width:max-content;font-size:18px;font-weight:800;padding:6px 18px;border-radius:999px;color:#fff;letter-spacing:.5px}
 .set.done{border-color:var(--pri-m);background:linear-gradient(#fff,var(--pri-l))}
 .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--pri-d);color:#fff;margin-top:10px;box-shadow:0 2px 10px rgba(31,143,142,.25);transition:.15s}
 .btn:hover{filter:brightness(1.06)}
@@ -196,6 +199,7 @@ function T(vi,en){ // render text per language
 }
 
 /* ---------- HOME ---------- */
+const PASS=720, scaled=(a,n)=>Math.round(1000*a/n);
 function home(){
   stopTimer(); S=null; LS.set('session',null);
   $('#foot').classList.add('hide'); $('#timer').classList.add('hide'); $('#prog').style.width='0';
@@ -213,7 +217,7 @@ function home(){
    <label class="chk"><input type="checkbox" id="shufQ"> Xáo thứ tự câu hỏi</label>
    <label class="chk"><input type="checkbox" id="hlT"> Gạch chân từ tiếng Anh khó (chế độ VI+EN / EN) — bấm để tra</label></div>
   <div class="sec">Chọn đề</div><div class="grid">`;
-  for(let i=1;i<=10;i++){const b=best['Đề '+i];h+=`<button class="set ${b?'done':''}" onclick="startSet(${i})"><b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div></button>`}
+  for(let i=1;i<=10;i++){const b=best['Đề '+i];h+=`<button class="set ${b?'done':''}" onclick="startSet(${i})">${b?`<span class="pf ${scaled(b,60)>=PASS?'pass':'fail'}">${scaled(b,60)>=PASS?'ĐẬU':'TRƯỢT'}</span>`:''}<b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div></button>`}
   h+=`</div>
   <div class="sec">Ôn luyện</div>
   <button class="btn" onclick="startRandom()">🎲 Rút ngẫu nhiên 60 câu theo tỉ lệ domain</button>
@@ -344,8 +348,11 @@ function renderResult(){
   const mins=Math.round(((S.end||Date.now())-S.start)/60000);
   const dom={};S.order.forEach(id=>{const d=byId[id].section;dom[d]=dom[d]||[0,0];dom[d][1]++;if(isRight(id))dom[d][0]++});
   $('#title').textContent=`${S.name} · Kết quả`;$('#prog').style.width='100%';
+  const sc=scaled(score,n),pass=sc>=PASS,need=Math.ceil(PASS*n/1000);
   const col=pct>=80?'var(--ok)':pct>=60?'var(--pri-d)':'var(--bad)';
   let h=`<div class="card"><div class="ring" style="background:conic-gradient(${col} ${pct}%,var(--line) 0)"><div><div class="big" style="color:${col};font-size:34px">${score}/${n}</div><span class="mute">${pct}%</span></div></div>
+   <span class="verdict" style="background:${pass?'var(--ok)':'var(--bad)'}">${pass?'✓ ĐẬU':'✗ TRƯỢT'} · ${sc}/1000</span>
+   <div class="mute" style="text-align:center;margin-bottom:6px">Ngưỡng đậu ${PASS}/1000 (≈${need}/${n} câu)${pass?'':` · thiếu ${need-score} câu`}</div>
    <div class="mute" style="text-align:center">${pct}% · ${mins} phút · ${pct>=80?'Sẵn sàng (nếu domain nào cũng ≥70%)':pct>=60?'Ôn lại câu sai + domain yếu':'Cần học lại tài liệu'}</div></div>
    <div class="card"><table><tr><th>Domain</th><th class="r">Đúng</th><th class="r">%</th></tr>`;
   for(const d in dom){const [a,t]=dom[d],p=Math.round(100*a/t);h+=`<tr><td>${esc(DOMAIN_VI[d]||d)}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${a}/${t}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`}
