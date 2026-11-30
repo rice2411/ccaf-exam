@@ -7,92 +7,159 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Luyện thi CCA-F — 600 câu song ngữ</title>
 <style>
-:root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--mute:#64748b;--line:#e2e8f0;--pri:#d97706;--pri2:#fef3c7;--ok:#16a34a;--okb:#dcfce7;--bad:#dc2626;--badb:#fee2e2;--sel:#dbeafe;--selb:#2563eb}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#131c2e;--fg:#e2e8f0;--mute:#94a3b8;--line:#243047;--pri:#f59e0b;--pri2:#3a2a0a;--ok:#22c55e;--okb:#0f2e1c;--bad:#f87171;--badb:#3a1414;--sel:#172554;--selb:#60a5fa}}
+:root{--bg:#fff;--soft:#f4fafa;--card:#fff;--fg:#0f2433;--navy:#00172e;--mute:#5f7180;--line:#e3ecee;
+--pri:#4abab9;--pri-d:#1f8f8e;--pri-l:#e6f6f6;--pri-m:#b0e9e9;--blue:#058dc2;
+--ok:#16a34a;--okb:#ecfdf3;--bad:#dc2626;--badb:#fef2f2;--sel:#e6f6f6;--selb:#1f8f8e;
+--sh:0 1px 2px rgba(0,23,46,.04),0 4px 16px rgba(0,23,46,.06);--glw:400px;--glh:42vh;--hdr:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(96px + env(safe-area-inset-bottom))}
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
-.bar{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px}
-.bar h1{font-size:16px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13px}
-.pill.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
-.seg button{border:0;background:none;padding:5px 10px;font-size:13px}
-.seg button.on{background:var(--pri);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--pri-l);color:var(--pri-d);padding:1px 5px;border-radius:5px}
+.wrap{max-width:780px;margin:0 auto;padding:14px 16px calc(100px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 0}
+.bar{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.logo{flex:none;min-width:48px;height:34px;padding:0 6px;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--blue));color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;border:0;letter-spacing:.3px;box-shadow:0 2px 8px rgba(74,186,185,.4)}
+.bar h1{font-size:15px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--navy)}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;transition:.15s}
+.pill:hover{border-color:var(--pri)}
+.pill.on{background:var(--pri-d);border-color:var(--pri-d);color:#fff}
+.icon{border:1px solid var(--line);background:#fff;border-radius:10px;height:34px;min-width:34px;padding:0 9px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:5px;color:var(--pri-d)}
+.icon.on{background:var(--pri-d);color:#fff;border-color:var(--pri-d)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;flex:none}
+.seg button{border:0;background:none;padding:6px 9px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--pri-d);color:#fff}
+.prog{height:3px;background:transparent;margin-top:8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--blue));border-radius:3px;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,#4abab9 0%,#2aa6b8 55%,#058dc2 100%);color:#fff;border:0;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h2{margin:0 0 4px;font-size:20px;line-height:1.3}
+.hero p{margin:0;opacity:.95;font-size:14.5px}
+.hero .stats{display:flex;gap:18px;margin-top:12px}
+.hero .stats b{display:block;font-size:20px}
+.hero .stats span{font-size:12px;opacity:.9}
 .mute{color:var(--mute);font-size:14px}
+.sec{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:20px 2px 8px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media (min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}}
-.set{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 8px;text-align:center}
-.set b{display:block;font-size:17px}
+.set{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 8px;text-align:center;box-shadow:var(--sh);transition:.15s;position:relative}
+.set:hover{border-color:var(--pri);transform:translateY(-1px)}
+.set b{display:block;font-size:17px;color:var(--navy)}
 .set small{color:var(--mute);font-size:12px}
-.set.done{border-color:var(--ok)}
-.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-weight:600;background:var(--pri);color:#fff;margin-top:10px}
-.btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line)}
-.btn:disabled{opacity:.45}
+.set .bar2{height:4px;border-radius:4px;background:var(--line);margin:8px 6px 0;overflow:hidden}
+.set .bar2 i{display:block;height:100%;background:var(--pri)}
+.set.done{border-color:var(--pri-m);background:linear-gradient(#fff,var(--pri-l))}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--pri-d);color:#fff;margin-top:10px;box-shadow:0 2px 10px rgba(31,143,142,.25);transition:.15s}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.btn.ghost:hover{border-color:var(--pri);color:var(--pri-d)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--pri2);color:var(--pri);margin:0 4px 4px 0}
-.scen{font-size:14px;border-left:3px solid var(--pri);padding:6px 10px;background:var(--pri2);border-radius:0 8px 8px 0;margin:8px 0}
-.scen summary{cursor:pointer;font-weight:600}
-.q{font-size:16.5px;margin:10px 0}
-.en{color:var(--mute);font-size:14px;font-style:italic;margin-top:4px}
-.opt{display:flex;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;margin:8px 0}
-.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--pri-l);color:var(--pri-d);margin:0 4px 4px 0}
+.tag.alt{background:#e8f4fb;color:var(--blue)}
+.tag.warn{background:#fff4e5;color:#b45309}
+.scen{font-size:14px;border:1px solid var(--pri-m);padding:9px 12px;background:var(--soft);border-radius:12px;margin:10px 0}
+.scen summary{cursor:pointer;font-weight:600;color:var(--pri-d)}
+.q{font-size:17px;margin:12px 0 6px;color:var(--navy);font-weight:500}
+.en{color:var(--mute);font-size:14px;font-style:italic;margin-top:6px;font-weight:400}
+.opt{display:flex;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 13px;margin:9px 0;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--pri);background:var(--soft)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:9px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--mute);background:#fff}
 .opt.sel{border-color:var(--selb);background:var(--sel)}
 .opt.sel .k{background:var(--selb);border-color:var(--selb);color:#fff}
 .opt.ok{border-color:var(--ok);background:var(--okb)}
 .opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.bad{border-color:var(--bad);background:var(--badb)}
 .opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
-.exp{border-radius:12px;padding:12px;margin-top:10px;background:var(--bg);border:1px solid var(--line);font-size:15px}
-.exp h4{margin:0 0 6px}
-.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
-.foot .bar{gap:8px}
+.opt:disabled{cursor:default}
+.exp{border-radius:14px;padding:14px;margin-top:12px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.exp h4{margin:0 0 8px;font-size:15.5px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:15;transition:bottom .25s,right .25s}
 .foot .btn{margin:0;flex:1;padding:12px}
 .nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 @media (min-width:560px){.nav{grid-template-columns:repeat(12,1fr)}}
-.nav button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 0;font-size:13px}
-.nav .a{background:var(--sel);border-color:var(--selb)}
-.nav .o{background:var(--okb);border-color:var(--ok)}
-.nav .x{background:var(--badb);border-color:var(--bad)}
-.nav .cur{outline:2px solid var(--pri)}
-.nav .f{position:relative}.nav .f:after{content:"";position:absolute;top:2px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--pri)}
-.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
-.prog i{display:block;height:100%;background:var(--pri)}
-.big{font-size:40px;font-weight:800;text-align:center;margin:4px 0}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 0;font-size:13px;font-weight:600}
+.nav .a{background:var(--sel);border-color:var(--selb);color:var(--pri-d)}
+.nav .o{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.nav .x{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.nav .cur{outline:2px solid var(--blue);outline-offset:1px}
+.nav .f{position:relative}.nav .f:after{content:"";position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#f59e0b}
+.big{font-size:46px;font-weight:800;text-align:center;margin:4px 0;letter-spacing:-1px}
+.ring{width:150px;height:150px;margin:6px auto;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ring>div{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
 td.r,th.r{text-align:right}
+.dbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
+.dbar i{display:block;height:100%}
 .hide{display:none!important}
-.timer{font-variant-numeric:tabular-nums;font-weight:700}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end}
-.sheet>div{background:var(--card);width:100%;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
-@media (min-width:760px){.sheet{align-items:center;justify-content:center}.sheet>div{max-width:720px;border-radius:16px}}
-.gl{border-bottom:1px dotted var(--pri);cursor:help}
-.term{padding:10px 0;border-bottom:1px solid var(--line)}
-.term b{font-size:16px}.term .vn{color:var(--pri);font-weight:600}
-.term .cnt{float:right;font-size:12px;color:var(--mute)}
-input.search{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
-.chips .pill{white-space:nowrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--pri-d);background:var(--pri-l);padding:5px 9px;border-radius:9px}
+.sheet{position:fixed;inset:0;background:rgba(0,23,46,.35);z-index:40;display:flex;align-items:flex-end}
+.sheet>div{background:#fff;width:100%;max-height:80vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.sheet{align-items:center;justify-content:center}.sheet>div{max-width:720px;border-radius:18px}}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-top:8px}
+label.chk input{accent-color:var(--pri-d);width:17px;height:17px}
+/* glossary terms inline */
+.gl{border-bottom:1.5px dotted var(--pri);cursor:help;transition:.1s}
+.gl:hover,.gl.hit{background:var(--pri-l);border-bottom-style:solid}
+/* glossary side panel */
+#gl{position:fixed;z-index:30;background:#fff;display:flex;flex-direction:column;transition:transform .25s ease;
+  left:0;right:0;bottom:0;height:var(--glh);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,23,46,.14);transform:translateY(105%);visibility:hidden}
+body.gl-open #gl{transform:none;visibility:visible}
+#gl{transition:transform .25s ease,visibility .25s}
+#gl .gh{padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+#gl .grip{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 8px}
+#gl .gh h3{margin:0;font-size:15px;color:var(--navy);flex:1}
+#gl .gb{overflow:auto;padding:4px 14px calc(16px + env(safe-area-inset-bottom));flex:1;-webkit-overflow-scrolling:touch}
+body.gl-open .wrap{padding-bottom:calc(var(--glh) + 90px)}
+body.gl-open .foot{bottom:var(--glh)}
+@media (min-width:1024px){
+  #gl{left:auto;top:0;height:auto;width:var(--glw);border-top:0;border-left:1px solid var(--line);border-radius:0;box-shadow:-6px 0 24px rgba(0,23,46,.06);transform:translateX(105%);visibility:hidden}
+  #gl .grip{display:none}
+  #gl .gh{padding-top:16px}
+  body.gl-open{padding-right:var(--glw)}
+  body.gl-open .wrap{padding-bottom:100px}
+  body.gl-open .foot{bottom:0;right:var(--glw)}
+}
+input.search{width:100%;padding:10px 12px 10px 36px;border-radius:12px;border:1.5px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f7180' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px center no-repeat;color:var(--fg);font:inherit;font-size:15px;outline:none}
+input.search:focus{border-color:var(--pri)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips .pill{white-space:nowrap;padding:5px 11px}
+.term{padding:11px 2px;border-bottom:1px solid var(--line)}
+.term b{font-size:15.5px;color:var(--navy)}
+.term .vn{color:var(--pri-d);font-weight:600}
+.term .cnt{float:right;font-size:11.5px;color:var(--mute);background:var(--soft);padding:1px 7px;border-radius:999px}
+.term.focus{background:var(--pri-l);border:1px solid var(--pri-m);border-radius:12px;padding:12px;margin:8px 0}
+.term .ds{font-size:14px;color:var(--mute);margin-top:2px}
+@media (max-width:480px){.icon .lbl{display:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="bar">
-  <button class="pill" id="homeBtn" title="Về trang chủ">☰</button>
+  <button class="logo" id="homeBtn" title="Về trang chủ">CCA‑F</button>
   <h1 id="title">Luyện thi CCA-F</h1>
   <span class="timer hide" id="timer"></span>
+  <button class="icon" id="glBtn" title="Từ điển">📖<span class="lbl">Từ điển</span></button>
   <div class="seg" id="langSeg"><button data-l="vi">VI</button><button data-l="both">VI+EN</button><button data-l="en">EN</button></div>
-</div><div class="bar"><div class="prog" style="flex:1" id="progWrap"><i id="prog" style="width:0"></i></div></div></header>
+</div><div class="bar"><div class="prog" style="flex:1"><i id="prog" style="width:0"></i></div></div></header>
 
 <main class="wrap" id="app"></main>
 <div class="foot hide" id="foot"><div class="bar">
   <button class="btn ghost" id="prevBtn">‹ Trước</button>
-  <button class="btn ghost" id="gridBtn" style="flex:.7">☷</button>
+  <button class="btn ghost" id="gridBtn" style="flex:.6">☷</button>
   <button class="btn" id="mainBtn">Kiểm tra</button>
 </div></div>
+
+<aside id="gl" aria-label="Từ điển thuật ngữ">
+  <div class="gh"><div class="grip"></div>
+    <div class="row" style="flex-wrap:nowrap"><h3>📖 Từ điển thuật ngữ</h3><button class="pill" id="glClose">Đóng ✕</button></div>
+    <input class="search" id="glq" placeholder="Tìm từ tiếng Anh hoặc nghĩa…" autocomplete="off" style="margin-top:8px">
+    <div class="chips" id="glChips"></div>
+  </div>
+  <div class="gb" id="gll"></div>
+</aside>
 
 <script>
 const DATA = /*DATA*/;
@@ -126,23 +193,26 @@ function home(){
   $('#title').textContent='Luyện thi CCA-F';
   const best=LS.get('best',{}), wrong=LS.get('wrong',[]), flags=LS.get('flags',[]);
   const saved=LS.get('saved',null);
-  let h=`<div class="card"><b>Claude Certified Architect — Foundations</b>
-  <div class="mute">600 câu = 10 đề × 60 câu, có câu chọn nhiều đáp án. Câu hỏi dịch tiếng Việt (bật VI+EN để đối chiếu bản gốc), giải thích tiếng Việt. Vị trí đáp án được xáo mỗi lượt (giữ chữ cái gốc để khớp giải thích).</div></div>`;
+  const doneSets=Object.keys(best).length, avg=doneSets?Math.round(Object.values(best).reduce((x,y)=>x+y,0)/doneSets/0.6):0;
+  let h=`<div class="card hero"><h2>Claude Certified Architect<br>— Foundations</h2>
+   <p>10 đề × 60 câu · dịch tiếng Việt · giải thích tiếng Việt</p>
+   <div class="stats"><div><b>${doneSets}/10</b><span>đề đã làm</span></div><div><b>${doneSets?avg+'%':'–'}</b><span>điểm TB cao nhất</span></div><div><b>${wrong.length}</b><span>câu cần ôn</span></div></div></div>`;
   if(saved) h+=`<button class="btn" onclick="resume()">▶ Làm tiếp: ${esc(saved.name)} (${saved.order.filter(id=>saved.ans[id]).length}/${saved.order.length})</button>`;
-  h+=`<div class="card"><div class="row" style="justify-content:space-between"><b>Chế độ</b>
+  h+=`<div class="card"><div class="row" style="justify-content:space-between"><b style="color:var(--navy)">Chế độ</b>
    <div class="seg" id="modeSeg"><button data-m="practice">Luyện tập</button><button data-m="exam">Thi thật 120'</button></div></div>
    <div class="mute" id="modeNote" style="margin-top:6px"></div>
-   <label class="row mute" style="margin-top:8px"><input type="checkbox" id="shufQ"> Xáo thứ tự câu hỏi</label>
-   <label class="row mute" style="margin-top:4px"><input type="checkbox" id="hlT"> Gạch chân thuật ngữ (bấm để xem nghĩa)</label></div>
-  <div class="grid">`;
-  for(let i=1;i<=10;i++){const b=best['Đề '+i];h+=`<button class="set ${b?'done':''}" onclick="startSet(${i})"><b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small></button>`}
+   <label class="chk"><input type="checkbox" id="shufQ"> Xáo thứ tự câu hỏi</label>
+   <label class="chk"><input type="checkbox" id="hlT"> Gạch chân thuật ngữ — bấm để tra trong từ điển</label></div>
+  <div class="sec">Chọn đề</div><div class="grid">`;
+  for(let i=1;i<=10;i++){const b=best['Đề '+i];h+=`<button class="set ${b?'done':''}" onclick="startSet(${i})"><b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div></button>`}
   h+=`</div>
-  <button class="btn ghost" onclick="glossary()">📖 Từ điển thuật ngữ (${GLOSS.length} từ)</button>
-  <button class="btn ghost" onclick="startRandom()">🎲 Rút ngẫu nhiên 60 câu theo quota domain</button>
+  <div class="sec">Ôn luyện</div>
+  <button class="btn" onclick="startRandom()">🎲 Rút ngẫu nhiên 60 câu theo tỉ lệ domain</button>
+  <button class="btn ghost" onclick="glOpen()">📖 Từ điển thuật ngữ · ${GLOSS.length} từ</button>
   <button class="btn ghost" ${wrong.length?'':'disabled'} onclick="startList('Ôn câu sai',LS.get('wrong',[]))">❌ Ôn câu từng làm sai (${wrong.length})</button>
   <button class="btn ghost" ${flags.length?'':'disabled'} onclick="startList('Câu đã đánh dấu',LS.get('flags',[]))">🚩 Câu đã đánh dấu (${flags.length})</button>
-  <div class="card mute">Mốc tự đánh giá: ≥48/60 (80%) và không domain nào dưới 70% → đủ tự tin đăng ký thi. Nguồn: nguyenchau.dev.
-  <div style="margin-top:8px"><button class="pill" onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){['best','wrong','flags','saved'].forEach(k=>localStorage.removeItem('ccaf_'+k));home()}">Xoá tiến độ</button></div></div>`;
+  <div class="card mute" style="background:var(--soft)">🎯 Mốc tự đánh giá: ≥48/60 (80%) và không domain nào dưới 70% → đủ tự tin đăng ký thi. Đề thật CCA-F: 60 câu · 120 phút · đậu 720/1000. Nguồn đề: nguyenchau.dev.
+  <div style="margin-top:10px"><button class="pill" onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){['best','wrong','flags','saved'].forEach(k=>localStorage.removeItem('ccaf_'+k));home()}">Xoá tiến độ</button></div></div>`;
   $('#app').innerHTML=h;
   const mode=LS.get('mode','practice');
   const setMode=m=>{LS.set('mode',m);document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
@@ -198,7 +268,7 @@ function renderQ(){
   $('#prog').style.width=(100*Object.keys(S.ans).length/S.order.length)+'%';
   const sc=DATA.scenarios[q.scenario], flags=LS.get('flags',[]);
   let h=`<div class="card">
-   <div class="row" style="justify-content:space-between"><div><span class="tag">${esc(DOMAIN_VI[q.section]||q.section)}</span><span class="tag">Task ${esc(q.task)}</span>${need>1?`<span class="tag">Chọn ${need}</span>`:''}</div>
+   <div class="row" style="justify-content:space-between"><div><span class="tag">${esc(DOMAIN_VI[q.section]||q.section)}</span><span class="tag alt">Task ${esc(q.task)}</span>${need>1?`<span class="tag warn">Chọn ${need}</span>`:''}</div>
    <button class="pill ${flags.includes(id)?'on':''}" id="flagBtn">🚩</button></div>
    <details class="scen"><summary>Scenario ${q.scenario}: ${esc(lang==='en'?sc.en.title:sc.vi.title)}</summary>${T(sc.vi.context,sc.en.context)}</details>
    <div class="q">${T(q.vi&&q.vi.q,q.q)}</div>`;
@@ -264,10 +334,11 @@ function renderResult(){
   const mins=Math.round(((S.end||Date.now())-S.start)/60000);
   const dom={};S.order.forEach(id=>{const d=byId[id].section;dom[d]=dom[d]||[0,0];dom[d][1]++;if(isRight(id))dom[d][0]++});
   $('#title').textContent=`${S.name} · Kết quả`;$('#prog').style.width='100%';
-  let h=`<div class="card"><div class="big" style="color:${pct>=80?'var(--ok)':pct>=60?'var(--pri)':'var(--bad)'}">${score}/${n}</div>
+  const col=pct>=80?'var(--ok)':pct>=60?'var(--pri-d)':'var(--bad)';
+  let h=`<div class="card"><div class="ring" style="background:conic-gradient(${col} ${pct}%,var(--line) 0)"><div><div class="big" style="color:${col};font-size:34px">${score}/${n}</div><span class="mute">${pct}%</span></div></div>
    <div class="mute" style="text-align:center">${pct}% · ${mins} phút · ${pct>=80?'Sẵn sàng (nếu domain nào cũng ≥70%)':pct>=60?'Ôn lại câu sai + domain yếu':'Cần học lại tài liệu'}</div></div>
    <div class="card"><table><tr><th>Domain</th><th class="r">Đúng</th><th class="r">%</th></tr>`;
-  for(const d in dom){const [a,t]=dom[d],p=Math.round(100*a/t);h+=`<tr><td>${esc(DOMAIN_VI[d]||d)}</td><td class="r">${a}/${t}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`}
+  for(const d in dom){const [a,t]=dom[d],p=Math.round(100*a/t);h+=`<tr><td>${esc(DOMAIN_VI[d]||d)}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${a}/${t}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`}
   h+=`</table></div>
    <button class="btn" onclick="S.i=0;renderReview()">Xem lại từng câu + giải thích</button>
    <button class="btn ghost" onclick="startList('Làm lại câu sai',S.order.filter(id=>!isRight(id)))" ${score<n?'':'disabled'}>Làm lại ${n-score} câu sai</button>
@@ -290,23 +361,32 @@ function resetMain(){$('#mainBtn').onclick=mainHandler;$('#prevBtn').onclick=pre
 const _begin=begin;begin=function(...a){resetMain();_begin(...a)};
 const _home=home;home=function(){resetMain();_home()};
 
-/* ---------- GLOSSARY ---------- */
-let glCat='Tất cả';
-function glossary(){
-  stopTimer();S=null;$('#foot').classList.add('hide');$('#timer').classList.add('hide');$('#prog').style.width='0';
-  $('#title').textContent='Từ điển thuật ngữ';
-  const cats=['Tất cả','Phổ biến nhất',...new Set(GLOSS.map(g=>g.c))];
-  $('#app').innerHTML=`<div class="card"><input class="search" id="glq" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt…" autocomplete="off">
-   <div class="chips">${cats.map(c=>`<button class="pill ${c===glCat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-   <div class="mute">Số bên phải = số lần xuất hiện trong 600 câu (câu hỏi, đáp án, giải thích).</div><div id="gll"></div></div>`;
-  const draw=()=>{const q=$('#glq').value.trim().toLowerCase();
-    let L=GLOSS.filter(g=>(glCat==='Tất cả'||glCat==='Phổ biến nhất'||g.c===glCat)&&(!q||(g.t+' '+g.v+' '+g.n).toLowerCase().includes(q)));
-    if(glCat==='Phổ biến nhất')L=L.slice().sort((a,b)=>b.k-a.k).slice(0,50);
-    $('#gll').innerHTML=L.map(g=>`<div class="term"><span class="cnt">${g.k}×</span><b>${esc(g.t)}</b> — <span class="vn">${esc(g.v)}</span><div class="mute">${esc(g.n)}</div></div>`).join('')||'<p class="mute">Không tìm thấy.</p>'};
-  $('#glq').oninput=draw;
-  document.querySelectorAll('.chips .pill').forEach(b=>b.onclick=()=>{glCat=b.dataset.c;document.querySelectorAll('.chips .pill').forEach(x=>x.classList.toggle('on',x===b));draw()});
-  draw();window.scrollTo(0,0);
+/* ---------- GLOSSARY PANEL ---------- */
+let glCat='Tất cả', glFocus=null;
+const glCats=['Tất cả','Phổ biến nhất',...new Set(GLOSS.map(g=>g.c))];
+$('#glChips').innerHTML=glCats.map(c=>`<button class="pill" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+function glDraw(){
+  document.querySelectorAll('#glChips .pill').forEach(x=>x.classList.toggle('on',x.dataset.c===glCat));
+  const q=$('#glq').value.trim().toLowerCase();
+  let L=GLOSS.filter(g=>(glCat==='Tất cả'||glCat==='Phổ biến nhất'||g.c===glCat)&&(!q||(g.t+' '+g.v+' '+g.n).toLowerCase().includes(q)));
+  if(glCat==='Phổ biến nhất')L=L.slice().sort((a,b)=>b.k-a.k).slice(0,50);
+  const item=(g,f)=>`<div class="term ${f?'focus':''}"><span class="cnt">${g.k}×</span><b>${esc(g.t)}</b> — <span class="vn">${esc(g.v)}</span><div class="ds">${esc(g.n)}</div>${f?`<div class="mute" style="font-size:12px;margin-top:4px">${esc(g.c)}</div>`:''}</div>`;
+  let h='';
+  if(glFocus){h+=item(glFocus,1);L=L.filter(g=>g!==glFocus)}
+  h+=L.map(g=>item(g)).join('')||(glFocus?'':'<p class="mute">Không tìm thấy.</p>');
+  $('#gll').innerHTML=h;$('#gll').scrollTop=0;
 }
+function glOpen(g){
+  document.body.classList.add('gl-open');$('#glBtn').classList.add('on');
+  if(g){glFocus=g;$('#glq').value='';glCat='Tất cả'}
+  glDraw();
+}
+function glClose(){document.body.classList.remove('gl-open');$('#glBtn').classList.remove('on');document.querySelectorAll('.gl.hit').forEach(e=>e.classList.remove('hit'))}
+function glossary(){glOpen()}
+$('#glBtn').onclick=()=>document.body.classList.contains('gl-open')?glClose():glOpen();
+$('#glClose').onclick=glClose;
+$('#glq').oninput=()=>{glFocus=null;glDraw()};
+$('#glChips').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){glCat=c;glFocus=null;glDraw()}};
 const NOHL=new Set(['tool','agent','prompt','context','token','schema','commit','merge','Read','Edit','Bash','scope','required','Claude Code','refund','policy','consistent','claim','diff','codebase','pipeline','reviewer','finding','legacy','retry','skill','hook','subagent','coordinator']);
 const glMap={};const pats=[[],[]];
 GLOSS.forEach(g=>{if(NOHL.has(g.t))return;g.f.forEach(f=>{const cs=/^[A-Z][A-Za-z]*$/.test(f)||/^[A-Z]{2,}$/.test(f);glMap[cs?f:f.toLowerCase()]=g;pats[cs?0:1].push(f)})});
@@ -315,7 +395,7 @@ const mk=(a,fl)=>a.length?new RegExp('(?<![\\w\\-])('+a.sort((x,y)=>y.length-x.l
 const glRe=[mk(pats[0],'g'),mk(pats[1],'gi')];
 function highlight(root){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
-  nodes.forEach(n=>{if(n.parentNode.closest('.gl,code,summary,.k'))return;let t=n.nodeValue;
+  nodes.forEach(n=>{if(n.parentNode.closest(".gl,code,summary,.k,.tag"))return;let t=n.nodeValue;
     const hits=[];glRe.forEach(re=>{if(!re)return;re.lastIndex=0;let m;while((m=re.exec(t)))hits.push([m.index,m[0]])});
     if(!hits.length)return;hits.sort((a,b)=>a[0]-b[0]||b[1].length-a[1].length);
     const f=document.createDocumentFragment();let pos=0;
@@ -324,11 +404,7 @@ function highlight(root){
 }
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.gl');if(!el)return;e.preventDefault();e.stopPropagation();
   const g=glMap[el.dataset.g]||glMap[el.dataset.g.toLowerCase()];if(!g)return;
-  const sh=document.createElement('div');sh.className='sheet';
-  sh.innerHTML=`<div><div class="row" style="justify-content:space-between"><b style="font-size:18px">${esc(g.t)}</b><button class="pill">Đóng</button></div>
-   <p class="vn" style="color:var(--pri);font-weight:600;margin:8px 0">${esc(g.v)}</p><p style="margin:0">${esc(g.n)}</p>
-   <p class="mute">${esc(g.c)} · xuất hiện ${g.k} lần trong bộ đề</p></div>`;
-  sh.onclick=ev=>{if(ev.target===sh||ev.target.tagName==='BUTTON')sh.remove()};document.body.appendChild(sh)},true);
+  document.querySelectorAll('.gl.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');glOpen(g)},true);
 
 home();
 </script>
