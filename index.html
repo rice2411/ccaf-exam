@@ -48,6 +48,9 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);bac
 .set small{color:var(--mute);font-size:12px}
 .set .bar2{height:4px;border-radius:4px;background:var(--line);margin:8px 6px 0;overflow:hidden}
 .set .bar2 i{display:block;height:100%;background:var(--pri)}
+.set{cursor:pointer}
+.set .redo{display:block;margin:8px 4px 0;padding:5px 4px;border-radius:8px;background:var(--badb);color:var(--bad);font-size:12px;font-weight:600;border:1px solid #fecaca}
+.set .redo:hover{background:#fee2e2}
 .set .pf{position:absolute;top:6px;right:6px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px;color:#fff}
 .pf.pass{background:var(--ok)}.pf.fail{background:var(--bad)}
 .verdict{display:block;margin:10px auto 4px;width:max-content;font-size:18px;font-weight:800;padding:6px 18px;border-radius:999px;color:#fff;letter-spacing:.5px}
@@ -217,7 +220,7 @@ function home(){
    <label class="chk"><input type="checkbox" id="shufQ"> Xáo thứ tự câu hỏi</label>
    <label class="chk"><input type="checkbox" id="hlT"> Gạch chân từ tiếng Anh khó (chế độ VI+EN / EN) — bấm để tra</label></div>
   <div class="sec">Chọn đề</div><div class="grid">`;
-  for(let i=1;i<=10;i++){const b=best['Đề '+i];h+=`<button class="set ${b?'done':''}" onclick="startSet(${i})">${b?`<span class="pf ${scaled(b,60)>=PASS?'pass':'fail'}">${scaled(b,60)>=PASS?'ĐẬU':'TRƯỢT'}</span>`:''}<b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div></button>`}
+  for(let i=1;i<=10;i++){const b=best['Đề '+i],ws=wrong.filter(id=>byId[id]&&byId[id].set==='Đề '+i).length;h+=`<div role="button" tabindex="0" class="set ${b?'done':''}" onclick="startSet(${i})">${b?`<span class="pf ${scaled(b,60)>=PASS?'pass':'fail'}">${scaled(b,60)>=PASS?'ĐẬU':'TRƯỢT'}</span>`:''}<b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div>${b&&ws?`<span class="redo" onclick="event.stopPropagation();startList('Đề ${i} · câu sai',LS.get('wrong',[]).filter(id=>byId[id].set==='Đề ${i}'))">↺ ${ws} câu sai</span>`:''}</div>`}
   h+=`</div>
   <div class="sec">Ôn luyện</div>
   <button class="btn" onclick="startRandom()">🎲 Rút ngẫu nhiên 60 câu theo tỉ lệ domain</button>
