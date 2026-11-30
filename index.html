@@ -225,7 +225,7 @@ function home(){
   <button class="btn ghost" ${wrong.length?'':'disabled'} onclick="startList('Ôn câu sai',LS.get('wrong',[]))">❌ Ôn câu từng làm sai (${wrong.length})</button>
   <button class="btn ghost" ${flags.length?'':'disabled'} onclick="startList('Câu đã đánh dấu',LS.get('flags',[]))">🚩 Câu đã đánh dấu (${flags.length})</button>
   ${Sync.card()}
-  <div class="card mute" style="background:var(--soft)">🎯 Mốc tự đánh giá: ≥48/60 (80%) và không domain nào dưới 70% → đủ tự tin đăng ký thi. Đề thật CCA-F: 60 câu · 120 phút · đậu 720/1000. Nguồn đề: nguyenchau.dev.
+  <div class="card mute" style="background:var(--soft)">🎯 Mốc tự đánh giá: ≥48/60 (80%) và không domain nào dưới 70% → đủ tự tin đăng ký thi. Đề thật CCA-F: 60 câu · 120 phút · đậu <b>720/1000</b> (≈<b>44/60 câu đúng, ~72%</b> — web quy đổi tỉ lệ thẳng; đề thật có thể quy đổi khác). Nguồn đề: nguyenchau.dev.
   <div style="margin-top:10px"><button class="pill" onclick="if(confirm('Xoá toàn bộ tiến độ đã lưu?')){LS.set('best',{});LS.set('wrong',[]);LS.set('flags',[]);LS.set('saved',null);home()}">Xoá tiến độ</button></div></div>`;
   $('#app').innerHTML=h;
   const mode=LS.get('mode','practice');
