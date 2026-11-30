@@ -203,7 +203,7 @@ const PASS=720, scaled=(a,n)=>Math.round(1000*a/n);
 function home(){
   stopTimer(); S=null; LS.set('session',null);
   $('#foot').classList.add('hide'); $('#timer').classList.add('hide'); $('#prog').style.width='0';
-  $('#title').textContent='Luyện thi CCA-F';
+  $('#title').textContent='Luyện thi CCA-F';$('#homeBtn').textContent='CCA‑F';
   const best=LS.get('best',{}), wrong=LS.get('wrong',[]), flags=LS.get('flags',[]);
   const saved=LS.get('saved',null);
   const doneSets=Object.keys(best).length, avg=doneSets?Math.round(Object.values(best).reduce((x,y)=>x+y,0)/doneSets/0.6):0;
@@ -278,7 +278,7 @@ function renderQ(){
   if(S.done) return renderResult();
   const id=S.order[S.i], q=byId[id], need=ansArr(q).length, sel=S.ans[id]||[];
   const reveal=S.mode==='practice'&&S.checked[id];
-  $('#title').textContent=`${S.name} · ${S.i+1}/${S.order.length}`;
+  $('#homeBtn').textContent='‹ Về';$('#title').textContent=`${S.name} · ${S.i+1}/${S.order.length}`;
   $('#prog').style.width=(100*Object.keys(S.ans).length/S.order.length)+'%';
   const sc=DATA.scenarios[q.scenario], flags=LS.get('flags',[]);
   let h=`<div class="card">
@@ -347,7 +347,7 @@ function renderResult(){
   const n=S.order.length,score=S.order.filter(isRight).length,pct=Math.round(100*score/n);
   const mins=Math.round(((S.end||Date.now())-S.start)/60000);
   const dom={};S.order.forEach(id=>{const d=byId[id].section;dom[d]=dom[d]||[0,0];dom[d][1]++;if(isRight(id))dom[d][0]++});
-  $('#title').textContent=`${S.name} · Kết quả`;$('#prog').style.width='100%';
+  $('#homeBtn').textContent='‹ Về';$('#title').textContent=`${S.name} · Kết quả`;$('#prog').style.width='100%';
   const sc=scaled(score,n),pass=sc>=PASS,need=Math.ceil(PASS*n/1000);
   const col=pct>=80?'var(--ok)':pct>=60?'var(--pri-d)':'var(--bad)';
   let h=`<div class="card"><div class="ring" style="background:conic-gradient(${col} ${pct}%,var(--line) 0)"><div><div class="big" style="color:${col};font-size:34px">${score}/${n}</div><span class="mute">${pct}%</span></div></div>
@@ -368,7 +368,7 @@ function renderReview(){
   // show question in reveal mode
   const keep=S.mode;S.mode='practice';S.order.forEach(id=>S.checked[id]=1);
   const done=S.done;S.done=false;renderQ();S.done=done;S.mode=keep;
-  $('#title').textContent=`${S.name} · Xem lại ${S.i+1}/${S.order.length}`;
+  $('#homeBtn').textContent='‹ Về';$('#title').textContent=`${S.name} · Xem lại ${S.i+1}/${S.order.length}`;
   const mb=$('#mainBtn');mb.disabled=false;mb.textContent=S.i===S.order.length-1?'Kết quả':'Tiếp ›';
   mb.onclick=()=>{if(S.i===S.order.length-1){resetMain();renderResult()}else{S.i++;renderReview();window.scrollTo(0,0)}};
   $('#prevBtn').onclick=()=>{if(S.i>0){S.i--;renderReview();window.scrollTo(0,0)}};
