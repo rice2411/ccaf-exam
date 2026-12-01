@@ -467,32 +467,49 @@ function wordAt(x,y){
   const rg=document.createRange();rg.setStart(r.startContainer,a);rg.setEnd(r.startContainer,b);
   return {w,node:r.startContainer,off:a,rect:rg.getBoundingClientRect()};
 }
+const WCACHE={};
+async function wordVi(w){ // dịch riêng 1 từ: Google (có nhiều nghĩa theo từ loại) → dự phòng MyMemory
+  const k=w.toLowerCase();if(WCACHE[k])return WCACHE[k];
+  try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&q='+encodeURIComponent(w));
+    if(r.ok){const j=await r.json(),m=(j[0]||[]).map(x=>x[0]).join('').trim(),
+      d=(j[1]||[]).map(b=>({pos:b[0],ws:(b[1]||[]).slice(0,5)}));
+      if(m)return WCACHE[k]={m,d}}}catch(e){}
+  try{const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|vi&q='+encodeURIComponent(w));
+    const j=await r.json(),m=j.responseData&&j.responseData.translatedText;
+    if(m)return WCACHE[k]={m,d:[]}}catch(e){}
+  return null;
+}
+function trPlace(R){const p=$('#tr'),W=p.offsetWidth,H=p.offsetHeight;
+  let L=Math.min(Math.max(8,R.left+R.width/2-W/2),innerWidth-W-8),Tp=R.bottom+8;
+  if(Tp+H>innerHeight-8)Tp=Math.max(8,R.top-H-8);
+  p.style.left=L+'px';p.style.top=Tp+'px';}
 function trShow(x,y){
   const hit=wordAt(x,y);if(!hit)return;
   const el=hit.node.nodeType===1?hit.node:hit.node.parentNode, host=el.closest('[data-tv]');
   const gs=el.closest('.gl'), g=glFind(hit.w)||(gs&&glMap[gs.dataset.g.toLowerCase()])||null;
-  if(!host&&!g)return;
+  if(!host&&!g&&!el.closest('.en,.ent'))return;
   let h=`<div class="row" style="flex-wrap:nowrap;gap:6px"><span class="w">${esc(hit.w)}</span><button class="say" data-say="${esc(hit.w)}">🔊</button>${g&&g.ipa?`<span class="mute" style="font-size:13px">${esc(g.ipa)}</span>`:''}<span style="flex:1"></span>${g?`<button class="pill" data-glo="1">📖</button>`:''}</div>`;
   if(g)h+=`<div class="gv">${esc(g.v)}</div>${g.n?`<div class="mute" style="font-size:13px">${esc(g.n)}</div>`:''}`;
+  else h+=`<div class="gv" id="trW">Đang dịch…</div>`;
+  let out='';
   if(host){
     const vi=TV[+host.dataset.tv], en=host.textContent, E=sents(en), V=sents(vi);
-    let out=vi;
+    out=vi;
     if(E.length===V.length&&E.length>1){ // tìm câu EN chứa từ → câu VI cùng vị trí
       const pre=document.createRange();pre.selectNodeContents(host);pre.setEnd(hit.node,hit.off);
       const off=pre.toString().length;let acc=0,k=E.length-1;
       const flat=en.replace(/\s+/g,' ');for(let i=0;i<E.length;i++){const j=flat.indexOf(E[i],acc);if(j<0)break;acc=j+E[i].length;if(off<acc){k=i;break}}
       out=V[k];
     }
-    h+=`<div class="sv"><span class="mute" style="font-size:12px">Bản dịch câu:</span><br>${fmt(out)}</div>`;
+    h+=`<div class="sv"><button class="pill" data-sv="1" style="font-size:12px">Xem dịch cả câu ▾</button><div class="hide" id="trS" style="margin-top:4px">${fmt(out)}</div></div>`;
   }
-  const p=$('#tr');p.innerHTML=h;p.classList.remove('hide');p._g=g;
-  const R=hit.rect,W=p.offsetWidth,H=p.offsetHeight;
-  let L=Math.min(Math.max(8,R.left+R.width/2-W/2),innerWidth-W-8),Tp=R.bottom+8;
-  if(Tp+H>innerHeight-8)Tp=Math.max(8,R.top-H-8);
-  p.style.left=L+'px';p.style.top=Tp+'px';
+  const p=$('#tr');p.innerHTML=h;p.classList.remove('hide');p._g=g;p._R=hit.rect;trPlace(hit.rect);
+  if(!g){const w=hit.w;wordVi(w).then(r=>{const b=$('#trW');if(!b||p.classList.contains('hide')||p.querySelector('.w').textContent!==w)return;
+    b.innerHTML=r?esc(r.m)+(r.d.length?r.d.map(d=>`<div class="mute" style="font-size:13px;font-weight:400"><i>${esc(d.pos)}</i>: ${esc(d.ws.join(', '))}</div>`).join(''):''):'<span class="mute" style="font-weight:400">Không tra được (mất mạng?)</span>';
+    trPlace(p._R)})}
 }
 function trClose(){const p=$('#tr');if(p)p.classList.add('hide')}
-$('#tr').onclick=e=>{const sy=e.target.closest('[data-say]');if(sy)speak(sy.dataset.say);if(e.target.closest('[data-glo]')){glOpen($('#tr')._g);trClose()}};
+$('#tr').onclick=e=>{const sy=e.target.closest('[data-say]');if(sy)speak(sy.dataset.say);if(e.target.closest('[data-glo]')){glOpen($('#tr')._g);trClose()}if(e.target.closest('[data-sv]')){$('#trS').classList.toggle('hide');e.target.closest('[data-sv]').remove();trPlace($('#tr')._R)}};
 document.addEventListener('dblclick',e=>{if(e.target.closest('#tr,#gl,header,.foot'))return;trShow(e.clientX,e.clientY)});
 let lastTap=0,lastXY=[0,0]; // double-tap trên điện thoại
 document.addEventListener('touchend',e=>{if(e.target.closest('#tr,#gl,header,.foot'))return;const t=e.changedTouches[0],n=Date.now();
