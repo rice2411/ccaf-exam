@@ -355,6 +355,7 @@ function finish(){
   renderResult();
 }
 function renderResult(){
+  if(S&&S.done)LS.set('session',S); // F5 vẫn ở lại màn kết quả
   S.reviewing=false;
   $('#foot').classList.add('hide');$('#timer').classList.add('hide');
   const n=S.order.length,score=S.order.filter(isRight).length,pct=Math.round(100*score/n);
@@ -550,7 +551,9 @@ const Sync={
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Sync.flush();else if(!S)Sync.sync()});
 window.addEventListener('pagehide',()=>Sync.flush());
 
-home();
+// F5: mở lại bài đang làm (hoặc màn kết quả vừa xong) thay vì về trang chủ
+(()=>{const sv=LS.get('saved',null),ss=LS.get('session',null);
+  if(sv&&sv.order)resume();else if(ss&&ss.done){S=ss;renderResult()}else home()})();
 Sync.sync();
 </script>
 </body>
