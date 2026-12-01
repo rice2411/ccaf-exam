@@ -252,6 +252,9 @@ $('#homeBtn').onclick=()=>{ if(S&&!S.done&&!confirm('Thoát về trang chủ? B�
 
 /* ---------- START ---------- */
 function begin(name,ids,opts={}){
+  const old=LS.get('saved',null);
+  if(old&&old.order&&!old.done){const n=Object.keys(old.ans||{}).length;
+    if(n&&!confirm(`Bạn đang làm dở "${old.name}" (${n}/${old.order.length} câu). Bắt đầu bài mới sẽ XOÁ bài đó.\n\nOK = bỏ bài cũ, làm mới · Huỷ = giữ lại`))return}
   const mode=opts.mode||LS.get('mode','practice');
   if(LS.get('shufQ',false)&&!opts.keepOrder) ids=shuffle(ids);
   if(mode==='exam'&&!opts.keepOrder){ // group by scenario like real exam
@@ -260,7 +263,7 @@ function begin(name,ids,opts={}){
   }
   S={name,mode,order:ids,i:0,ans:{},checked:{},shuf:{},start:Date.now(),limit:mode==='exam'?120*60:0,done:false};
   ids.forEach(id=>S.shuf[id]=shuffle(Object.keys(byId[id].options)));
-  saveS(); startTimer(); renderQ();
+  saveS(); inQuiz(); startTimer(); renderQ();
 }
 function startSet(n){begin('Đề '+n,DATA.questions.filter(q=>q.set==='Đề '+n).map(q=>q.id))}
 function startRandom(){
@@ -270,8 +273,9 @@ function startRandom(){
   begin('Đề ngẫu nhiên',ids);
 }
 function startList(name,ids){if(!ids.length)return;begin(name,shuffle(ids),{mode:'practice',keepOrder:true})}
+function inQuiz(){if(!(history.state&&history.state.q))history.pushState({q:1},'')}
 function saveS(){if(S&&!S.done)LS.set('saved',S);else LS.set('saved',null)}
-function resume(){S=LS.get('saved',null);if(!S)return home();startTimer();renderQ()}
+function resume(){S=LS.get('saved',null);if(!S)return home();inQuiz();startTimer();renderQ()}
 
 /* ---------- TIMER ---------- */
 let tmr=null;
@@ -552,7 +556,7 @@ const Sync={
       this.apply(m);
       if(JSON.stringify(m)!==JSON.stringify({updated:R.updated,best:R.best,wrong:R.wrong,flags:R.flags,saved:R.saved}))await this.push(m,fromRetry?0:1);
       this.set('✅ Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}));
-      if(changedLocal&&!S)home();
+      if(changedLocal){if(!S)home();else if(!S.done&&m.saved&&m.saved.order&&m.saved.start!==S.start){S=m.saved;startTimer();renderQ()}}
     }catch(e){this.set('⚠️ '+e.message)}
     finally{this.busy=false}
   },
@@ -567,6 +571,7 @@ const Sync={
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')Sync.flush();else if(!S)Sync.sync()});
 window.addEventListener('pagehide',()=>Sync.flush());
+window.addEventListener('popstate',()=>{if(S){saveS();home()}});
 
 // F5: mở lại bài đang làm (hoặc màn kết quả vừa xong) thay vì về trang chủ
 (()=>{const sv=LS.get('saved',null),ss=LS.get('session',null);
