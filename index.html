@@ -229,7 +229,7 @@ function home(){
    <label class="chk"><input type="checkbox" id="shufQ"> Xáo thứ tự câu hỏi</label>
    <label class="chk"><input type="checkbox" id="hlT"> Gạch chân từ tiếng Anh khó (chế độ VI+EN / EN) — bấm để tra</label></div>
   <div class="sec">Chọn đề</div><div class="grid">`;
-  for(let i=1;i<=10;i++){const b=best['Đề '+i],ws=wrong.filter(id=>byId[id]&&byId[id].set==='Đề '+i).length;h+=`<div role="button" tabindex="0" class="set ${b?'done':''}" onclick="startSet(${i})">${b?`<span class="pf ${scaled(b,60)>=PASS?'pass':'fail'}">${scaled(b,60)>=PASS?'ĐẬU':'TRƯỢT'}</span>`:''}<b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div>${b&&ws?`<span class="redo" onclick="event.stopPropagation();startList('Đề ${i} · câu sai',LS.get('wrong',[]).filter(id=>byId[id].set==='Đề ${i}'))">↺ ${ws} câu sai</span>`:''}</div>`}
+  for(let i=1;i<=10;i++){const b=best['Đề '+i],ws=wrong.filter(id=>byId[id]&&byId[id].set==='Đề '+i).length;h+=`<div role="button" tabindex="0" class="set ${b?'done':''}" onclick="setPage(${i})">${b?`<span class="pf ${scaled(b,60)>=PASS?'pass':'fail'}">${scaled(b,60)>=PASS?'ĐẬU':'TRƯỢT'}</span>`:''}<b>Đề ${i}</b><small>${b?`Cao nhất ${b}/60`:'60 câu'}</small><div class="bar2"><i style="width:${b?b/0.6:0}%"></i></div>${b&&ws?`<span class="redo" onclick="event.stopPropagation();startList('Đề ${i} · câu sai',LS.get('wrong',[]).filter(id=>byId[id].set==='Đề ${i}'))">↺ ${ws} câu sai</span>`:''}</div>`}
   h+=`</div>
   <div class="sec">Ôn luyện</div>
   <button class="btn ghost" onclick="analysis()">📊 Phân tích kết quả · module nào sai nhiều nhất</button>
@@ -358,7 +358,7 @@ function finish(){
   const score=S.order.filter(isRight).length;
   if(/^Đề \d+$/.test(S.name)){const b=LS.get('best',{});b[S.name]=Math.max(b[S.name]||0,score);LS.set('best',b)}
   const dom={};S.order.forEach(id=>{const d=byId[id].section;dom[d]=dom[d]||[0,0];dom[d][1]++;if(isRight(id))dom[d][0]++});
-  const hs=LS.get('history',[]);hs.push({name:S.name,mode:S.mode,start:S.start,end:S.end,n:S.order.length,score,dom,wrong:S.order.filter(id=>!isRight(id))});
+  const hs=LS.get('history',[]);hs.push({name:S.name,mode:S.mode,start:S.start,end:S.end,n:S.order.length,score,dom,wrong:S.order.filter(id=>!isRight(id)),order:S.order,ans:S.ans,shuf:S.shuf});
   LS.set('history',hs.slice(-200));
   renderResult();
 }
@@ -421,6 +421,31 @@ function analysis(){
   if(!useHist)h+=`<div class="card mute" style="font-size:13px">Từ giờ mỗi lần nộp bài sẽ được ghi lại (đồng bộ giữa các máy) để so sánh theo module qua các lần thi.</div>`;
   $('#app').innerHTML=h;window.scrollTo(0,0);
 }
+/* ---------- LỊCH SỬ TỪNG ĐỀ ---------- */
+function setPage(n){
+  const name='Đề '+n, hs=LS.get('history',[]).filter(x=>x.name===name), best=LS.get('best',{})[name], sv=LS.get('saved',null);
+  if(!hs.length&&!best&&!(sv&&sv.name===name))return startSet(n);
+  stopTimer();S=null;$('#foot').classList.add('hide');$('#timer').classList.add('hide');
+  $('#homeBtn').textContent='‹ Về';$('#title').textContent=name+' · Lịch sử thi';$('#prog').style.width='0';
+  const D=Object.keys(DOMAIN_VI), wrongNow=LS.get('wrong',[]).filter(id=>byId[id]&&byId[id].set===name);
+  let h=`<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:20px;color:var(--navy)">${name}</b>${best?`<span class="pf ${scaled(best,60)>=PASS?'pass':'fail'}" style="position:static">Cao nhất ${best}/60</span>`:''}</div>
+    <div class="mute" style="margin-top:4px">${hs.length} lần nộp bài${wrongNow.length?` · ${wrongNow.length} câu đang sai`:''}</div></div>`;
+  if(sv&&sv.name===name)h+=`<button class="btn" onclick="resume()">▶ Làm tiếp bài dở (${Object.keys(sv.ans||{}).length}/${sv.order.length})</button>`;
+  h+=`<button class="btn ${sv&&sv.name===name?'ghost':''}" onclick="startSet(${n})">${hs.length||best?'↻ Làm lại đề này':'Bắt đầu'}</button>`;
+  if(wrongNow.length)h+=`<button class="btn ghost" onclick="startList('${name} · câu sai',LS.get('wrong',[]).filter(id=>byId[id]&&byId[id].set==='${name}'))">❌ Ôn ${wrongNow.length} câu đang sai</button>`;
+  h+=`<div class="sec">Các lần nộp bài</div>`;
+  hs.slice().reverse().forEach((x,k)=>{const dt=new Date(x.end||x.start),sc=scaled(x.score,x.n),pass=sc>=PASS,mins=x.end?Math.round((x.end-x.start)/60000):null;
+    h+=`<div class="card"><div class="row" style="justify-content:space-between"><div><b>Lần ${hs.length-k}</b> <span class="mute" style="font-size:13px">· ${dt.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})} ${dt.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} · ${x.mode==='exam'?'thi thật':'luyện tập'}${mins!=null&&x.mode==='exam'?` · ${mins} phút`:''}</span></div>
+      <span class="verdict" style="margin:0;background:${pass?'var(--ok)':'var(--bad)'}">${x.score}/${x.n} · ${pass?'ĐẬU':'TRƯỢT'}</span></div><table style="margin-top:6px">`;
+    D.forEach(d=>{const v=x.dom&&x.dom[d];if(!v)return;const p=Math.round(100*v[0]/v[1]);
+      h+=`<tr><td>${esc(DOMAIN_VI[d])}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${v[0]}/${v[1]}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`});
+    h+=`</table><div class="row" style="margin-top:8px;gap:8px">${x.ans?`<button class="pill" onclick="viewAttempt(${x.start})">👁 Xem lại bài</button>`:''}${x.wrong&&x.wrong.length?`<button class="pill" onclick="startList('${name} · sai lần ${hs.length-k}',${JSON.stringify(x.wrong)})">↺ Làm lại ${x.wrong.length} câu sai</button>`:''}</div></div>`});
+  if(!hs.length)h+=`<div class="card mute" style="font-size:13px">Đề này làm trước khi có tính năng lưu lịch sử nên chỉ còn điểm cao nhất. Các lần nộp từ nay sẽ hiện ở đây.</div>`;
+  $('#app').innerHTML=h;window.scrollTo(0,0);
+}
+function viewAttempt(start){const x=LS.get('history',[]).find(h=>h.start===start);if(!x||!x.ans)return;
+  S={name:x.name,mode:x.mode,order:x.order,i:0,ans:x.ans,checked:{},shuf:x.shuf||{},start:x.start,end:x.end,limit:0,done:true};
+  S.order.forEach(id=>{if(!S.shuf[id])S.shuf[id]=Object.keys(byId[id].options)});renderResult()}
 function rerender(){S.reviewing?renderReview():renderQ()}
 function renderReview(){
   S.reviewing=true;
