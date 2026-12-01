@@ -100,6 +100,9 @@ td.r,th.r{text-align:right}
 .dbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
 .dbar i{display:block;height:100%}
 .hide{display:none!important}
+.tip{border-left:4px solid #f0b429;background:#fffbeb}
+.tipin{margin-top:10px;padding:10px 12px;border-left:4px solid #f0b429;background:#fffbeb;border-radius:8px;font-size:14px;line-height:1.5}
+.tipin b{display:block;margin-bottom:3px}
 .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--pri-d);background:var(--pri-l);padding:5px 9px;border-radius:9px}
 .sheet{position:fixed;inset:0;background:rgba(0,23,46,.35);z-index:40;display:flex;align-items:flex-end}
 .sheet>div{background:#fff;width:100%;max-height:80vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
@@ -311,7 +314,7 @@ function renderQ(){
   });
   if(reveal){
     const ok=isRight(id), correct=ansArr(q).join(', ');
-    h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Đáp án: ${correct}</h4>${fmt(q.explain)}</div>`;
+    h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Đáp án: ${correct}</h4>${fmt(q.explain)}${tipsFor(q).map(t=>`<div class="tipin"><b>💡 ${esc(t.t)}</b><div>${esc(t.d)}</div></div>`).join('')}</div>`;
   }
   h+=`</div>`;
   trClose();$('#app').innerHTML=h;
@@ -378,12 +381,54 @@ function renderResult(){
    <div class="mute" style="text-align:center">${pct}% · ${mins} phút · ${pct>=80?'Sẵn sàng (nếu domain nào cũng ≥70%)':pct>=60?'Ôn lại câu sai + domain yếu':'Cần học lại tài liệu'}</div></div>
    <div class="card"><table><tr><th>Domain</th><th class="r">Đúng</th><th class="r">%</th></tr>`;
   for(const d in dom){const [a,t]=dom[d],p=Math.round(100*a/t);h+=`<tr><td>${esc(DOMAIN_VI[d]||d)}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${a}/${t}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`}
-  h+=`</table></div>
+  h+=`</table></div>`+tipCards(S.order.filter(id=>S.ans[id]&&!isRight(id)),5,'Mẹo cho câu sai lần này')+`
    <button class="btn" onclick="S.i=0;renderReview()">Xem lại từng câu + giải thích</button>
    <button class="btn ghost" onclick="startList('Làm lại câu sai',S.order.filter(id=>!isRight(id)))" ${score<n?'':'disabled'}>Làm lại ${n-score} câu sai</button>
    <button class="btn ghost" onclick="home()">Về trang chủ</button>`;
   $('#app').innerHTML=h;window.scrollTo(0,0);
 }
+/* ---------- MẸO ---------- */
+const TIPS=[
+ {k:'det',t:'Tất định > Xác suất',d:'Quy tắc BẮT BUỘC (thứ tự tool, xác minh trước khi làm, giới hạn tiền, tuân thủ) → ép bằng code/hook/prerequisite/giới hạn tool. Prompt, few-shot, "nhấn mạnh trong system prompt" chỉ là xác suất → sai khi đề hỏi "đảm bảo/reliably".',m:/tất định|deterministic|xác suất|probabilist|programmatic|prerequisite|bảo đảm cấu trúc/i},
+ {k:'stop',t:'stop_reason > đếm vòng / đọc chữ',d:'Vòng lặp agent tiếp tục khi stop_reason = "tool_use", dừng khi "end_turn". Giới hạn số vòng chỉ là chốt an toàn phụ; parse text "done" là sai.',m:/stop_reason|end_turn|vòng lặp agentic|agentic loop/i,s:'1'},
+ {k:'toolres',t:'Trả đủ mọi tool_result',d:'1 response có thể có nhiều tool_use block → chạy hết, gửi lại đủ từng tool_result (đúng tool_use_id) trong 1 lượt.',m:/tool_use block|tool_result|tool_use_id/i,s:'1'},
+ {k:'hook',t:'PreToolUse chặn lời gọi · PostToolUse sửa kết quả',d:'Chặn hành động nguy hiểm/vượt ngưỡng → PreToolUse. Che dữ liệu, chuẩn hoá format kết quả trước khi vào context → PostToolUse.',m:/PreToolUse|PostToolUse/,s:'1'},
+ {k:'hub',t:'Coordinator ở giữa, subagent không tự nói chuyện',d:'Hub-and-spoke: mọi thứ đi qua coordinator. Subagent KHÔNG thừa hưởng lịch sử → coordinator phải truyền rõ dữ liệu/kết quả cần thiết vào prompt của nó.',m:/hub-and-spoke|peer-to-peer|thừa hưởng|context inheritance|cô lập context|isolat/i,s:'1'},
+ {k:'scope',t:'Chia phạm vi từ đầu > lọc trùng về sau',d:'Coordinator phân rã đủ rộng và chia mỗi subagent 1 phần riêng. Kết quả thiếu mảng → lỗi phân rã của coordinator, không phải của subagent.',m:/phân vùng|partition|phân rã|decompos|trùng lặp|dedupe/i,s:'1'},
+ {k:'tools',t:'Ít tool, đúng vai > cấp full tool',d:'Mỗi agent 4–5 tool đúng vai trò (AgentDefinition/allowedTools). Thay tool chung chung bằng tool có ràng buộc (fetch_url → load_document).',m:/AgentDefinition|allowedTools|allowed-tools|giới hạn.{0,20}tool|cấp full|full tool|ràng buộc|quá nhiều tool/i,s:'12'},
+ {k:'plan',t:'Việc mở → kế hoạch thích ứng · Việc rõ → chia bước cố định',d:'Chưa biết nguyên nhân/việc mở: lập bản đồ trước, sinh bước tiếp theo theo phát hiện. Việc lớn có cấu trúc (review PR lớn): prompt chaining — pass từng file + pass tích hợp.',m:/thích ứng|adaptive|prompt chaining|lập bản đồ|pass 1|từng file|file-by-file|loãng attention/i,s:'13'},
+ {k:'session',t:'resume khi context còn đúng · fork để rẽ nhánh · mới + tóm tắt khi cũ sai',d:'--resume <tên> tiếp tục mạch dài; báo agent file nào đã đổi. fork_session rẽ nhiều hướng từ cùng 1 nền. Context cũ lỗi thời nhiều → phiên mới kèm bản tóm tắt.',m:/resume|fork_session|session/i,s:'1'},
+ {k:'desc',t:'Sửa tên + description tool trước tiên',d:'Agent chọn nhầm tool → nguyên nhân gốc thường là description mơ hồ/trùng nhau. Viết rõ mục đích, input/output, khi nào dùng; kiểm tra cả system prompt có từ khoá kéo lệch.',m:/description|đổi tên|overlap|định tuyến sai|chọn nhầm|chọn sai tool/i,s:'2'},
+ {k:'err',t:'Lỗi có cấu trúc: errorCategory + isRetryable',d:'Phân biệt transient / validation / business / permission. Lỗi business (vi phạm chính sách) → isRetryable:false + giải thích. Không trả rỗng như thành công.',m:/errorCategory|isRetryable|transient|business/i,s:'25'},
+ {k:'choice',t:'tool_choice: any = bắt gọi tool · forced = 1 tool cụ thể · auto = có thể trả text',d:'Cần chắc chắn có output có cấu trúc nhưng chưa biết loại tài liệu → "any". Bắt buộc chạy 1 bước trước → ép tool cụ thể.',m:/tool_choice/i},
+ {k:'mcp',t:'MCP: .mcp.json cho cả đội · ~/.claude.json cho cá nhân',d:'Server dùng chung để trong .mcp.json của project (token qua ${ENV}). Ưu tiên MCP server có sẵn cho tích hợp chuẩn; tự viết cho workflow riêng.',m:/\.mcp\.json|claude\.json|MCP server|mcp server/i,s:'2'},
+ {k:'grep',t:'Grep = nội dung · Glob = tên/đường dẫn file · đọc tăng dần',d:'Tìm chuỗi/hàm trong code → Grep. Tìm file theo pattern tên → Glob. Grep tìm điểm vào rồi Read lần theo; không đọc hết repo.',m:/\bGrep\b|\bGlob\b/},
+ {k:'claudemd',t:'~/.claude = riêng mình · .claude/ trong repo = cả đội',d:'User-level không vào git, không ai khác thấy. Quy ước theo loại file → .claude/rules/ có paths glob (chỉ nạp khi khớp). Đừng để trùng trong root CLAUDE.md.',m:/CLAUDE\.md|~\/\.claude|\.claude\/rules|paths|@import|user-level|project-level/i,s:'3'},
+ {k:'skill',t:'Skill/command: chọn đúng trường frontmatter',d:'context: fork = chạy cô lập không làm bẩn context chính; allowed-tools = giới hạn tool; argument-hint = nhắc tham số. Command chung → .claude/commands trong repo; bản riêng → ~/.claude và đặt tên khác.',m:/skill|SKILL\.md|commands|frontmatter|argument-hint|context: fork/i,s:'3'},
+ {k:'planmode',t:'Plan mode cho thay đổi lớn/nhiều hướng · làm thẳng cho việc nhỏ rõ',d:'Đổi kiến trúc, nhiều file, nhiều cách làm → plan mode (Explore subagent cho khám phá dài). Sửa lỗi rõ ràng 1 chỗ → direct execution.',m:/plan mode|Plan Mode|direct execution|Explore/i,s:'3'},
+ {k:'iter',t:'Gom lỗi liên quan 1 lần · đưa ví dụ input/output cụ thể',d:'Lỗi tương tác nhau → gửi chung 1 message; lỗi độc lập → sửa riêng. Mô tả mơ hồ → đưa ví dụ cụ thể / test trước / để Claude phỏng vấn.',m:/cùng một message|gom|ví dụ cụ thể|input\/output|test-driven|phỏng vấn|interview/i,s:'3'},
+ {k:'ci',t:'CI: -p + --output-format json (--json-schema)',d:'Chạy không tương tác bằng -p/--print. Cần máy đọc → --output-format json + --json-schema. CLAUDE_HEADLESS, --batch là đáp án BỊA. Đưa kết quả review cũ vào context để không báo trùng.',m:/--print|-p\b|output-format|json-schema|headless|CI\b|pipeline/i,s:'3'},
+ {k:'review',t:'Reviewer độc lập > tự review',d:'Session vừa sinh code giữ thiên kiến của nó → dùng instance thứ hai không mang context sinh code để review.',m:/độc lập|independent|tự review|thiên kiến|instance/i,s:'34'},
+ {k:'criteria',t:'Tiêu chí cụ thể > "hãy cẩn thận / chỉ báo khi chắc"',d:'Giảm false positive bằng tiêu chí rõ: báo gì, bỏ qua gì, ví dụ mức độ nghiêm trọng. Category nhiều báo sai → tạm tắt category đó để giữ lòng tin.',m:/tiêu chí|criteria|false positive|báo sai|nghiêm trọng|severity/i,s:'4'},
+ {k:'fewshot',t:'Few-shot cho ca mơ hồ / định dạng đa dạng',d:'Output không nhất quán, tài liệu nhiều layout → 2–4 ví dụ có lý do chọn. Ép field thành required lại khiến model bịa.',m:/few-shot/i,s:'4'},
+ {k:'schema',t:'Schema chặn lỗi cú pháp, không chặn lỗi ngữ nghĩa',d:'tool_use + JSON schema = đúng format, nhưng tổng sai/logic sai vẫn lọt → thêm validate. Field có thể vắng → nullable (không thì bịa). Enum + "other"/"unclear".',m:/schema|nullable|enum|ngữ nghĩa|semantic|N\/A/i,s:'4'},
+ {k:'retry',t:'Retry kèm lỗi cụ thể · thiếu dữ liệu trong nguồn thì retry vô ích',d:'Gửi lại: tài liệu gốc + output lỗi + lỗi validation cụ thể. Nếu thông tin không có trong tài liệu → retry không giúp, phải đánh null/đưa người.',m:/validation|retry|self-correct|tự sửa/i,s:'4'},
+ {k:'batch',t:'Batch API: rẻ 50%, tới 24h, không SLA, không multi-turn tool',d:'Chỉ dùng cho việc không ai chờ (báo cáo đêm). Việc chặn merge/realtime → API thường. Khớp kết quả bằng custom_id; thử trên mẫu nhỏ trước.',m:/batch/i,s:'4'},
+ {k:'ctx',t:'Giữ facts cố định ngoài phần tóm tắt · cắt tool result',d:'Số tiền, mã đơn, ngày… để trong khối "case facts" riêng, không để tóm tắt nuốt mất. Tool result chỉ giữ field cần. Thông tin quan trọng đặt đầu/cuối.',m:/case facts|persistent|tóm tắt|summar|lost in the middle|cắt|trim|tích lũy token/i,s:'5'},
+ {k:'esc',t:'Escalate khi: khách đòi người · chính sách im lặng · không tiến triển',d:'Không dựa vào sentiment hay độ tự tin của model. Khách đòi gặp người → chuyển ngay. Bàn giao kèm bản tóm tắt có cấu trúc (người nhận không có transcript).',m:/escalat|sentiment|policy gap|chính sách|gặp người|human/i,s:'15'},
+ {k:'propagate',t:'Báo lỗi kèm ngữ cảnh · không nuốt lỗi trả rỗng',d:'Subagent lỗi → trả loại lỗi, đã thử gì, kết quả một phần. Rỗng giả "thành công" khiến coordinator không retry/không ghi chú lỗ hổng.',m:/nuốt lỗi|rỗng|empty|propagat|lan truyền|kết quả một phần|partial/i,s:'5'},
+ {k:'prov',t:'Giữ nguồn + ngày · ghi chú độ phủ · mâu thuẫn thì nêu cả hai',d:'Synthesis phải có coverage annotation (chỗ nào nguồn tốt, chỗ nào hổng). Kèm ngày để không nhầm chênh lệch thời gian là mâu thuẫn. Không lấp bằng kiến thức chung.',m:/coverage|provenance|ngày công bố|nguồn|claim|mâu thuẫn/i,s:'5'},
+ {k:'sample',t:'Đo theo từng loại + lấy mẫu phân tầng',d:'Accuracy tổng che lỗi của từng loại tài liệu/field. Auto-approve vẫn phải lấy mẫu ngẫu nhiên phân tầng để bắt lỗi mới.',m:/stratified|phân tầng|accuracy|độ chính xác|confidence|tự tin/i,s:'5'},
+ {k:'long',t:'Phiên dài: scratchpad file · /compact · subagent khám phá',d:'Context dài → model trả lời theo "pattern điển hình". Ghi phát hiện ra file làm neo, /compact, giao khám phá cho subagent, export trạng thái để phục hồi.',m:/scratchpad|\/compact|context degradation|manifest|phiên dài|session dài/i,s:'5'},
+];
+function tipsFor(q){const dom=q.task[0],ex=q.explain,rest=' '+q.q+' '+Object.values(q.options).join(' ');
+  return TIPS.filter(t=>!t.s||t.s.includes(dom)).map(t=>{let p=ex.search(t.m);if(p<0){p=rest.search(t.m);if(p>=0)p+=1e5}return [p,t]}).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>x[1])}
+// xếp mẹo theo số câu sai dính tới nó
+function tipRank(ids){const c={};ids.forEach(id=>{if(byId[id])tipsFor(byId[id]).forEach(t=>{(c[t.k]=c[t.k]||{t,ids:[]}).ids.push(id)})});return Object.values(c).sort((a,b)=>b.ids.length-a.ids.length)}
+function tipCards(ids,max,label){const r=tipRank(ids).slice(0,max);if(!r.length)return '';
+  return `<div class="sec">${label}</div>`+r.map(x=>`<div class="card tip"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b>💡 ${esc(x.t.t)}</b><span class="tag warn" style="white-space:nowrap">${x.ids.length} câu sai</span></div>
+    <div style="margin-top:6px;font-size:14px;line-height:1.5">${esc(x.t.d)}</div>
+    <button class="pill" style="margin-top:8px" onclick="startList('Mẹo: ${esc(x.t.t).replace(/'/g,'')}',[${x.ids.join(',')}])">Ôn ${x.ids.length} câu này</button></div>`).join('')}
 /* ---------- PHÂN TÍCH ---------- */
 function analysis(){
   stopTimer();S=null;
@@ -407,6 +452,7 @@ function analysis(){
     h+=`<tr><td>${esc(DOMAIN_VI[d])}${useHist?bar(p):bar(Math.round(100*g.w/Math.max(1,wrong.length)))}</td>${useHist?`<td class="r">${g.a}/${g.t}</td><td class="r" style="color:${colr(p)}">${p??'–'}${p==null?'':'%'}</td>`:''}
     <td class="r" style="color:${g.w?'var(--bad)':'var(--mute)'}">${g.w}</td><td class="r">${g.w?`<button class="pill" onclick="startList('Ôn câu sai · ${esc(DOMAIN_VI[d])}',LS.get('wrong',[]).filter(id=>byId[id]&&byId[id].section==='${d}'))">Ôn</button>`:''}</td></tr>`});
   h+=`</table><div class="mute" style="font-size:12.5px;margin-top:8px">${useHist?'% đúng cộng dồn mọi lần nộp bài. ':''}"Đang sai" = câu làm sai gần nhất mà chưa làm lại đúng (${wrong.length} câu). Dưới 70% là đỏ.</div></div>`;
+  h+=tipCards(wrong,8,'Mẹo cho các phần bạn đang sai');
   // từng lần thi
   h+=`<div class="sec">Từng lần nộp bài</div>`;
   if(useHist){
