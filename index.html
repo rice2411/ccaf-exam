@@ -109,6 +109,12 @@ label.chk input{accent-color:var(--pri-d);width:17px;height:17px}
 /* glossary terms inline */
 .gl{border-bottom:1.5px dotted var(--pri);cursor:help;transition:.1s}
 .gl:hover,.gl.hit{background:var(--pri-l);border-bottom-style:solid}
+#app{touch-action:manipulation}
+#tr{position:fixed;z-index:45;background:#fff;border:1px solid var(--pri-m);border-radius:14px;box-shadow:0 10px 30px rgba(0,23,46,.18);padding:10px 12px;max-width:min(420px,calc(100vw - 16px));font-size:14px;line-height:1.5}
+#tr .w{font-weight:700;color:var(--navy);font-size:15.5px}
+#tr .gv{color:var(--pri-d);font-weight:600;margin-top:2px}
+#tr .sv{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--fg)}
+#tr .sv mark{background:var(--pri-l);color:inherit;padding:0 2px;border-radius:4px}
 /* glossary side panel */
 #gl{position:fixed;z-index:30;background:#fff;display:flex;flex-direction:column;transition:transform .25s ease;
   left:0;right:0;bottom:0;height:var(--glh);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,23,46,.14);transform:translateY(105%);visibility:hidden}
@@ -166,6 +172,7 @@ input.search:focus{border-color:var(--pri)}
   <button class="btn" id="mainBtn">Kiểm tra</button>
 </div></div>
 
+<div id="tr" class="hide"></div>
 <aside id="gl" aria-label="Từ điển tiếng Anh">
   <div class="gh"><div class="grip"></div>
     <div class="row" style="flex-wrap:nowrap"><h3>📖 Từ điển tiếng Anh</h3><button class="pill" id="glClose">Đóng ✕</button></div>
@@ -195,10 +202,12 @@ function setLang(l){lang=l;LS.set('lang',l);document.querySelectorAll('#langSeg 
 document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 setLang(lang);
 
+const TV=[]; // bản VI tương ứng từng đoạn EN, dùng cho double-click dịch
 function T(vi,en){ // render text per language
-  if(lang==='en'||!vi) return '<span class="ent">'+fmt(en)+'</span>';
+  const tv=vi?` data-tv="${TV.push(vi)-1}"`:'';
+  if(lang==='en'||!vi) return '<span class="ent"'+tv+'>'+fmt(en)+'</span>';
   if(lang==='vi') return fmt(vi);
-  return fmt(vi)+'<div class="en">'+fmt(en)+'</div>';
+  return fmt(vi)+'<div class="en"'+tv+'>'+fmt(en)+'</div>';
 }
 
 /* ---------- HOME ---------- */
@@ -284,6 +293,7 @@ function renderQ(){
   $('#homeBtn').textContent='‹ Về';$('#title').textContent=`${S.name} · ${S.i+1}/${S.order.length}`;
   $('#prog').style.width=(100*Object.keys(S.ans).length/S.order.length)+'%';
   const sc=DATA.scenarios[q.scenario], flags=LS.get('flags',[]);
+  TV.length=0;
   let h=`<div class="card">
    <div class="row" style="justify-content:space-between"><div><span class="tag">${esc(DOMAIN_VI[q.section]||q.section)}</span><span class="tag alt">Task ${esc(q.task)}</span>${need>1?`<span class="tag warn">Chọn ${need}</span>`:''}</div>
    <button class="pill ${flags.includes(id)?'on':''}" id="flagBtn">🚩</button></div>
@@ -299,9 +309,9 @@ function renderQ(){
     h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Đáp án: ${correct}</h4>${fmt(q.explain)}</div>`;
   }
   h+=`</div>`;
-  $('#app').innerHTML=h;
+  trClose();$('#app').innerHTML=h;
   if(LS.get('hl',true))document.querySelectorAll('#app .en,#app .ent').forEach(highlight);
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=e=>{if(e.detail>1)return;
     const k=b.dataset.k;let a=(S.ans[id]||[]).slice();
     if(need===1)a=[k];else a=a.includes(k)?a.filter(x=>x!==k):(a.length<need?[...a,k]:a);
     if(a.length)S.ans[id]=a;else delete S.ans[id];saveS();renderQ();
@@ -437,7 +447,58 @@ function highlight(root){
 }
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.gl');if(!el)return;e.preventDefault();e.stopPropagation();
   const g=glMap[el.dataset.g.toLowerCase()];if(!g)return;
-  document.querySelectorAll('.gl.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');glOpen(g)},true);
+  clearTimeout(glTmr);if(e.detail>1)return; // nháy đúp → để popup dịch xử lý
+  glTmr=setTimeout(()=>{document.querySelectorAll('.gl.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');glOpen(g)},280)},true);
+let glTmr=null;
+
+/* ---------- DOUBLE-CLICK DỊCH (dùng bản VI có sẵn + từ điển) ---------- */
+function glFind(w){w=w.toLowerCase();return glMap[w]||glMap[w.replace(/(ies)$/,'y')]||glMap[w.replace(/(es|s|ed|ing)$/,'')]||glMap[w.replace(/(s|d)$/,'')]}
+const sents=t=>(t.replace(/`/g,'').match(/[^.!?\n]+[.!?]*["”)]*\s*/g)||[t]).map(x=>x.trim()).filter(Boolean);
+function wordAt(x,y){
+  const sel=getSelection(),st=sel.toString().trim();
+  if(st&&/[A-Za-z]/.test(st)&&st.length<=120){const r=sel.getRangeAt(0);return {w:st,node:r.startContainer,off:r.startOffset,rect:r.getBoundingClientRect()}}
+  let r=document.caretRangeFromPoint?document.caretRangeFromPoint(x,y):null;
+  if(!r&&document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){r=document.createRange();r.setStart(p.offsetNode,p.offset)}}
+  if(!r||r.startContainer.nodeType!==3)return null;
+  const t=r.startContainer.nodeValue,o=r.startOffset;let a=o,b=o;
+  while(a>0&&/[\w'’-]/.test(t[a-1]))a--;while(b<t.length&&/[\w'’-]/.test(t[b]))b++;
+  const w=t.slice(a,b).replace(/^['’-]+|['’-]+$/g,'');if(!/[A-Za-z]/.test(w))return null;
+  const rg=document.createRange();rg.setStart(r.startContainer,a);rg.setEnd(r.startContainer,b);
+  return {w,node:r.startContainer,off:a,rect:rg.getBoundingClientRect()};
+}
+function trShow(x,y){
+  const hit=wordAt(x,y);if(!hit)return;
+  const el=hit.node.nodeType===1?hit.node:hit.node.parentNode, host=el.closest('[data-tv]');
+  const gs=el.closest('.gl'), g=glFind(hit.w)||(gs&&glMap[gs.dataset.g.toLowerCase()])||null;
+  if(!host&&!g)return;
+  let h=`<div class="row" style="flex-wrap:nowrap;gap:6px"><span class="w">${esc(hit.w)}</span><button class="say" data-say="${esc(hit.w)}">🔊</button>${g&&g.ipa?`<span class="mute" style="font-size:13px">${esc(g.ipa)}</span>`:''}<span style="flex:1"></span>${g?`<button class="pill" data-glo="1">📖</button>`:''}</div>`;
+  if(g)h+=`<div class="gv">${esc(g.v)}</div>${g.n?`<div class="mute" style="font-size:13px">${esc(g.n)}</div>`:''}`;
+  if(host){
+    const vi=TV[+host.dataset.tv], en=host.textContent, E=sents(en), V=sents(vi);
+    let out=vi;
+    if(E.length===V.length&&E.length>1){ // tìm câu EN chứa từ → câu VI cùng vị trí
+      const pre=document.createRange();pre.selectNodeContents(host);pre.setEnd(hit.node,hit.off);
+      const off=pre.toString().length;let acc=0,k=E.length-1;
+      const flat=en.replace(/\s+/g,' ');for(let i=0;i<E.length;i++){const j=flat.indexOf(E[i],acc);if(j<0)break;acc=j+E[i].length;if(off<acc){k=i;break}}
+      out=V[k];
+    }
+    h+=`<div class="sv"><span class="mute" style="font-size:12px">Bản dịch câu:</span><br>${fmt(out)}</div>`;
+  }
+  const p=$('#tr');p.innerHTML=h;p.classList.remove('hide');p._g=g;
+  const R=hit.rect,W=p.offsetWidth,H=p.offsetHeight;
+  let L=Math.min(Math.max(8,R.left+R.width/2-W/2),innerWidth-W-8),Tp=R.bottom+8;
+  if(Tp+H>innerHeight-8)Tp=Math.max(8,R.top-H-8);
+  p.style.left=L+'px';p.style.top=Tp+'px';
+}
+function trClose(){const p=$('#tr');if(p)p.classList.add('hide')}
+$('#tr').onclick=e=>{const sy=e.target.closest('[data-say]');if(sy)speak(sy.dataset.say);if(e.target.closest('[data-glo]')){glOpen($('#tr')._g);trClose()}};
+document.addEventListener('dblclick',e=>{if(e.target.closest('#tr,#gl,header,.foot'))return;trShow(e.clientX,e.clientY)});
+let lastTap=0,lastXY=[0,0]; // double-tap trên điện thoại
+document.addEventListener('touchend',e=>{if(e.target.closest('#tr,#gl,header,.foot'))return;const t=e.changedTouches[0],n=Date.now();
+  if(n-lastTap<350&&Math.hypot(t.clientX-lastXY[0],t.clientY-lastXY[1])<30){e.preventDefault();trShow(t.clientX,t.clientY);lastTap=0}else{lastTap=n;lastXY=[t.clientX,t.clientY]}},{passive:false});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#tr'))trClose()});
+document.addEventListener('touchstart',e=>{if(!e.target.closest('#tr'))setTimeout(()=>{if(Date.now()-lastTap>400)trClose()},0)},{passive:true});
+addEventListener('scroll',trClose,true);addEventListener('keydown',e=>{if(e.key==='Escape')trClose()});
 
 /* ---------- SYNC qua GitHub (progress.json trong repo private) ---------- */
 const Sync={
