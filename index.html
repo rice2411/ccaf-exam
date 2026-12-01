@@ -100,6 +100,10 @@ td.r,th.r{text-align:right}
 .dbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
 .dbar i{display:block;height:100%}
 .hide{display:none!important}
+.wt summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0}
+.wtr{padding:10px 4px;border-top:1px solid var(--line);cursor:pointer}
+.wtr:hover{background:var(--soft)}
+.wtt{font-size:13.5px;line-height:1.45;margin-top:4px;padding:6px 10px;background:#fffbeb;border-left:3px solid #f0b429;border-radius:6px}
 .tip{border-left:4px solid #f0b429;background:#fffbeb}
 .tipin{margin-top:10px;padding:10px 12px;border-left:4px solid #f0b429;background:#fffbeb;border-radius:8px;font-size:14px;line-height:1.5}
 .tipin b{display:block;margin-bottom:3px}
@@ -381,7 +385,7 @@ function renderResult(){
    <div class="mute" style="text-align:center">${pct}% · ${mins} phút · ${pct>=80?'Sẵn sàng (nếu domain nào cũng ≥70%)':pct>=60?'Ôn lại câu sai + domain yếu':'Cần học lại tài liệu'}</div></div>
    <div class="card"><table><tr><th>Domain</th><th class="r">Đúng</th><th class="r">%</th></tr>`;
   for(const d in dom){const [a,t]=dom[d],p=Math.round(100*a/t);h+=`<tr><td>${esc(DOMAIN_VI[d]||d)}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${a}/${t}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`}
-  h+=`</table></div>`+tipCards(S.order.filter(id=>S.ans[id]&&!isRight(id)),5,'Mẹo cho câu sai lần này')+`
+  h+=`</table></div>`+tipCards(S.order.filter(id=>S.ans[id]&&!isRight(id)),5,'Mẹo cho câu sai lần này')+`<div class="card">${wrongTips(S.order.filter(id=>S.ans[id]&&!isRight(id)),S.order,false,'resQ')}</div>`+`
    <button class="btn" onclick="S.i=0;renderReview()">Xem lại từng câu + giải thích</button>
    <button class="btn ghost" onclick="startList('Làm lại câu sai',S.order.filter(id=>!isRight(id)))" ${score<n?'':'disabled'}>Làm lại ${n-score} câu sai</button>
    <button class="btn ghost" onclick="home()">Về trang chủ</button>`;
@@ -429,6 +433,15 @@ function tipCards(ids,max,label){const r=tipRank(ids).slice(0,max);if(!r.length)
   return `<div class="sec">${label}</div>`+r.map(x=>`<div class="card tip"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b>💡 ${esc(x.t.t)}</b><span class="tag warn" style="white-space:nowrap">${x.ids.length} câu sai</span></div>
     <div style="margin-top:6px;font-size:14px;line-height:1.5">${esc(x.t.d)}</div>
     <button class="pill" style="margin-top:8px" onclick="startList('Mẹo: ${esc(x.t.t).replace(/'/g,'')}',[${x.ids.join(',')}])">Ôn ${x.ids.length} câu này</button></div>`).join('')}
+// danh sách từng câu sai + mẹo tương ứng (bấm để mở câu đó ở chế độ xem lại)
+function wrongTips(ids,order,open,go){if(!ids.length)return '';
+  return `<details class="wt" ${open?'open':''}><summary>💡 Mẹo cho từng câu sai (${ids.length})</summary>`+ids.map(id=>{const q=byId[id];if(!q)return '';
+    const n=order?order.indexOf(id):-1, txt=(q.vi&&q.vi.q)||q.q, tp=tipsFor(q);
+    return `<div class="wtr" ${go&&n>=0?`onclick="${go}(${n})"`:''}><div class="mute" style="font-size:12.5px">${n>=0?`Câu ${n+1} · `:''}${esc(DOMAIN_VI[q.section]||q.section)} · Task ${esc(q.task)}${go&&n>=0?' · <u>xem lại</u>':''}</div>
+      <div style="margin:2px 0 4px">${esc(txt.length>140?txt.slice(0,140)+'…':txt)}</div>
+      ${tp.length?tp.map(t=>`<div class="wtt"><b>💡 ${esc(t.t)}</b> — ${esc(t.d)}</div>`).join(''):`<div class="wtt mute">Chưa có mẹo chung — xem giải thích của câu.</div>`}</div>`}).join('')+`</details>`}
+function resQ(i){S.i=i;renderReview();window.scrollTo(0,0)}
+function viewAttemptQ(start,i){viewAttempt(start);if(S&&S.done){S.i=i;renderReview();window.scrollTo(0,0)}}
 /* ---------- PHÂN TÍCH ---------- */
 function analysis(){
   stopTimer();S=null;
@@ -485,7 +498,7 @@ function setPage(n){
       <span class="verdict" style="margin:0;background:${pass?'var(--ok)':'var(--bad)'}">${x.score}/${x.n} · ${pass?'ĐẬU':'TRƯỢT'}</span></div><table style="margin-top:6px">`;
     D.forEach(d=>{const v=x.dom&&x.dom[d];if(!v)return;const p=Math.round(100*v[0]/v[1]);
       h+=`<tr><td>${esc(DOMAIN_VI[d])}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${v[0]}/${v[1]}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`});
-    h+=`</table><div class="row" style="margin-top:8px;gap:8px">${x.ans?`<button class="pill" onclick="viewAttempt(${x.start})">👁 Xem lại bài</button>`:''}${x.wrong&&x.wrong.length?`<button class="pill" onclick="startList('${name} · sai lần ${hs.length-k}',${JSON.stringify(x.wrong)})">↺ Làm lại ${x.wrong.length} câu sai</button>`:''}</div></div>`});
+    h+=`</table><div class="row" style="margin-top:8px;gap:8px">${x.ans?`<button class="pill" onclick="viewAttempt(${x.start})">👁 Xem lại bài</button>`:''}${x.wrong&&x.wrong.length?`<button class="pill" onclick="startList('${name} · sai lần ${hs.length-k}',${JSON.stringify(x.wrong)})">↺ Làm lại ${x.wrong.length} câu sai</button>`:''}</div>${wrongTips((x.wrong||[]).filter(id=>!x.ans||x.ans[id]),x.order,k===0,x.ans?'viewAttemptQ.bind(null,'+x.start+')':'')}</div>`});
   if(!hs.length)h+=`<div class="card mute" style="font-size:13px">Đề này làm trước khi có tính năng lưu lịch sử nên chỉ còn điểm cao nhất. Các lần nộp từ nay sẽ hiện ở đây.</div>`;
   $('#app').innerHTML=h;window.scrollTo(0,0);
 }
