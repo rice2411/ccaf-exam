@@ -162,9 +162,9 @@ input.search:focus{border-color:var(--pri)}
 .term .ds{font-size:14px;color:var(--mute);margin-top:2px}
 @media (max-width:480px){.icon .lbl{display:none}}
 #tipSide{display:none}
-#tipSide .ts{font-size:13px;line-height:1.45;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1px solid #fde7b0;margin-bottom:8px}
-#tipSide .ts.hit{border-color:#f0b429;box-shadow:0 0 0 1px #f0b429 inset}
-#tipSide .ts b{display:block;margin-bottom:2px;color:var(--navy)}
+#tipSide .ts,.chant .ts{font-size:13px;line-height:1.45;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1px solid #fde7b0;margin-bottom:8px}
+#tipSide .ts.hit,.chant .ts.hit{border-color:#f0b429;box-shadow:0 0 0 1px #f0b429 inset}
+#tipSide .ts b,.chant .ts b{display:block;margin-bottom:2px;color:var(--navy)}
 #tipSide .tag{font-size:11px;padding:2px 7px;margin:3px 3px 0 0}
 #tipSide .tag.on{background:var(--pri-d);color:#fff}
 @media (min-width:900px){
@@ -474,7 +474,12 @@ const TIPKW={
  sample:{s:['stratified','sampl','audit','high-confidence','accuracy'],x:['aggregate']},
  long:{s:['scratchpad','manifest','hours','crash','/compact'],x:['max_tokens','remember everything']},
 };
-const REFLEX=[['Tất định > xác suất','Code, hook, schema, tool có ràng buộc thắng lời dặn trong prompt.'],['Sửa ở gốc, không dọn hậu quả','Đáp án "lọc / dedupe / gộp ở bước sau" thường sai.'],['Không giấu lỗi','Lỗi có cấu trúc, ghi rõ chỗ hổng; không trả rỗng, không bịa, không dừng cả việc.'],['Nghe lạ → nghi bịa','--batch, CLAUDE_HEADLESS, required-args, .claude/config.json, batch-fix mode…'],['Hẹp & vừa đủ','Đúng file, đúng tool, đúng phạm vi; tránh "đọc hết / cấp hết tool / đổi model to hơn".']];
+const MANTRA=[['CHẮC','Code / hook / schema thắng lời dặn','"dặn trong prompt", "hãy thận trọng", few-shot khi cần ĐẢM BẢO'],['GỐC','Sửa chỗ sinh ra lỗi','"lọc trùng sau", "retry đến khi khớp", "dọn ở bước tổng hợp"'],['RÕ','Lỗi, độ phủ, nguồn phải ghi rõ','"trả rỗng", "lấy trung bình", "bỏ số cũ", "dừng cả báo cáo"'],['THẬT','Chỉ chọn tính năng có thật','required-args, --batch, CLAUDE_HEADLESS, .claude/config.json'],['HẸP','Đúng phạm vi, vừa đủ','"đọc hết repo", "cấp hết tool", "model to hơn", "tăng token"']];
+const CHANT={'1':'Biết trước thì xâu chuỗi, chưa biết thì dò dần; Pre chặn, Post che.','2':'Chọn sai tool thì sửa mô tả; rỗng là thành công, timeout mới retry; chính sách từ chối thì không retry.','3':'Của team thì .claude/ trong repo, của mình thì ~/.claude; output dài thì fork, thiếu tham số thì hint.','4':'Có thể thiếu thì nullable, đừng N/A; tổng thì tách ra hai số; đêm thì Batch, gấp thì đừng.','5':'Đo từng loại, từng field; số liệu ghi kèm nguồn và ngày; log chỉ giữ dòng lỗi; crash thì cứu bằng manifest.'};
+function chantHtml(cur){const SEC={};DATA.questions.forEach(q=>SEC[q.task[0]]=q.section);
+  const top=`<div class="ts" style="background:#eef7f6;border-color:var(--pri-m)"><b style="font-size:15px">🪄 CHẮC – GỐC – RÕ – THẬT – HẸP</b><div class="mute" style="font-size:12px;margin-bottom:4px">Đáp án vi phạm 1 chữ → gạch luôn</div>${MANTRA.map(m=>`<div style="margin-top:5px"><b style="display:inline;color:var(--pri-d)">${m[0]}</b> · ${esc(m[1])}<div class="mute" style="font-size:12px">✗ ${esc(m[2])}</div></div>`).join('')}</div>`;
+  const ds=['1','2','3','4','5'].sort((a,b)=>(b===cur)-(a===cur));
+  return top+`<div style="font-weight:700;color:var(--navy);margin:10px 0 6px">📜 5 câu theo phần</div>`+ds.map(d=>`<div class="ts ${d===cur?'hit':''}" ${d===cur?'':'style="opacity:.75"'}><b>${d}. ${esc(DOMAIN_VI[SEC[d]]||SEC[d])}${d===cur?' · câu này':''}</b>“${esc(CHANT[d])}”</div>`).join('')}
 function tipsFor(q){const dom=q.task[0],ex=q.explain,rest=' '+q.q+' '+Object.values(q.options).join(' ');
   return TIPS.filter(t=>!t.s||t.s.includes(dom)).map(t=>{let p=ex.search(t.m);if(p<0){p=rest.search(t.m);if(p>=0)p+=1e5}return [p,t]}).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>x[1])}
 // xếp mẹo theo số câu sai dính tới nó
@@ -510,7 +515,7 @@ function tipsBook(){
     ${kw.s.length?`<div style="margin-top:8px;font-size:12.5px" class="mute">🔑 Dấu hiệu trong đề</div><div>${chips(kw.s,'alt')}</div>`:''}
     ${kw.x.length?`<div style="margin-top:4px;font-size:12.5px" class="mute">⚠️ Hay nằm trong đáp án bẫy</div><div>${chips(kw.x,'warn')}</div>`:''}
     <div class="row" style="gap:6px;margin-top:6px">${ids.length?`<button class="pill" onclick="startList('Mẹo: ${esc(t.t).replace(/'/g,'')}',[${ids.join(',')}])">Ôn ${ids.length} câu</button>`:''}${wi.length?`<button class="pill" onclick="startList('Mẹo · câu sai',[${wi.join(',')}])">Ôn ${wi.length} câu sai</button>`:''}</div></div>`};
-  let h=`<div class="card"><b style="color:var(--navy)">🧭 5 phản xạ dùng cho mọi phần</b><ol style="margin:8px 0 0 18px;padding:0;font-size:14px;line-height:1.55">${REFLEX.map(r=>`<li><b>${esc(r[0])}</b> — ${esc(r[1])}</li>`).join('')}</ol>
+  let h=`<div class="card chant">${chantHtml('')}</div><div class="card">
    <div class="mute" style="font-size:12.5px;margin-top:8px">Từ khoá: <span class="tag alt">xanh</span> = dấu hiệu trong câu hỏi, <span class="tag warn">cam</span> = hay gặp trong đáp án bẫy · số = có trong bao nhiêu/600 câu. "Ôn N câu" = các câu mà mẹo này khớp với giải thích.</div></div>`;
   const common=TIPS.filter(t=>!t.s);
   if(common.length)h+=`<div class="sec">Dùng chung mọi phần</div>`+common.map(card).join('');
@@ -600,13 +605,8 @@ const _home=home;home=function(){resetMain();_home()};
 // mẹo của phần chứa câu đang làm + mẹo dùng chung; mẹo có từ khoá xuất hiện trong câu hỏi được đẩy lên đầu
 function tipPanel(q,inline){
   if(!LS.get('tipSide',true))return '';
-  const d=q.task[0], txt=q.q+' '+Object.values(q.options).join(' ');
-  const list=TIPS.filter(t=>!t.s||t.s.includes(d)).map(t=>{const kw=TIPKW[t.k]||{s:[],x:[]},hit=kw.s.filter(w=>kwRe(w).test(txt));return {t,kw,hit}}).sort((a,b)=>b.hit.length-a.hit.length);
-  const body=list.map(({t,kw,hit})=>`<div class="ts ${hit.length?'hit':''}"><b>💡 ${esc(t.t)}</b>${esc(t.d)}<div>${kw.s.map(w=>`<span class="tag ${hit.includes(w)?'on':'alt'}">${esc(w)}</span>`).join('')}${kw.x.map(w=>`<span class="tag warn">${esc(w)}</span>`).join('')}</div></div>`).join('');
-  const head=`Mẹo · ${esc(DOMAIN_VI[q.section]||q.section)}`, note=`<div class="mute" style="font-size:12px;margin:0 0 8px">Ô viền vàng = có từ khoá dấu hiệu ngay trong câu này (chip đậm). Chip cam = hay gặp ở đáp án bẫy.</div>`;
-  const refl=`<details style="font-size:13px;margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">🧭 5 phản xạ chung</summary><ol style="margin:6px 0 0 18px;padding:0">${REFLEX.map(r=>`<li><b>${esc(r[0])}</b> — ${esc(r[1])}</li>`).join('')}</ol></details>`;
-  return inline?`<details id="tipInline" class="card"><summary>💡 ${head}</summary><div style="margin-top:8px">${note}${refl}${body}</div></details>`
-    :`<div style="font-weight:700;color:var(--navy);margin:4px 0 6px">💡 ${head}</div>${note}${refl}${body}`}
+  const body=chantHtml(q.task[0]);
+  return inline?`<details id="tipInline" class="card"><summary>🪄 Thần chú · ${esc(DOMAIN_VI[q.section]||q.section)}</summary><div style="margin-top:8px">${body}</div></details>`:body}
 function tipSide(q){const on=LS.get('tipSide',true);$('#tipBtn').classList.remove('hide');$('#tipBtn').classList.toggle('on',on);
   document.body.classList.toggle('tips',on);$('#tipSide').innerHTML=on?tipPanel(q,false):'';$('#tipSide').scrollTop=0}
 function tipSideOff(){document.body.classList.remove('tips');$('#tipBtn').classList.add('hide');$('#tipSide').innerHTML=''}
