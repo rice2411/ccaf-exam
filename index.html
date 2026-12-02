@@ -240,6 +240,7 @@ function home(){
   h+=`</div>
   <div class="sec">Ôn luyện</div>
   <button class="btn ghost" onclick="analysis()">📊 Phân tích kết quả · module nào sai nhiều nhất</button>
+  <button class="btn ghost" onclick="tipsBook()">💡 Sổ tay mẹo theo phần · từ khoá hay gặp</button>
   <button class="btn" onclick="startRandom()">🎲 Rút ngẫu nhiên 60 câu theo tỉ lệ domain</button>
   <button class="btn ghost" onclick="glOpen()">📖 Từ điển tiếng Anh trong đề · ${GLOSS.length} mục</button>
   <button class="btn ghost" ${wrong.length?'':'disabled'} onclick="startList('Ôn câu sai',LS.get('wrong',[]))">❌ Ôn câu từng làm sai (${wrong.length})</button>
@@ -411,7 +412,7 @@ const TIPS=[
  {k:'skill',t:'Skill/command: chọn đúng trường frontmatter',d:'context: fork = chạy cô lập không làm bẩn context chính; allowed-tools = giới hạn tool; argument-hint = nhắc tham số. Command chung → .claude/commands trong repo; bản riêng → ~/.claude và đặt tên khác.',m:/skill|SKILL\.md|commands|frontmatter|argument-hint|context: fork/i,s:'3'},
  {k:'planmode',t:'Plan mode cho thay đổi lớn/nhiều hướng · làm thẳng cho việc nhỏ rõ',d:'Đổi kiến trúc, nhiều file, nhiều cách làm → plan mode (Explore subagent cho khám phá dài). Sửa lỗi rõ ràng 1 chỗ → direct execution.',m:/plan mode|Plan Mode|direct execution|Explore/i,s:'3'},
  {k:'iter',t:'Gom lỗi liên quan 1 lần · đưa ví dụ input/output cụ thể',d:'Lỗi tương tác nhau → gửi chung 1 message; lỗi độc lập → sửa riêng. Mô tả mơ hồ → đưa ví dụ cụ thể / test trước / để Claude phỏng vấn.',m:/cùng một message|gom|ví dụ cụ thể|input\/output|test-driven|phỏng vấn|interview/i,s:'3'},
- {k:'ci',t:'CI: -p + --output-format json (--json-schema)',d:'Chạy không tương tác bằng -p/--print. Cần máy đọc → --output-format json + --json-schema. CLAUDE_HEADLESS, --batch là đáp án BỊA. Đưa kết quả review cũ vào context để không báo trùng.',m:/--print|-p\b|output-format|json-schema|headless|CI\b|pipeline/i,s:'3'},
+ {k:'ci',t:'CI: -p + --output-format json (--json-schema)',d:'Chạy không tương tác bằng -p/--print. Cần máy đọc → --output-format json + --json-schema. CLAUDE_HEADLESS, --batch là đáp án BỊA. Đưa kết quả review cũ vào context để không báo trùng. Review chỉ diff + file liên quan; sinh test → đưa test hiện có vào context.',m:/--print|-p\b|output-format|json-schema|headless|CI\b|pipeline/i,s:'3'},
  {k:'review',t:'Reviewer độc lập > tự review',d:'Session vừa sinh code giữ thiên kiến của nó → dùng instance thứ hai không mang context sinh code để review.',m:/độc lập|independent|tự review|thiên kiến|instance/i,s:'34'},
  {k:'criteria',t:'Tiêu chí cụ thể > "hãy cẩn thận / chỉ báo khi chắc"',d:'Giảm false positive bằng tiêu chí rõ: báo gì, bỏ qua gì, ví dụ mức độ nghiêm trọng. Category nhiều báo sai → tạm tắt category đó để giữ lòng tin.',m:/tiêu chí|criteria|false positive|báo sai|nghiêm trọng|severity/i,s:'4'},
  {k:'fewshot',t:'Few-shot cho ca mơ hồ / định dạng đa dạng',d:'Output không nhất quán, tài liệu nhiều layout → 2–4 ví dụ có lý do chọn. Ép field thành required lại khiến model bịa.',m:/few-shot/i,s:'4'},
@@ -425,6 +426,41 @@ const TIPS=[
  {k:'sample',t:'Đo theo từng loại + lấy mẫu phân tầng',d:'Accuracy tổng che lỗi của từng loại tài liệu/field. Auto-approve vẫn phải lấy mẫu ngẫu nhiên phân tầng để bắt lỗi mới.',m:/stratified|phân tầng|accuracy|độ chính xác|confidence|tự tin/i,s:'5'},
  {k:'long',t:'Phiên dài: scratchpad file · /compact · subagent khám phá',d:'Context dài → model trả lời theo "pattern điển hình". Ghi phát hiện ra file làm neo, /compact, giao khám phá cho subagent, export trạng thái để phục hồi.',m:/scratchpad|\/compact|context degradation|manifest|phiên dài|session dài/i,s:'5'},
 ];
+// từ khoá EN hay đi cùng từng mẹo: s = dấu hiệu trong đề, x = hay nằm trong đáp án bẫy (số câu đếm trực tiếp trên 600 câu)
+const TIPKW={
+ det:{s:['guarantee','reliably','must always','compliance','every time'],x:['system prompt','few-shot']},
+ stop:{s:['stop_reason','end_turn','loop','iteration','terminat'],x:['investigation complete']},
+ toolres:{s:['tool_use','tool_result','parallel'],x:['ignore','retry']},
+ hook:{s:['hook','PreToolUse','PostToolUse','block','redact'],x:['system prompt']},
+ hub:{s:['coordinator','subagent','directly','peer-to-peer'],x:['shared memory','global memory','bus']},
+ scope:{s:['duplicate','overlap','subtopic','decompos','narrow','coverage'],x:['deduplicat','post-process','merge']},
+ tools:{s:['AgentDefinition','allowedTools','scoped','role'],x:['all tools','full set','fetch_url']},
+ plan:{s:['investigat','legacy','unknown','per-file','cross-file','prompt chaining'],x:['single pass','alphabetical','fixed pipeline','all at once']},
+ session:{s:['--resume','resume','named','fork_session'],x:['/compact','fresh session']},
+ desc:{s:['description','similar','overlapping','routes','misrout'],x:['classifier','few-shot','consolidat']},
+ err:{s:['isError','errorCategory','isRetryable','transient','timeout','permission'],x:['empty','exception','Operation failed']},
+ choice:{s:['tool_choice','"any"','"auto"','forced'],x:['system prompt']},
+ mcp:{s:['.mcp.json','~/.claude.json','MCP server','environment variable'],x:['hardcod']},
+ grep:{s:['Grep','Glob','import','entry point'],x:['Bash','read every','all files']},
+ claudemd:{s:['CLAUDE.md','.claude/rules','paths','~/.claude','user-level','@import'],x:['root CLAUDE.md','every subdirectory']},
+ skill:{s:['SKILL.md','frontmatter','argument-hint','context: fork','allowed-tools','.claude/commands'],x:['required-args','same name']},
+ planmode:{s:['plan mode','Explore','architectur','direct execution'],x:['batch-fix']},
+ iter:{s:['race condition','interact','interview','test-driven'],x:['one at a time']},
+ ci:{s:['-p','--print','--output-format','--json-schema','pipeline','headless'],x:['CLAUDE_HEADLESS','--batch','markdown table']},
+ review:{s:['same session','independent','self-review'],x:['max_tokens','extended reasoning','think harder']},
+ criteria:{s:['false positive','criteria','severity','noise','trust'],x:['be conservative','only report','confident']},
+ fewshot:{s:['few-shot','examples','inconsistent','footnote','layout'],x:['temperature','required']},
+ schema:{s:['schema','nullable','enum','stated_total','"unclear"','"other"'],x:['required','regex','N/A']},
+ retry:{s:['validation','retry','Pydantic','follow-up'],x:['temperature','restart','regex']},
+ batch:{s:['Message Batches','custom_id','SLA','overnight','50%','24 hour'],x:['blocking','pre-merge','multi-turn']},
+ ctx:{s:['summar','token','trim','verbose','case facts'],x:['larger context']},
+ esc:{s:['escalat','human','policy','ambiguous','frustrat'],x:['sentiment','confidence score','auto-approve']},
+ propagate:{s:['catch','partial','silently','swallow'],x:['empty','terminate']},
+ prov:{s:['coverage','provenance','citation','contradict','conflict'],x:['general knowledge','omit','disclaimer']},
+ sample:{s:['stratified','sampl','audit','high-confidence','accuracy'],x:['aggregate']},
+ long:{s:['scratchpad','manifest','hours','crash','/compact'],x:['max_tokens','remember everything']},
+};
+const REFLEX=[['Tất định > xác suất','Code, hook, schema, tool có ràng buộc thắng lời dặn trong prompt.'],['Sửa ở gốc, không dọn hậu quả','Đáp án "lọc / dedupe / gộp ở bước sau" thường sai.'],['Không giấu lỗi','Lỗi có cấu trúc, ghi rõ chỗ hổng; không trả rỗng, không bịa, không dừng cả việc.'],['Nghe lạ → nghi bịa','--batch, CLAUDE_HEADLESS, required-args, .claude/config.json, batch-fix mode…'],['Hẹp & vừa đủ','Đúng file, đúng tool, đúng phạm vi; tránh "đọc hết / cấp hết tool / đổi model to hơn".']];
 function tipsFor(q){const dom=q.task[0],ex=q.explain,rest=' '+q.q+' '+Object.values(q.options).join(' ');
   return TIPS.filter(t=>!t.s||t.s.includes(dom)).map(t=>{let p=ex.search(t.m);if(p<0){p=rest.search(t.m);if(p>=0)p+=1e5}return [p,t]}).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>x[1])}
 // xếp mẹo theo số câu sai dính tới nó
@@ -442,6 +478,31 @@ function wrongTips(ids,order,open,go){if(!ids.length)return '';
       ${tp.length?tp.map(t=>`<div class="wtt"><b>💡 ${esc(t.t)}</b> — ${esc(t.d)}</div>`).join(''):`<div class="wtt mute">Chưa có mẹo chung — xem giải thích của câu.</div>`}</div>`}).join('')+`</details>`}
 function resQ(i){S.i=i;renderReview();window.scrollTo(0,0)}
 function viewAttemptQ(start,i){viewAttempt(start);if(S&&S.done){S.i=i;renderReview();window.scrollTo(0,0)}}
+/* ---------- SỔ TAY MẸO ---------- */
+const kwRe=w=>w==='-p'?/(?<![\w-])-p\b/:new RegExp((/^\w/.test(w)?'\\b':'')+w.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&'),'i');
+let _kwc=null,_tipQ=null;
+function kwCount(w){_kwc=_kwc||{};if(_kwc[w]==null){const r=kwRe(w);_kwc[w]=DATA.questions.filter(q=>r.test(q.q+' '+Object.values(q.options).join(' '))).length}return _kwc[w]}
+function tipQs(){if(!_tipQ){_tipQ={};DATA.questions.forEach(q=>tipsFor(q).forEach(t=>(_tipQ[t.k]=_tipQ[t.k]||[]).push(q.id)))}return _tipQ}
+function tipsBook(){
+  stopTimer();S=null;
+  $('#foot').classList.add('hide');$('#timer').classList.add('hide');
+  $('#homeBtn').textContent='‹ Về';$('#title').textContent='Sổ tay mẹo';$('#prog').style.width='0';
+  const wrong=new Set(LS.get('wrong',[])), TQ=tipQs(), D=['1','2','3','4','5'], SEC={};
+  DATA.questions.forEach(q=>SEC[q.task[0]]=q.section);
+  const chips=(ws,cls)=>ws.map(w=>[w,kwCount(w)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([w,n])=>`<span class="tag ${cls}" title="có trong ${n}/600 câu">${esc(w)} · ${n}</span>`).join('');
+  const card=t=>{const ids=TQ[t.k]||[],wi=ids.filter(id=>wrong.has(id)),kw=TIPKW[t.k]||{s:[],x:[]};
+    return `<div class="card tip"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b>💡 ${esc(t.t)}</b>${wi.length?`<span class="tag warn" style="white-space:nowrap">đang sai ${wi.length}</span>`:''}</div>
+    <div style="margin-top:6px;font-size:14px;line-height:1.5">${esc(t.d)}</div>
+    ${kw.s.length?`<div style="margin-top:8px;font-size:12.5px" class="mute">🔑 Dấu hiệu trong đề</div><div>${chips(kw.s,'alt')}</div>`:''}
+    ${kw.x.length?`<div style="margin-top:4px;font-size:12.5px" class="mute">⚠️ Hay nằm trong đáp án bẫy</div><div>${chips(kw.x,'warn')}</div>`:''}
+    <div class="row" style="gap:6px;margin-top:6px">${ids.length?`<button class="pill" onclick="startList('Mẹo: ${esc(t.t).replace(/'/g,'')}',[${ids.join(',')}])">Ôn ${ids.length} câu</button>`:''}${wi.length?`<button class="pill" onclick="startList('Mẹo · câu sai',[${wi.join(',')}])">Ôn ${wi.length} câu sai</button>`:''}</div></div>`};
+  let h=`<div class="card"><b style="color:var(--navy)">🧭 5 phản xạ dùng cho mọi phần</b><ol style="margin:8px 0 0 18px;padding:0;font-size:14px;line-height:1.55">${REFLEX.map(r=>`<li><b>${esc(r[0])}</b> — ${esc(r[1])}</li>`).join('')}</ol>
+   <div class="mute" style="font-size:12.5px;margin-top:8px">Từ khoá: <span class="tag alt">xanh</span> = dấu hiệu trong câu hỏi, <span class="tag warn">cam</span> = hay gặp trong đáp án bẫy · số = có trong bao nhiêu/600 câu. "Ôn N câu" = các câu mà mẹo này khớp với giải thích.</div></div>`;
+  const common=TIPS.filter(t=>!t.s);
+  if(common.length)h+=`<div class="sec">Dùng chung mọi phần</div>`+common.map(card).join('');
+  D.forEach(d=>{const ts=TIPS.filter(t=>t.s&&t.s[0]===d),wn=[...wrong].filter(id=>byId[id]&&byId[id].task[0]===d).length;
+    h+=`<div class="sec">${d}. ${esc(DOMAIN_VI[SEC[d]]||SEC[d])}${wn?` · đang sai ${wn}`:''}</div>`+ts.map(card).join('')});
+  $('#app').innerHTML=h;window.scrollTo(0,0)}
 /* ---------- PHÂN TÍCH ---------- */
 function analysis(){
   stopTimer();S=null;
