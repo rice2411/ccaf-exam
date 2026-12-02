@@ -76,6 +76,9 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);bac
 .opt.ok{border-color:var(--ok);background:var(--okb)}
 .opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.bad{border-color:var(--bad);background:var(--badb)}
+.opt.miss{border-style:dashed;background:var(--card)}
+.opt .mk{margin-left:auto;flex:none;align-self:center;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.mk.ok{color:var(--ok);background:var(--okb)}.mk.bad{color:var(--bad);background:var(--badb)}.mk.miss{color:var(--ok);border:1px dashed var(--ok)}
 .opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt:disabled{cursor:default}
 .exp{border-radius:14px;padding:14px;margin-top:12px;background:var(--soft);border:1px solid var(--line);font-size:15px}
@@ -328,12 +331,15 @@ function renderQ(){
    <div class="q">${T(q.vi&&q.vi.q,q.q)}</div>`;
   S.shuf[id].forEach((k,ix)=>{
     const L=k;let cls=sel.includes(k)?'sel':'';
-    if(reveal){cls=ansArr(q).includes(k)?'ok':(sel.includes(k)?'bad':'')}
-    h+=`<button class="opt ${cls}" data-k="${k}" ${reveal?'disabled':''}><span class="k">${L}</span><span>${T(q.vi&&q.vi.options[k],q.options[k])}</span></button>`;
+    let mk='';
+    if(reveal){const c=ansArr(q).includes(k),p=sel.includes(k);
+      cls=c?(p?'ok':'ok miss'):(p?'bad':'');
+      mk=c?(p?'<span class="mk ok">✓ Bạn chọn</span>':'<span class="mk miss">Bỏ sót</span>'):(p?'<span class="mk bad">✗ Bạn chọn</span>':'')}
+    h+=`<button class="opt ${cls}" data-k="${k}" ${reveal?'disabled':''}><span class="k">${L}</span><span>${T(q.vi&&q.vi.options[k],q.options[k])}</span>${mk}</button>`;
   });
   if(reveal){
     const ok=isRight(id), correct=ansArr(q).join(', ');
-    h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Đáp án: ${correct}</h4>${fmt(q.explain)}${tipsFor(q).map(t=>`<div class="tipin"><b>💡 ${esc(t.t)}</b><div>${esc(t.d)}</div></div>`).join('')}</div>`;
+    h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Bạn chọn: ${sel.length?sel.slice().sort().join(', '):'(bỏ trống)'} · Đáp án: ${correct}</h4>${fmt(q.explain)}${tipsFor(q).map(t=>`<div class="tipin"><b>💡 ${esc(t.t)}</b><div>${esc(t.d)}</div></div>`).join('')}</div>`;
   }
   h+=`</div>`+tipPanel(q,true);
   trClose();$('#app').innerHTML=h;tipSide(q);
