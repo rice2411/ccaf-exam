@@ -78,7 +78,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);bac
 .opt.bad{border-color:var(--bad);background:var(--badb)}
 .opt.miss{border-style:dashed;background:var(--card)}
 .opt .mk{margin-left:auto;flex:none;align-self:center;font-size:.75em;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.mk.ok{color:var(--ok);background:var(--okb)}.mk.bad{color:var(--bad);background:var(--badb)}.mk.miss{color:var(--ok);border:1px dashed var(--ok)}
+.mk.ok{color:var(--ok);background:var(--okb)}.mk.bad{color:var(--bad);background:var(--badb)}.mk.miss{color:var(--ok);border:1px dashed var(--ok)}.mk.prev{color:var(--mute);border:1px dashed var(--mute);font-weight:600}
 .opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt:disabled{cursor:default}
 .exp{border-radius:14px;padding:14px;margin-top:12px;background:var(--soft);border:1px solid var(--line);font-size:15px}
@@ -288,17 +288,24 @@ function begin(name,ids,opts={}){
     ids=seen.flatMap(s=>ids.filter(id=>byId[id].scenario===s));
   }
   S={name,mode,order:ids,i:0,ans:{},checked:{},shuf:{},start:Date.now(),limit:mode==='exam'?120*60:0,done:false};
+  if(opts.redo){S.redo=true;S.prev={};ids.forEach(id=>{const v=(opts.prev||{})[id];if(v&&v.length)S.prev[id]=v})} // làm lại: hiện lựa chọn lần trước, không ghi lịch sử
   ids.forEach(id=>S.shuf[id]=shuffle(Object.keys(byId[id].options)));
   saveS(); inQuiz(); startTimer(); renderQ();
 }
-function startSet(n){begin('Đề '+n,DATA.questions.filter(q=>q.set==='Đề '+n).map(q=>q.id))}
+function prevAns(ids,extra){ // lựa chọn gần nhất của từng câu trong lịch sử (extra đè lên)
+  const p={};LS.get('history',[]).forEach(x=>{if(x.ans)ids.forEach(id=>{if(x.ans[id])p[id]=x.ans[id]})});
+  for(const id in (extra||{}))if(ids.includes(+id))p[id]=extra[id];return p}
+function histAns(start){const x=LS.get('history',[]).find(h=>h.start===start);return x&&x.ans}
+function startSet(n){const name='Đề '+n,ids=DATA.questions.filter(q=>q.set===name).map(q=>q.id);
+  const redo=LS.get('history',[]).some(x=>x.name===name)||!!LS.get('best',{})[name];
+  begin(name,ids,redo?{redo:true,prev:prevAns(ids)}:{})}
 function startRandom(){
   const scen=shuffle([1,2,3,4,5,6]).slice(0,4);
   let ids=[];
   for(const d in QUOTA){ids=ids.concat(shuffle(DATA.questions.filter(q=>q.section===d&&scen.includes(q.scenario))).slice(0,QUOTA[d]).map(q=>q.id))}
   begin('Đề ngẫu nhiên',ids);
 }
-function startList(name,ids){if(!ids.length)return;begin(name,shuffle(ids),{mode:'practice',keepOrder:true})}
+function startList(name,ids,prev){if(!ids.length)return;begin(name,shuffle(ids),{mode:'practice',keepOrder:true,redo:true,prev:prevAns(ids,prev)})}
 function inQuiz(){if(!(history.state&&history.state.q))history.pushState({q:1},'')}
 function saveS(){if(S&&!S.done)LS.set('saved',S);else LS.set('saved',null)}
 function resume(){S=LS.get('saved',null);if(!S)return home();inQuiz();startTimer();renderQ()}
@@ -319,8 +326,8 @@ function isRight(id){const a=(S.ans[id]||[]).slice().sort().join(),b=ansArr(byId
 function renderQ(){
   if(S.done) return renderResult();
   const id=S.order[S.i], q=byId[id], need=ansArr(q).length, sel=S.ans[id]||[];
-  const reveal=S.mode==='practice'&&S.checked[id];
-  $('#homeBtn').textContent='‹ Về';$('#title').textContent=`${S.name} · ${S.i+1}/${S.order.length}`;
+  const reveal=S.mode==='practice'&&S.checked[id], pv=(S.prev&&S.prev[id])||[];
+  $('#homeBtn').textContent='‹ Về';$('#title').textContent=`${S.name}${S.redo?' (làm lại)':''} · ${S.i+1}/${S.order.length}`;
   $('#prog').style.width=(100*Object.keys(S.ans).length/S.order.length)+'%';
   const sc=DATA.scenarios[q.scenario], flags=LS.get('flags',[]);
   TV.length=0;
@@ -335,11 +342,12 @@ function renderQ(){
     if(reveal){const c=ansArr(q).includes(k),p=sel.includes(k);
       cls=c?(p?'ok':'ok miss'):(p?'bad':'');
       mk=c?(p?'<span class="mk ok">✓ Bạn chọn</span>':'<span class="mk miss">Bỏ sót</span>'):(p?'<span class="mk bad">✗ Bạn chọn</span>':'')}
+    else if(pv.includes(k))mk='<span class="mk prev">↺ Lần trước</span>';
     h+=`<button class="opt ${cls}" data-k="${k}" ${reveal?'disabled':''}><span class="k">${L}</span><span>${T(q.vi&&q.vi.options[k],q.options[k])}</span>${mk}</button>`;
   });
   if(reveal){
     const ok=isRight(id), correct=ansArr(q).join(', ');
-    h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Bạn chọn: ${sel.length?sel.slice().sort().join(', '):'(bỏ trống)'} · Đáp án: ${correct}</h4>${fmt(q.explain)}${tipsFor(q).map(t=>`<div class="tipin"><b>💡 ${esc(t.t)}</b><div>${esc(t.d)}</div></div>`).join('')}</div>`;
+    h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Bạn chọn: ${sel.length?sel.slice().sort().join(', '):'(bỏ trống)'} · Đáp án: ${correct}${pv.length?` · Lần trước: ${pv.slice().sort().join(', ')}`:''}</h4>${fmt(q.explain)}${tipsFor(q).map(t=>`<div class="tipin"><b>💡 ${esc(t.t)}</b><div>${esc(t.d)}</div></div>`).join('')}</div>`;
   }
   h+=`</div>`+tipPanel(q,true);
   trClose();$('#app').innerHTML=h;tipSide(q);
@@ -384,6 +392,7 @@ function finish(){
   stopTimer();S.order.forEach(id=>{if(S.mode==='exam')trackWrong(id)});
   S.done=true;S.end=Date.now();LS.set('saved',null);
   const score=S.order.filter(isRight).length;
+  if(S.redo)return renderResult(); // làm lại: không tính là 1 lần thi (không vào lịch sử / điểm cao nhất)
   if(/^Đề \d+$/.test(S.name)){const b=LS.get('best',{});b[S.name]=Math.max(b[S.name]||0,score);LS.set('best',b)}
   const dom={};S.order.forEach(id=>{const d=byId[id].section;dom[d]=dom[d]||[0,0];dom[d][1]++;if(isRight(id))dom[d][0]++});
   const hs=LS.get('history',[]);hs.push({name:S.name,mode:S.mode,start:S.start,end:S.end,n:S.order.length,score,dom,wrong:S.order.filter(id=>!isRight(id)),order:S.order,ans:S.ans,shuf:S.shuf});
@@ -403,12 +412,12 @@ function renderResult(){
   let h=`<div class="card"><div class="ring" style="background:conic-gradient(${col} ${pct}%,var(--line) 0)"><div><div class="big" style="color:${col};font-size:34px">${score}/${n}</div><span class="mute">${pct}%</span></div></div>
    <span class="verdict" style="background:${pass?'var(--ok)':'var(--bad)'}">${pass?'✓ ĐẬU':'✗ TRƯỢT'} · ${sc}/1000</span>
    <div class="mute" style="text-align:center;margin-bottom:6px">Ngưỡng đậu ${PASS}/1000 (≈${need}/${n} câu)${pass?'':` · thiếu ${need-score} câu`}</div>
-   <div class="mute" style="text-align:center">${pct}% · ${mins} phút · ${pct>=80?'Sẵn sàng (nếu domain nào cũng ≥70%)':pct>=60?'Ôn lại câu sai + domain yếu':'Cần học lại tài liệu'}</div></div>
+   ${S.redo?'<div class="mute" style="text-align:center;margin-bottom:6px">↺ Lượt làm lại — không tính vào lịch sử thi</div>':''}<div class="mute" style="text-align:center">${pct}% · ${mins} phút · ${pct>=80?'Sẵn sàng (nếu domain nào cũng ≥70%)':pct>=60?'Ôn lại câu sai + domain yếu':'Cần học lại tài liệu'}</div></div>
    <div class="card"><table><tr><th>Domain</th><th class="r">Đúng</th><th class="r">%</th></tr>`;
   for(const d in dom){const [a,t]=dom[d],p=Math.round(100*a/t);h+=`<tr><td>${esc(DOMAIN_VI[d]||d)}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${a}/${t}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`}
   h+=`</table></div>`+tipCards(S.order.filter(id=>S.ans[id]&&!isRight(id)),5,'Mẹo cho câu sai lần này')+`<div class="card">${wrongTips(S.order.filter(id=>S.ans[id]&&!isRight(id)),S.order,false,'resQ')}</div>`+`
    <button class="btn" onclick="S.i=0;renderReview()">Xem lại từng câu + giải thích</button>
-   <button class="btn ghost" onclick="startList('Làm lại câu sai',S.order.filter(id=>!isRight(id)))" ${score<n?'':'disabled'}>Làm lại ${n-score} câu sai</button>
+   <button class="btn ghost" onclick="startList('Làm lại câu sai',S.order.filter(id=>!isRight(id)),S.ans)" ${score<n?'':'disabled'}>Làm lại ${n-score} câu sai</button>
    <button class="btn ghost" onclick="home()">Về trang chủ</button>`;
   $('#app').innerHTML=h;window.scrollTo(0,0);
 }
@@ -529,11 +538,12 @@ function tipsBook(){
     h+=`<div class="sec">${d}. ${esc(DOMAIN_VI[SEC[d]]||SEC[d])}${wn?` · đang sai ${wn}`:''}</div>`+ts.map(card).join('')});
   $('#app').innerHTML=h;window.scrollTo(0,0)}
 /* ---------- PHÂN TÍCH ---------- */
+const isAttempt=x=>!x.redo&&/^Đề (\d+|ngẫu nhiên)$/.test(x.name); // lượt làm lại/ôn câu không tính
 function analysis(){
   stopTimer();S=null;
   $('#foot').classList.add('hide');$('#timer').classList.add('hide');
   $('#homeBtn').textContent='‹ Về';$('#title').textContent='Phân tích kết quả';$('#prog').style.width='0';
-  const hs=LS.get('history',[]).filter(x=>x.dom), wrong=LS.get('wrong',[]).filter(id=>byId[id]), best=LS.get('best',{});
+  const hs=LS.get('history',[]).filter(x=>x.dom&&isAttempt(x)), wrong=LS.get('wrong',[]).filter(id=>byId[id]), best=LS.get('best',{});
   const D=Object.keys(DOMAIN_VI), pc=(a,t)=>t?Math.round(100*a/t):null, colr=p=>p==null?'var(--mute)':p<70?'var(--bad)':'var(--ok)';
   const bar=p=>`<div class="dbar"><i style="width:${p||0}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div>`;
   // tổng hợp theo module
@@ -576,7 +586,7 @@ function setPage(n){
   let h=`<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:20px;color:var(--navy)">${name}</b>${best?`<span class="pf ${scaled(best,60)>=PASS?'pass':'fail'}" style="position:static">Cao nhất ${best}/60</span>`:''}</div>
     <div class="mute" style="margin-top:4px">${hs.length} lần nộp bài${wrongNow.length?` · ${wrongNow.length} câu đang sai`:''}</div></div>`;
   if(sv&&sv.name===name)h+=`<button class="btn" onclick="resume()">▶ Làm tiếp bài dở (${Object.keys(sv.ans||{}).length}/${sv.order.length})</button>`;
-  h+=`<button class="btn ${sv&&sv.name===name?'ghost':''}" onclick="startSet(${n})">${hs.length||best?'↻ Làm lại đề này':'Bắt đầu'}</button>`;
+  h+=`<button class="btn ${sv&&sv.name===name?'ghost':''}" onclick="startSet(${n})">${hs.length||best?'↻ Làm lại đề này':'Bắt đầu'}</button>${hs.length||best?'<div class="mute" style="font-size:12.5px;margin:-4px 0 8px;text-align:center">Làm lại: hiện đáp án lần trước đã chọn, không tính là 1 lần thi</div>':''}`;
   if(wrongNow.length)h+=`<button class="btn ghost" onclick="startList('${name} · câu sai',LS.get('wrong',[]).filter(id=>byId[id]&&byId[id].set==='${name}'))">❌ Ôn ${wrongNow.length} câu đang sai</button>`;
   h+=`<div class="sec">Các lần nộp bài</div>`;
   hs.slice().reverse().forEach((x,k)=>{const dt=new Date(x.end||x.start),sc=scaled(x.score,x.n),pass=sc>=PASS,mins=x.end?Math.round((x.end-x.start)/60000):null;
@@ -584,7 +594,7 @@ function setPage(n){
       <span class="verdict" style="margin:0;background:${pass?'var(--ok)':'var(--bad)'}">${x.score}/${x.n} · ${pass?'ĐẬU':'TRƯỢT'}</span></div><table style="margin-top:6px">`;
     D.forEach(d=>{const v=x.dom&&x.dom[d];if(!v)return;const p=Math.round(100*v[0]/v[1]);
       h+=`<tr><td>${esc(DOMAIN_VI[d])}<div class="dbar"><i style="width:${p}%;background:${p<70?'var(--bad)':'var(--pri)'}"></i></div></td><td class="r">${v[0]}/${v[1]}</td><td class="r" style="color:${p<70?'var(--bad)':'var(--ok)'}">${p}%</td></tr>`});
-    h+=`</table><div class="row" style="margin-top:8px;gap:8px">${x.ans?`<button class="pill" onclick="viewAttempt(${x.start})">👁 Xem lại bài</button>`:''}${x.wrong&&x.wrong.length?`<button class="pill" onclick="startList('${name} · sai lần ${hs.length-k}',${JSON.stringify(x.wrong)})">↺ Làm lại ${x.wrong.length} câu sai</button>`:''}</div>${wrongTips((x.wrong||[]).filter(id=>!x.ans||x.ans[id]),x.order,k===0,x.ans?'viewAttemptQ.bind(null,'+x.start+')':'')}</div>`});
+    h+=`</table><div class="row" style="margin-top:8px;gap:8px">${x.ans?`<button class="pill" onclick="viewAttempt(${x.start})">👁 Xem lại bài</button>`:''}${x.wrong&&x.wrong.length?`<button class="pill" onclick="startList('${name} · sai lần ${hs.length-k}',${JSON.stringify(x.wrong)},histAns(${x.start}))">↺ Làm lại ${x.wrong.length} câu sai</button>`:''}</div>${wrongTips((x.wrong||[]).filter(id=>!x.ans||x.ans[id]),x.order,k===0,x.ans?'viewAttemptQ.bind(null,'+x.start+')':'')}</div>`});
   if(!hs.length)h+=`<div class="card mute" style="font-size:13px">Đề này làm trước khi có tính năng lưu lịch sử nên chỉ còn điểm cao nhất. Các lần nộp từ nay sẽ hiện ở đây.</div>`;
   $('#app').innerHTML=h;window.scrollTo(0,0);
 }
