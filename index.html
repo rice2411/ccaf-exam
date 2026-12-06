@@ -580,24 +580,28 @@ const TRAPS=[
 const TRAP_CHOSE={122:['D','C'],100:['A'],95:['D'],483:['B'],40:['A'],497:['A'],526:['C'],404:['C'],528:['D','B'],323:['C'],513:['A'],77:['B'],135:['A','B'],496:['A'],506:['B'],288:['A'],514:['A'],272:['B'],487:['A'],489:['A'],140:['D','C'],89:['B'],322:['B','C'],538:['D']};
 function trapEx(e){const q=byId[e.id];if(!q)return '';const opts=q.options,ans=ansArr(q),ch=TRAP_CHOSE[e.id]||[];
   let txt=esc(q.q);e.c.forEach(c=>{const k=esc(c);txt=txt.split(k).join(`<mark style="background:#ffe08a;padding:0 2px;border-radius:3px">${k}</mark>`)});
-  const op=Object.keys(opts).sort().map(k=>{const ok=ans.includes(k),me=ch.includes(k);
+  const rows=Object.keys(opts).sort().map(k=>{const ok=ans.includes(k),me=ch.includes(k);
     const tag=ok?(me?'✓ Đúng · bạn chọn':(ch.length&&ans.length>1?'✓ Đúng · bạn bỏ sót':'✓ Đúng')):(me?'✗ BẪY · bạn chọn':'');
-    const st=ok?'border:1.5px solid var(--ok,#2e9e6b);background:#eefaf3':me?'border:1.5px solid var(--bad,#d64545);background:#fdf0f0':'border:1px solid #e3e8ee;opacity:.75';
-    return `<div style="${st};border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.45"><b>${k}</b> · ${esc(opts[k])}${tag?`<div style="font-size:12px;font-weight:700;margin-top:3px;color:${ok?'var(--ok,#2e9e6b)':'var(--bad,#d64545)'}">${tag}</div>`:''}</div>`}).join('');
-  return `<div style="border-top:1px dashed #d6dde5;margin-top:12px;padding-top:10px"><div class="mute" style="font-size:12px">${esc(q.set)} · ${esc(DOMAIN_VI[q.section]||q.section)} · Task ${esc(q.task)}</div>
-   <div style="margin:4px 0 6px;line-height:1.55">${txt}</div>${op}
-   <div style="background:#eef7f6;border-left:4px solid var(--pri,#3f8f8a);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:1.5"><b>💡 Mẹo trong câu này:</b> <span class="mute" style="font-size:12px">(chữ <mark style="background:#ffe08a">tô vàng</mark> = chi tiết quyết định)</span><br>${esc(e.tip)}</div></div>`}
+    const bg=ok?'#eefaf3':me?'#fdf0f0':'';
+    return `<tr style="background:${bg}"><td class="tc"><b>${k}</b></td><td>${esc(opts[k])}</td><td class="tr-r" style="color:${ok?'var(--ok)':'var(--bad)'}">${tag}</td></tr>`}).join('');
+  return `<div style="margin-top:14px"><div class="mute" style="font-size:12px">${esc(q.set)} · ${esc(DOMAIN_VI[q.section]||q.section)} · Task ${esc(q.task)}</div>
+   <div style="margin:4px 0 6px;line-height:1.55">${txt}</div>
+   <table class="ttb"><thead><tr><th style="width:34px"></th><th>Answer</th><th style="width:150px">Kết quả</th></tr></thead><tbody>${rows}
+   <tr style="background:#eef7f6"><td class="tc">💡</td><td colspan="2"><b>Mẹo trong câu này</b> <span class="mute" style="font-size:12px">(<mark style="background:#ffe08a">tô vàng</mark> = chi tiết quyết định)</span><br>${esc(e.tip)}</td></tr></tbody></table></div>`}
+function trapGo(i){const d=document.getElementById('trap'+i);if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}
 function trapsBook(){
   stopTimer();S=null;
   $('#foot').classList.add('hide');$('#timer').classList.add('hide');
   $('#homeBtn').textContent='‹ Về';$('#title').textContent='Bẫy của tôi';$('#prog').style.width='0';
-  let h=`<div class="card" style="background:#eef7f6"><b style="font-size:15px;color:var(--navy)">🎯 12 dạng câu tôi hay sai</b>
-   <div style="margin-top:6px;font-size:14px;line-height:1.55">Rút từ 167 câu sai ở Đề 1–9. Trước khi đọc đáp án: <b>1)</b> nói ra lỗi thật là gì · <b>2)</b> gạch chân chi tiết lạ (con số, "prefer", "You own", "do not know") · <b>3)</b> chọn đáp án sửa đúng lỗi đó — đáp án khớp mẹo mà bỏ qua chi tiết lạ là <b>bẫy</b>.</div></div>`;
+  let h=`<style>.ttb{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45;background:#fff}.ttb th,.ttb td{border:1px solid #e3e8ee;padding:7px 9px;vertical-align:top;text-align:left}.ttb th{background:#f3f6f9;color:var(--navy);font-weight:700}.ttb .tc{text-align:center}.ttb .tr-r{font-weight:700;font-size:12.5px;white-space:nowrap}.ttb tr.go{cursor:pointer}.ttb tr.go:hover{background:#f6fbfa}.tscroll{overflow-x:auto}</style>
+   <div class="card" style="background:#eef7f6"><b style="font-size:15px;color:var(--navy)">🎯 12 dạng câu tôi hay sai</b>
+   <div style="margin-top:6px;font-size:14px;line-height:1.55">Rút từ 167 câu sai ở Đề 1–9. Trước khi đọc đáp án: <b>1)</b> nói ra lỗi thật là gì · <b>2)</b> gạch chân chi tiết lạ (con số, "prefer", "You own", "do not know") · <b>3)</b> chọn đáp án sửa đúng lỗi đó — đáp án khớp mẹo mà bỏ qua chi tiết lạ là <b>bẫy</b>.</div></div>
+   <div class="card tscroll"><table class="ttb"><thead><tr><th>#</th><th>Dạng câu</th><th>🔑 Dấu hiệu trong đề</th><th>✓ Chọn</th><th>✗ Bẫy</th><th>Sai</th></tr></thead><tbody>`;
+  TRAPS.forEach((g,i)=>{const n=g.ids.filter(id=>byId[id]).length;
+    h+=`<tr class="go" onclick="trapGo(${i})" title="Bấm để xem câu ví dụ"><td class="tc"><b>${i+1}</b></td><td><b>${esc(g.t)}</b><div class="mute" style="font-size:12px;margin-top:3px"><u>xem ví dụ ↓</u></div></td><td>${esc(g.sig)}</td><td style="color:#14532d">${esc(g.right)}</td><td style="color:#991b1b">${esc(g.trap)}</td><td class="tc"><span class="tag warn">${n}</span></td></tr>`});
+  h+=`</tbody></table></div>`;
   TRAPS.forEach((g,i)=>{const ids=g.ids.filter(id=>byId[id]);
-    h+=`<details class="card tip" ${i?'':'open'}><summary style="cursor:pointer;font-weight:700;color:var(--navy);font-size:15px">#${i+1} ${esc(g.t)} <span class="tag warn" style="margin-left:6px">${ids.length} câu sai</span></summary>
-     <div style="margin-top:8px;font-size:14px;line-height:1.55"><div><span class="tag alt">🔑 Dấu hiệu</span> ${esc(g.sig)}</div>
-     <div style="margin-top:5px"><b style="color:var(--ok,#2e9e6b)">✓ Chọn:</b> ${esc(g.right)}</div>
-     <div style="margin-top:5px"><b style="color:var(--bad,#d64545)">✗ Bẫy:</b> ${esc(g.trap)}</div></div>
+    h+=`<details class="card tip" id="trap${i}"><summary style="cursor:pointer;font-weight:700;color:var(--navy);font-size:15px">#${i+1} ${esc(g.t)} · ví dụ <span class="tag warn" style="margin-left:6px">${ids.length} câu sai</span></summary>
      ${g.ex.map(trapEx).join('')}
      <button class="pill" style="margin-top:10px" onclick="startList('Bẫy #${i+1}: ${esc(g.t).replace(/'/g,'')}',[${ids.join(',')}])">Ôn ${ids.length} câu nhóm này</button></details>`});
   $('#app').innerHTML=h;window.scrollTo(0,0)}
