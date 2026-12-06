@@ -257,6 +257,7 @@ function home(){
   h+=`</div>
   <div class="sec">Ôn luyện</div>
   <button class="btn ghost" onclick="analysis()">📊 Phân tích kết quả · module nào sai nhiều nhất</button>
+  <button class="btn" onclick="trapsBook()">🎯 Bẫy của tôi · 12 dạng câu hay sai + ví dụ</button>
   <button class="btn ghost" onclick="tipsBook()">💡 Sổ tay mẹo theo phần · từ khoá hay gặp</button>
   <button class="btn" onclick="startRandom()">🎲 Rút ngẫu nhiên 60 câu theo tỉ lệ domain</button>
   <button class="btn ghost" onclick="glOpen()">📖 Từ điển tiếng Anh trong đề · ${GLOSS.length} mục</button>
@@ -537,6 +538,69 @@ function tipsBook(){
   D.forEach(d=>{const ts=TIPS.filter(t=>t.s&&t.s[0]===d),wn=[...wrong].filter(id=>byId[id]&&byId[id].task[0]===d).length;
     h+=`<div class="sec">${d}. ${esc(DOMAIN_VI[SEC[d]]||SEC[d])}${wn?` · đang sai ${wn}`:''}</div>`+ts.map(card).join('')});
   $('#app').innerHTML=h;window.scrollTo(0,0)}
+/* ---------- BẪY CỦA TÔI (12 dạng, rút từ 167 câu sai Đề 1–9) ---------- */
+const TRAPS=[
+ {t:'Tool trả lỗi',sig:'timeout, rỗng, bị chính sách từ chối, "failed"',right:'Lỗi có phân loại + nói rõ có thử lại được không + giải thích. Rỗng hợp lệ = thành công. Bị chính sách từ chối thì không retry. Lỗi sau khi đã ghi → báo "đã áp dụng" + idempotency key.',trap:'Trả rỗng cho êm, gắn nhãn "thử lại được", đưa mã lỗi thô, chuyển hết cho người.',ids:[122,12,238,100,173,279,350,439,501,278],
+  ex:[{id:122,c:['ba kiểu','Booking failed'],tip:'Ba kiểu lỗi khác nhau mà trả chung một thông báo → mỗi lỗi phải có phân loại + có thử lại được không. Timeout = thử lại; ngày ở quá khứ = lỗi input; không có quyền = không thử lại.'},
+      {id:100,c:['mảng rỗng','timeout'],tip:'Rỗng mà query chạy bình thường = THÀNH CÔNG, chỉ là không có kết quả. Timeout = lỗi tạm thời, thử lại được. Đừng gộp hai thứ làm một.'}]},
+ {t:'Subagent trùng nhau / bỏ sót',sig:'trùng lặp, cùng đáp án, bỏ sót một phần',right:'Chia phạm vi riêng cho từng subagent ngay lúc giao việc; coordinator tự quyết số subagent theo câu hỏi.',trap:'Lọc trùng ở bước sau, tăng số subagent cố định, chạy tuần tự.',ids:[95,147,483,258,33,252,250,424],
+  ex:[{id:95,c:['nguồn trùng lặp nhiều'],tip:'Trùng lặp → chia chủ đề con / loại nguồn cho từng subagent ngay lúc giao. Lọc trùng sau = vá hậu quả.'},
+      {id:483,c:['luôn spawn đúng ba','bỏ sót Nhật Bản'],tip:'Con số cố định gây cả trùng (câu hẹp) lẫn thiếu (câu rộng) → để coordinator tự quyết số lượng. Lọc trùng chỉ chữa được nửa vế.'}]},
+ {t:'Agent chọn nhầm tool',sig:'gọi nhầm tool, mô tả tool giống nhau, tác dụng phụ bất ngờ',right:'Sửa tên / mô tả tool: nêu tác dụng phụ, giới hạn, khi nào dùng.',trap:'Thêm few-shot định tuyến, bảng từ khoá, tách tool, gỡ tool, thêm luật vào prompt.',ids:[40,9,362,497,377,289,70,267],
+  ex:[{id:40,c:['mô tả gần như giống hệt'],tip:'Hai tool mô tả gần giống nhau → sửa tên/mô tả cho khác rõ. Few-shot định tuyến chỉ chữa triệu chứng.'},
+      {id:497,c:['description vẫn ghi'],tip:'Description nói sai tác dụng phụ → cập nhật description. Tách tool là nặng tay; thêm luật prompt là chồng lên một mô tả sai.'}]},
+ {t:'Trích xuất sai / retry',sig:'schema, field sai, validation, retry, model tự bịa',right:'Retry kèm tài liệu gốc + bản lỗi + lỗi cụ thể. Field có thể thiếu → cho null. Ví dụ phải có ca âm.',trap:'Schema chặt hơn, regex sửa sau, bắt buộc field (ép model bịa), điền "N/A".',ids:[526,110,329,404,84,407,111,403,217,321],
+  ex:[{id:526,c:['chỉ gửi lại lỗi validation và bản trích xuất bị lỗi','không khớp với hợp đồng'],tip:'Retry thiếu tài liệu gốc thì model chỉ đoán lại chuỗi ký tự → gửi kèm tài liệu. Schema chặt hơn chỉ làm lỗi nổ sớm hơn chứ không đúng hơn.'},
+      {id:404,c:['tự bịa ra','Cả tám ví dụ few-shot'],tip:'Mọi ví dụ đều có giảm giá → model học "luôn có giảm giá". Thêm ví dụ ca âm trả null. Ép field bắt buộc còn làm bịa nhiều hơn.'}]},
+ {t:'Batch API',sig:'hằng đêm, giảm chi phí, hạn chót, "thường xong lúc…"',right:'Batch cho việc KHÔNG gấp: rẻ ~50%, tối đa 24h, không cam kết giờ xong, không có ưu tiên, khớp bằng custom_id. Việc gấp → tách riêng / gọi thường.',trap:'"Field ưu tiên", chia nhỏ batch cho nhanh, tin thời gian chạy từng thấy, kiểm tra bên trong batch.',ids:[528,323,82,129,333,334,223,410,206],
+  ex:[{id:528,c:['phải được cập nhật trước 8 giờ sáng','luôn xong vào khoảng 2 giờ sáng'],tip:'Batch KHÔNG có field ưu tiên (cơ chế bịa) và không cam kết giờ xong. Tách việc gấp ra + tính theo cửa sổ 24h, không theo giờ từng thấy.'},
+      {id:323,c:['40 phút','19 giờ'],tip:'Batch có thể mất tới 24h → 40 phút tuần trước không phải lời hứa. Chia nhỏ batch không làm nhanh hơn.'}]},
+ {t:'Cấu hình Claude Code',sig:'rule, skill, command, CLAUDE.md, ~/.claude, frontmatter',right:'Của team → .claude/ trong repo; của mình → ~/.claude. Theo loại file → path rule (chỉ nạp khi đụng file ĐÃ TỒN TẠI). Quy trình → skill. Thiếu tham số → argument-hint.',trap:'required-args, .claude/config.json, "phải restart", glob thư mục cha, paths **/*.',ids:[513,77,138,93,193,197,299,309,452,453,298,133,302,391,512,509,203,304],
+  ex:[{id:513,c:['tạo từ đầu'],tip:'Path rule chỉ nạp khi đụng file đã tồn tại khớp glob → file chưa có thì không có gì để khớp. "Glob thư mục cha" là cơ chế bịa.'},
+      {id:77,c:['không kèm tham số'],tip:'Thiếu tham số skill → argument-hint trong frontmatter. "required-args" không có thật.'}]},
+ {t:'Session / context dài',sig:'crash, resume, chạy nhiều giờ, nhiều nhánh, context đầy, nhiều k token',right:'Ghi trạng thái ra file/manifest; đặt tên session để --resume; so sánh 2 hướng → fork; dữ liệu cũ → phiên mới + tóm tắt.',trap:'/compact, fork để làm bản dự phòng, gộp chung một phiên, fork nhiều lần.',ids:[135,151,28,255,256,496,235,515,412,346],
+  ex:[{id:135,c:['sáu giờ','crash qua đêm'],tip:'Quên chi tiết + sợ crash → ghi trạng thái ra file (scratchpad/manifest) để resume. /compact còn làm mất thêm chi tiết.'},
+      {id:496,c:['180k token','tiết kiệm nhất'],tip:'"Tiết kiệm nhất" + 180k token → fork 6 lần đúng kỹ thuật nhưng đắt nhất. Chắt thành tài liệu rồi mở phiên mới.'}]},
+ {t:'Tìm / sửa code',sig:'file chứa chuỗi, tìm, chèn, sửa một chỗ',right:'Nội dung → Grep; tên file → Glob; sửa một chỗ có neo duy nhất → Edit.',trap:'Glob rồi Read hết, thu hẹp Glob, Write ghi đè cả file, sed qua Bash.',ids:[506,10,132,277,287,103,288,387,507,447],
+  ex:[{id:506,c:['chứa chuỗi'],tip:'Tìm theo NỘI DUNG → Grep. Glob chỉ tìm theo tên file; thu hẹp Glob vẫn phải đọc từng file.'},
+      {id:288,c:['chỉ xuất hiện nguyên văn một lần'],tip:'Có chỗ neo duy nhất → Edit. Write ghi đè cả 900 dòng là nặng tay, dễ hỏng.'}]},
+ {t:'Điều tra hay làm theo bước',sig:'"không biết nguyên nhân", "biết trước", "cố định", "phụ thuộc"',right:'Chưa biết nguyên nhân → điều tra dần (bước sau suy từ bước trước). Các bước cố định, biết trước → chuỗi prompt tuần tự.',trap:'Plan mode khi chưa biết gì, planner thích ứng cho checklist cố định, song song máy móc.',ids:[514,272,8,160,245,32,457],
+  ex:[{id:514,c:['Bạn không biết nguyên nhân'],tip:'Chưa biết nguyên nhân → điều tra trước, plan mode sau. Plan mode dành cho khi đã biết phải làm gì.'},
+      {id:272,c:['biết trước','không bước nào phụ thuộc'],tip:'Các bước cố định, biết trước → chuỗi prompt tuần tự. Agent lập kế hoạch thích ứng là thừa.'}]},
+ {t:'Chặn / hạn mức / xác minh',sig:'hạn mức tiền, xác minh danh tính, chặn, hook, "ưu tiên", "bạn sở hữu"',right:'Luật cứng → hook/gate, không kiểm được thì CHẶN, đọc field đã parse, đối chiếu đúng người. "Ưu tiên" → prompt + ví dụ. Tool của bạn → sửa trong tool. Hook ở coordinator không phủ subagent.',trap:'Ghi log rồi xem lại sau, mở rộng regex, xác minh lại mọi lần, hook cho cả luật mềm.',ids:[487,491,428,486,489,490,165,431,421,429,459,259,254,367],
+  ex:[{id:487,c:['ưu tiên'],tip:'"Ưu tiên" = luật mềm có ngoại lệ → prompt + ví dụ. Hook/chặn cứng chỉ dành cho luật không được sai.'},
+      {id:489,c:['Bạn sở hữu'],tip:'Tool là của bạn → sửa ngay trong tool để mọi bên gọi đều nhận. Hook chỉ dùng khi không sửa được nguồn.'}]},
+ {t:'Báo cáo tổng hợp',sig:'nguồn mâu thuẫn, số liệu khác năm, thiếu nguồn, dịch',right:'Mỗi số liệu kèm nguồn + ngày ngay tại chỗ; mâu thuẫn thì nêu rõ; thiếu nguồn → kết quả một phần + ghi chú; giữ nguyên văn + bản dịch.',trap:'Lấy trung bình, bỏ số cũ, dừng cả báo cáo, danh sách nguồn ở cuối, người duyệt hết.',ids:[140,89,268,479,419,232,540,359,539,240,357,249,158],
+  ex:[{id:140,c:['2021','2024','như thể chúng mâu thuẫn nhau'],tip:'Hai số khác năm chưa chắc mâu thuẫn → giữ cả hai kèm nguồn + ngày. Bỏ số cũ là làm mất thông tin.'},
+      {id:89,c:['không truy cập được suốt cả lượt chạy','bốn khía cạnh còn lại được bao phủ tốt'],tip:'Thiếu 1 nguồn, 4 phần còn lại tốt → trả kết quả một phần + ghi rõ chỗ hổng. Dừng cả báo cáo là nặng tay.'}]},
+ {t:'Few-shot / review / đo chất lượng',sig:'few-shot, false positive, tỷ lệ chính xác, tự review',right:'Ví dụ ở ca dễ nhầm + lý do + ca âm; review bằng phiên độc lập; đo theo từng loại/field, lấy mẫu phân tầng.',trap:'Rải đều ví dụ, cho model tự review, đòi 0 lỗi báo nhầm, tin số tổng đẹp.',ids:[322,327,326,465,463,51,109,189,520,60,538,356,409,319,139,461,517],
+  ex:[{id:322,c:['chỉ khác nhau ở một điều khoản cuối trang'],tip:'Few-shot phải nhắm đúng cặp dễ nhầm + nêu lý do phân định. Rải đều ví dụ mọi loại là dạy thứ model đã biết.'},
+      {id:538,c:['trung vị bốn giây'],tip:'4 giây = không ai đọc thật → 99,8% không nói gì về độ chính xác. Đừng đọc số đẹp như bằng chứng.'}]}
+];
+const TRAP_CHOSE={122:['D','C'],100:['A'],95:['D'],483:['B'],40:['A'],497:['A'],526:['C'],404:['C'],528:['D','B'],323:['C'],513:['A'],77:['B'],135:['A','B'],496:['A'],506:['B'],288:['A'],514:['A'],272:['B'],487:['A'],489:['A'],140:['D','C'],89:['B'],322:['B','C'],538:['D']};
+function trapEx(e){const q=byId[e.id];if(!q)return '';const v=q.vi||{},opts=v.options||q.options,ans=ansArr(q),ch=TRAP_CHOSE[e.id]||[];
+  let txt=esc(v.q||q.q);e.c.forEach(c=>{const k=esc(c);txt=txt.split(k).join(`<mark style="background:#ffe08a;padding:0 2px;border-radius:3px">${k}</mark>`)});
+  const op=Object.keys(opts).sort().map(k=>{const ok=ans.includes(k),me=ch.includes(k);
+    const tag=ok?(me?'✓ Đúng · bạn chọn':(ch.length&&ans.length>1?'✓ Đúng · bạn bỏ sót':'✓ Đúng')):(me?'✗ BẪY · bạn chọn':'');
+    const st=ok?'border:1.5px solid var(--ok,#2e9e6b);background:#eefaf3':me?'border:1.5px solid var(--bad,#d64545);background:#fdf0f0':'border:1px solid #e3e8ee;opacity:.75';
+    return `<div style="${st};border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.45"><b>${k}</b> · ${esc(opts[k])}${tag?`<div style="font-size:12px;font-weight:700;margin-top:3px;color:${ok?'var(--ok,#2e9e6b)':'var(--bad,#d64545)'}">${tag}</div>`:''}</div>`}).join('');
+  return `<div style="border-top:1px dashed #d6dde5;margin-top:12px;padding-top:10px"><div class="mute" style="font-size:12px">${esc(q.set)} · ${esc(DOMAIN_VI[q.section]||q.section)} · Task ${esc(q.task)}</div>
+   <div style="margin:4px 0 6px;line-height:1.55">${txt}</div>${op}
+   <div style="background:#eef7f6;border-left:4px solid var(--pri,#3f8f8a);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:1.5"><b>💡 Mẹo trong câu này:</b> <span class="mute" style="font-size:12px">(chữ <mark style="background:#ffe08a">tô vàng</mark> = chi tiết quyết định)</span><br>${esc(e.tip)}</div></div>`}
+function trapsBook(){
+  stopTimer();S=null;
+  $('#foot').classList.add('hide');$('#timer').classList.add('hide');
+  $('#homeBtn').textContent='‹ Về';$('#title').textContent='Bẫy của tôi';$('#prog').style.width='0';
+  let h=`<div class="card" style="background:#eef7f6"><b style="font-size:15px;color:var(--navy)">🎯 12 dạng câu tôi hay sai</b>
+   <div style="margin-top:6px;font-size:14px;line-height:1.55">Rút từ 167 câu sai ở Đề 1–9. Trước khi đọc đáp án: <b>1)</b> nói ra lỗi thật là gì · <b>2)</b> gạch chân chi tiết lạ (con số, "ưu tiên", "của bạn", "chưa biết") · <b>3)</b> chọn đáp án sửa đúng lỗi đó — đáp án khớp mẹo mà bỏ qua chi tiết lạ là <b>bẫy</b>.</div></div>`;
+  TRAPS.forEach((g,i)=>{const ids=g.ids.filter(id=>byId[id]);
+    h+=`<details class="card tip" ${i?'':'open'}><summary style="cursor:pointer;font-weight:700;color:var(--navy);font-size:15px">#${i+1} ${esc(g.t)} <span class="tag warn" style="margin-left:6px">${ids.length} câu sai</span></summary>
+     <div style="margin-top:8px;font-size:14px;line-height:1.55"><div><span class="tag alt">🔑 Dấu hiệu</span> ${esc(g.sig)}</div>
+     <div style="margin-top:5px"><b style="color:var(--ok,#2e9e6b)">✓ Chọn:</b> ${esc(g.right)}</div>
+     <div style="margin-top:5px"><b style="color:var(--bad,#d64545)">✗ Bẫy:</b> ${esc(g.trap)}</div></div>
+     ${g.ex.map(trapEx).join('')}
+     <button class="pill" style="margin-top:10px" onclick="startList('Bẫy #${i+1}: ${esc(g.t).replace(/'/g,'')}',[${ids.join(',')}])">Ôn ${ids.length} câu nhóm này</button></details>`});
+  $('#app').innerHTML=h;window.scrollTo(0,0)}
 /* ---------- PHÂN TÍCH ---------- */
 const isAttempt=x=>!x.redo&&/^Đề (\d+|ngẫu nhiên)$/.test(x.name); // lượt làm lại/ôn câu không tính
 function analysis(){
@@ -627,7 +691,7 @@ function tipSide(q){const on=LS.get('tipSide',true);$('#tipBtn').classList.remov
   document.body.classList.toggle('tips',on);$('#tipSide').innerHTML=on?tipPanel(q,false):'';$('#tipSide').scrollTop=0}
 function tipSideOff(){document.body.classList.remove('tips');$('#tipBtn').classList.add('hide');$('#tipSide').innerHTML=''}
 $('#tipBtn').onclick=()=>{LS.set('tipSide',!LS.get('tipSide',true));if(S)rerender()};
-['home','analysis','tipsBook','renderResult','setPage'].forEach(f=>{const o=window[f];window[f]=function(...a){tipSideOff();return o.apply(this,a)}});
+['home','analysis','tipsBook','trapsBook','renderResult','setPage'].forEach(f=>{const o=window[f];window[f]=function(...a){tipSideOff();return o.apply(this,a)}});
 /* ---------- GLOSSARY PANEL ---------- */
 let glCat='Tất cả', glFocus=null;
 const glCats=['Tất cả','⭐ Sổ từ của tôi','Phổ biến nhất',...new Set(GLOSS.map(g=>g.c))];
