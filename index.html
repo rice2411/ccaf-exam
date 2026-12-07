@@ -338,7 +338,7 @@ function renderQ(){
    <div class="row" style="justify-content:space-between"><div><span class="tag">${esc(DOMAIN_VI[q.section]||q.section)}</span><span class="tag alt">Task ${esc(q.task)}</span>${need>1?`<span class="tag warn">Chọn ${need}</span>`:''}</div>
    <button class="pill ${flags.includes(id)?'on':''}" id="flagBtn">🚩</button></div>
    <details class="scen"><summary>Scenario ${q.scenario}: ${esc(lang==='en'?sc.en.title:sc.vi.title)}</summary>${T(sc.vi.context,sc.en.context)}</details>
-   <div class="q">${T(q.vi&&q.vi.q,q.q)}</div>${S.hint?hintBox(id,reveal):''}`;
+   <div class="q">${T(q.vi&&q.vi.q,q.q)}</div>${(S.hint||S.redo)?hintBox(id):''}`;
   S.shuf[id].forEach((k,ix)=>{
     const L=k;let cls=sel.includes(k)?'sel':'';
     let mk='';
@@ -353,7 +353,7 @@ function renderQ(){
     h+=`<div class="exp"><h4 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓ Chính xác':'✗ Chưa đúng'} — Bạn chọn: ${sel.length?sel.slice().sort().join(', '):'(bỏ trống)'} · Đáp án: ${correct}${pv.length?` · Lần trước: ${pv.slice().sort().join(', ')}`:''}</h4>${fmt(q.explain)}${tipsFor(q).map(t=>`<div class="tipin"><b>💡 ${esc(t.t)}</b><div>${esc(t.d)}</div></div>`).join('')}</div>`;
   }
   h+=`</div>`+tipPanel(q,true);
-  trClose();$('#app').innerHTML=h;tipSide(q);if(S.hint&&HINTS[id])hintMark($('#app .q'),HINTS[id].c);
+  trClose();$('#app').innerHTML=h;tipSide(q);
   if(LS.get('hl',true))document.querySelectorAll('#app .en,#app .ent').forEach(highlight);
   document.querySelectorAll('.opt').forEach(b=>b.onclick=e=>{if(e.detail>1)return;
     const k=b.dataset.k;let a=(S.ans[id]||[]).slice();
@@ -624,7 +624,7 @@ function hintBox(id,reveal){const H=HINTS[id];if(!H)return '';const g=TRAPS[H.g-
   return `<div class="hintb"><table class="ttb"><thead><tr><th>#</th><th>Dạng câu</th><th>🔑 Dấu hiệu trong đề</th><th>✓ Chọn</th><th>✗ Bẫy</th></tr></thead><tbody>
    <tr><td class="tc"><b>${H.g}</b></td><td><b>${esc(g.t||'')}</b></td><td>${esc(g.sig||'')}</td><td style="color:#14532d">${esc(g.right||'')}</td><td style="color:#991b1b">${esc(g.trap||'')}</td></tr>
    ${was.length?`<tr style="background:#fdf0f0"><td class="tc">✗</td><td colspan="4"><b style="color:var(--bad)">Lần trước bạn chọn sai:</b>${was.map(k=>`<div style="margin-top:4px"><b>${k}</b> · ${T(q.vi&&q.vi.options[k],q.options[k])}</div>`).join('')}</td></tr>`:''}
-   ${reveal?`<tr style="background:#eef7f6"><td class="tc">💡</td><td colspan="4"><b>Mẹo câu này:</b> ${esc(H.t)}</td></tr>`:''}</tbody></table></div>`}
+</tbody></table></div>`}
 /* ---------- PHÂN TÍCH ---------- */
 const isAttempt=x=>!x.redo&&/^Đề (\d+|ngẫu nhiên)$/.test(x.name); // lượt làm lại/ôn câu không tính
 function analysis(){
