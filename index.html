@@ -176,7 +176,7 @@ input.search:focus{border-color:var(--pri)}
  body.tips #tipSide{display:block;position:fixed;z-index:30;top:92px;bottom:84px;width:380px;left:calc(max(16px,calc((100vw - 1176px)/2)) + min(780px,calc(100vw - 420px)) + 12px);overflow:auto;padding:2px 4px 12px}
  #tipInline{display:none}}
 #tipInline summary{cursor:pointer;font-weight:600;color:var(--navy)}
-.hk{background:#ffe08a;padding:0 2px;border-radius:3px;color:inherit}.hintb{background:#fff8e6;border:1px solid #f5d48a;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.5}
+.hk{background:#ffe08a;padding:0 2px;border-radius:3px;color:inherit}.hintb{margin:10px 0;overflow-x:auto}.ttb{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45;background:#fff}.ttb th,.ttb td{border:1px solid #e3e8ee;padding:7px 9px;vertical-align:top;text-align:left}.ttb th{background:#f3f6f9;color:var(--navy);font-weight:700}.ttb .tc{text-align:center}
 </style>
 </head>
 <body>
@@ -619,12 +619,12 @@ function hintMark(root,clues){if(!root)return;(clues||[]).forEach(c0=>{const c=c
   const at=full.indexOf(c);if(at<0)return;const end=at+c.length;
   ns.slice().reverse().forEach(([n,o])=>{const s=Math.max(at,o),e=Math.min(end,o+n.nodeValue.length);if(s>=e||n.parentElement.closest('mark'))return;
     const r=document.createRange();r.setStart(n,s-o);r.setEnd(n,e-o);const m=document.createElement('mark');m.className='hk';r.surroundContents(m)})})}
-function hintBox(id,reveal){const H=HINTS[id];if(!H)return '';const g=TRAPS[H.g-1]||{};
-  const tip=`<div style="margin-top:6px"><b>💡 Mẹo câu này:</b> ${esc(H.t)}</div>`;
-  return `<div class="hintb"><div class="row" style="justify-content:space-between;gap:6px"><b>🎯 Gợi ý bẫy · Dạng #${H.g} ${esc(g.t||'')}</b>${H.x?`<span class="tag warn">lần sai trước chọn ${esc(H.x.join(', '))}</span>`:''}</div>
-   <div style="margin-top:4px">Chữ <mark class="hk">tô vàng</mark> trong đề là chi tiết quyết định — đọc kỹ nó trước khi chọn.</div>
-   ${g.trap?`<div style="margin-top:4px"><b style="color:var(--bad)">✗ Bẫy hay gặp:</b> ${esc(g.trap)}</div>`:''}
-   ${reveal?tip:`<details style="margin-top:6px"><summary style="cursor:pointer;color:var(--pri-d,#2d7d7b)">Vẫn bí? Bấm xem mẹo câu này</summary>${tip}</details>`}</div>`}
+function hintBox(id,reveal){const H=HINTS[id];if(!H)return '';const g=TRAPS[H.g-1]||{},q=byId[id];
+  const was=(H.x||[]).filter(k=>!ansArr(q).includes(k));
+  return `<div class="hintb"><table class="ttb"><thead><tr><th>#</th><th>Dạng câu</th><th>🔑 Dấu hiệu trong đề</th><th>✓ Chọn</th><th>✗ Bẫy</th></tr></thead><tbody>
+   <tr><td class="tc"><b>${H.g}</b></td><td><b>${esc(g.t||'')}</b></td><td>${esc(g.sig||'')}</td><td style="color:#14532d">${esc(g.right||'')}</td><td style="color:#991b1b">${esc(g.trap||'')}</td></tr>
+   ${was.length?`<tr style="background:#fdf0f0"><td class="tc">✗</td><td colspan="4"><b style="color:var(--bad)">Lần trước bạn chọn sai:</b>${was.map(k=>`<div style="margin-top:4px"><b>${k}</b> · ${T(q.vi&&q.vi.options[k],q.options[k])}</div>`).join('')}</td></tr>`:''}
+   ${reveal?`<tr style="background:#eef7f6"><td class="tc">💡</td><td colspan="4"><b>Mẹo câu này:</b> ${esc(H.t)}</td></tr>`:''}</tbody></table></div>`}
 /* ---------- PHÂN TÍCH ---------- */
 const isAttempt=x=>!x.redo&&/^Đề (\d+|ngẫu nhiên)$/.test(x.name); // lượt làm lại/ôn câu không tính
 function analysis(){
