@@ -876,7 +876,7 @@ const Sync={
       const ra=Math.max(R.resetAt||0,L.resetAt||0), live=x=>(x.updated||0)>=ra;
       const m={...newer,resetAt:ra||null,best:{}};
       for(const o of [R,L])if(live(o))for(const k in (o.best||{}))m.best[k]=Math.max(m.best[k]||0,o.best[k]);
-      const hm={};[...(L.history||[]),...(R.history||[])].filter(x=>(x.start||0)>=ra).forEach(x=>hm[x.start]=x);m.history=Object.values(hm).sort((a,b)=>a.start-b.start);
+      const hm={};for(const o of [L,R])(o.history||[]).filter(x=>live(o)||(x.start||0)>=ra).forEach(x=>hm[x.start]=x);m.history=Object.values(hm).sort((a,b)=>a.start-b.start);
       m.updated=Math.max(R.updated||0,L.updated);
       const changedLocal=JSON.stringify(m)!==JSON.stringify(L);
       this.apply(m);
